@@ -1,0 +1,20 @@
+kind: job
+schema: job
+name: RebuildThesisSearchProjectionJob
+summary: Rebuilds searchable thesis projection after create or edit.
+queue: projections
+trigger: ThesisCreated or ThesisEdited event
+payload:
+  required:
+    - thesisUuid
+  properties:
+    thesisUuid:
+      type: string
+result:
+  onSuccess: Search projection is updated for thesisUuid.
+  onFailure: Retry up to 3 times, then raise alert.
+emitsEvents:
+  - ThesisProjectionRebuilt
+constraints:
+  - rule: Processing should finish within 30 seconds.
+  - rule: Exactly one projection row per thesisUuid.

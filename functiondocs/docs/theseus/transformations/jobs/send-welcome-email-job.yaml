@@ -1,0 +1,23 @@
+kind: job
+schema: job
+name: SendWelcomeEmailJob
+summary: Sends a welcome email after user registration.
+queue: emails
+trigger: UserRegistered event
+payload:
+  required:
+    - userUuid
+    - email
+  properties:
+    userUuid:
+      type: string
+    email:
+      type: string
+result:
+  onSuccess: Welcome email is delivered and logged.
+  onFailure: Retry up to 5 times, then move to dead-letter queue.
+emitsEvents:
+  - WelcomeEmailSent
+constraints:
+  - rule: Job retries are capped at 5 attempts.
+  - rule: Email provider timeout is 10 seconds per attempt.

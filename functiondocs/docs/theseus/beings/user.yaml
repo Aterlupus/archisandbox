@@ -1,0 +1,41 @@
+entity: User
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: email
+    type: string
+  - name: password
+    type: string
+  - name: firstName
+    type: string
+  - name: lastName
+    type: string
+  - name: birthDate
+    type: DateTime|null
+  - name: phoneRegion
+    type: string
+  - name: phone
+    type: string
+  - name: gender
+    type: string
+  - name: location
+    type: string
+  - name: avatar
+    type: string
+  - name: googleId
+    type: string
+  - name: facebookId
+    type: string
+  - name: appleId
+    type: string
+  - name: lastAuthenticatedAt
+    type: DateTime
+  - name: lastRefreshedAt
+    type: DateTime|null
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null

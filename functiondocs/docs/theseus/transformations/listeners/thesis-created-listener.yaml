@@ -1,0 +1,23 @@
+kind: eventListener
+schema: event-listener
+name: ThesisCreatedListener
+summary: Reacts to thesis creation and schedules projection updates.
+listensTo: ThesisCreated
+execution: sync
+input:
+  required:
+    - thesisUuid
+    - authorUuid
+  properties:
+    thesisUuid:
+      type: string
+    authorUuid:
+      type: string
+effects:
+  - Write audit log entry for thesis creation.
+  - Dispatch RebuildThesisSearchProjectionJob.
+triggersJobs:
+  - RebuildThesisSearchProjectionJob
+constraints:
+  - rule: Listener must be idempotent for duplicated events.
+  - rule: Thesis must exist before dispatching projection job.

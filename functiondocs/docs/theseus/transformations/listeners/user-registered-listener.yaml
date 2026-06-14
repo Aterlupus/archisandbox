@@ -1,0 +1,23 @@
+kind: eventListener
+schema: event-listener
+name: UserRegisteredListener
+summary: Reacts to user registration and schedules follow-up async work.
+listensTo: UserRegistered
+execution: sync
+input:
+  required:
+    - userUuid
+    - email
+  properties:
+    userUuid:
+      type: string
+    email:
+      type: string
+effects:
+  - Write audit log entry for registration.
+  - Dispatch SendWelcomeEmailJob.
+triggersJobs:
+  - SendWelcomeEmailJob
+constraints:
+  - rule: Listener must be idempotent for duplicated events.
+  - rule: Listener must not block API response for more than 100 ms.

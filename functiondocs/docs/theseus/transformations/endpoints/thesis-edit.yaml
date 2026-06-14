@@ -1,0 +1,42 @@
+kind: endpoint
+schema: endpoint
+name: EditThesis
+summary: Updates title and description of an existing thesis.
+method: PATCH
+path: /api/v1/theses/{uuid}
+auth: required
+request:
+  contentType: application/json
+  required:
+    - title
+    - description
+  properties:
+    title:
+      type: string
+    description:
+      type: string
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - title
+      - description
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ThesisEdited
+triggersJobs:
+  - RebuildThesisSearchProjectionJob
+constraints:
+  - rule: Only thesis author can edit thesis.
+  - rule: Title cannot be empty.
+  - rule: Title length cannot exceed 255 characters.

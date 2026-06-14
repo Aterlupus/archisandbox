@@ -1,0 +1,19 @@
+entity: Thesis
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: title
+    type: string
+  - name: description
+    type: string
+  - name: argumentsUuids
+    type: array
+  - name: authorUuid
+    type: string
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null

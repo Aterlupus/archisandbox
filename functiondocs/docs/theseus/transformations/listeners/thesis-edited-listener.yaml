@@ -1,0 +1,20 @@
+kind: eventListener
+schema: event-listener
+name: ThesisEditedListener
+summary: Reacts to thesis edits and schedules projection refresh.
+listensTo: ThesisEdited
+execution: sync
+input:
+  required:
+    - thesisUuid
+  properties:
+    thesisUuid:
+      type: string
+effects:
+  - Write audit log entry for thesis edit.
+  - Dispatch RebuildThesisSearchProjectionJob.
+triggersJobs:
+  - RebuildThesisSearchProjectionJob
+constraints:
+  - rule: Listener must be idempotent for duplicated events.
+  - rule: Projection refresh should happen within 1 minute.

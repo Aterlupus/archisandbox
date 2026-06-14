@@ -1,0 +1,21 @@
+entity: Argument
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: verdict
+    type: string
+  - name: title
+    type: string
+  - name: content
+    type: string
+  - name: thesesUuids
+    type: array
+  - name: authorUuid
+    type: string
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null
