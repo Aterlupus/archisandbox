@@ -1,0 +1,49 @@
+views {
+    component ms "MicroserviceClassTypes" {
+        include *
+        autoLayout tb 450 250
+    }
+
+    styles {
+        element "Microservice" {
+            shape roundedbox
+            background #1168bd
+            color #ffffff
+        }
+
+        element "Class Type" {
+            shape roundedbox
+            background #dddddd
+            color #000000
+        }
+
+        element "Infrastructure" {
+            background #f9d6d5
+            color #000000
+        }
+
+        element "Application" {
+            background #fff2cc
+            color #000000
+        }
+
+        element "Domain" {
+            background #d5e8d4
+            color #000000
+        }
+
+        relationship "Uses" {
+            thickness 2
+        }
+
+        relationship "Implements" {
+            dashed true
+            thickness 2
+        }
+
+        element "Boundary" {
+            stroke #999999
+            strokeWidth 2
+        }
+    }
+}

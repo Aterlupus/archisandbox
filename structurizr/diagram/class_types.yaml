@@ -1,0 +1,50 @@
+workspace:
+  name: "Class Type Dependencies"
+  systemName: "Platform"
+  serviceName: "Microservice"
+  viewName: "MicroserviceClassTypes"
+
+views:
+  generateDefaultComponentView: false
+  includeFiles:
+    - "../views/view1.txt"
+
+layers:
+  Infrastructure:
+    - controller
+    - request
+    - response
+    - symfonyRepository
+    - mongodbRepository
+    - httpClient
+  Application:
+    - command
+    - commandHandler
+    - query
+    - queryHandler
+  Domain:
+    - aggregate
+    - entity
+    - valueObject
+    - useCase
+    - repositoryInterface
+    - domainEvent
+
+relationshipTypes:
+  uses:
+    description: "Uses"
+    tags:
+      - Uses
+  implements:
+    description: "Implements"
+    tags:
+      - Implements
+
+relationships:
+  - "controller --uses-> request"
+  - "controller --uses-> response"
+  - "commandHandler --uses-> command"
+  - "commandHandler --uses-> useCase"
+  - "useCase --uses-> repositoryInterface"
+  - "symfonyRepository --implements-> repositoryInterface"
+  - "mongodbRepository --implements-> repositoryInterface"

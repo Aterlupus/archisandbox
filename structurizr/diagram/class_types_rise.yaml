@@ -1,0 +1,89 @@
+workspace:
+  name: "RISE Backend Class Type Dependencies"
+  systemName: "RISE Platform"
+  serviceName: "rise-backend"
+  viewName: "RiseBackendClassTypes"
+
+views:
+  generateDefaultComponentView: false
+  includeFiles:
+    - "../views/view1.txt"
+
+layers:
+  Infrastructure:
+    - controller
+    - formRequest
+    - responseDto
+    - eloquentModel
+    - repositoryAdapter
+    - eventListener
+    - busAdapter
+    - cacheAdapter
+    - externalClient
+    - fileAdapter
+    - schedulerAdapter
+    - loggerAdapter
+  Application:
+    - command
+    - commandHandler
+    - query
+    - queryHandler
+    - applicationService
+  Domain:
+    - aggregate
+    - entity
+    - valueObject
+    - useCase
+    - repositoryInterface
+    - domainEvent
+    - domainService
+    - domainData
+
+relationshipTypes:
+  uses:
+    description: "Uses"
+    tags:
+      - Uses
+  implements:
+    description: "Implements"
+    tags:
+      - Implements
+  dispatches:
+    description: "Dispatches"
+    tags:
+      - Uses
+  emits:
+    description: "Emits"
+    tags:
+      - Uses
+
+relationships:
+  - "controller --uses-> formRequest"
+  - "controller --uses-> command"
+  - "controller --uses-> query"
+  - "controller --uses-> responseDto"
+  - "eventListener --dispatches-> command"
+  - "eventListener --dispatches-> query"
+  - "commandHandler --uses-> command"
+  - "commandHandler --uses-> useCase"
+  - "commandHandler --uses-> applicationService"
+  - "queryHandler --uses-> query"
+  - "queryHandler --uses-> useCase"
+  - "queryHandler --uses-> applicationService"
+  - "applicationService --uses-> useCase"
+  - "useCase --uses-> aggregate"
+  - "useCase --uses-> entity"
+  - "useCase --uses-> valueObject"
+  - "useCase --uses-> domainService"
+  - "useCase --uses-> domainData"
+  - "useCase --uses-> repositoryInterface"
+  - "useCase --emits-> domainEvent"
+  - "repositoryAdapter --implements-> repositoryInterface"
+  - "repositoryAdapter --uses-> eloquentModel"
+  - "busAdapter --dispatches-> command"
+  - "busAdapter --dispatches-> query"
+  - "cacheAdapter --uses-> repositoryInterface"
+  - "externalClient --implements-> domainService"
+  - "fileAdapter --implements-> domainService"
+  - "schedulerAdapter --implements-> domainService"
+  - "loggerAdapter --implements-> domainService"
