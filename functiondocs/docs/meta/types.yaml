@@ -1,0 +1,9 @@
+types:
+  - "string"
+  - "int"
+  - "array"
+  - "DateTime"
+  - "DateTime|null"
+  - "null"
+  - "float"
+  - "bool"

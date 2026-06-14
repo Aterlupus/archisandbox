@@ -1,0 +1,56 @@
+type: object
+required:
+  - kind
+  - name
+  - summary
+  - queue
+  - trigger
+  - payload
+  - result
+  - constraints
+properties:
+  kind:
+    type: string
+  name:
+    type: string
+  summary:
+    type: string
+  queue:
+    type: string
+  trigger:
+    type: string
+  payload:
+    type: object
+    required:
+      - required
+      - properties
+    properties:
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+  result:
+    type: object
+    required:
+      - onSuccess
+      - onFailure
+    properties:
+      onSuccess:
+        type: string
+      onFailure:
+        type: string
+  emitsEvents:
+    type: array
+    items:
+      type: string
+  constraints:
+    type: array
+    items:
+      type: object
+      required:
+        - rule
+      properties:
+        rule:
+          type: string

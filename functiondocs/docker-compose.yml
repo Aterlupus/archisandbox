@@ -1,0 +1,11 @@
+services:
+  php:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: php-minimal
+    working_dir: /app
+    volumes:
+      - .:/app
+    tty: true
+    stdin_open: true

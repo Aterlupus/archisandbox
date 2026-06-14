@@ -1,0 +1,65 @@
+type: object
+required:
+  - kind
+  - name
+  - summary
+  - method
+  - path
+  - request
+  - response
+  - constraints
+properties:
+  kind:
+    type: string
+  name:
+    type: string
+  summary:
+    type: string
+  method:
+    type: string
+  path:
+    type: string
+  auth:
+    type: string
+  request:
+    type: object
+    required:
+      - contentType
+      - required
+      - properties
+    properties:
+      contentType:
+        type: string
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+  response:
+    type: object
+    required:
+      - status
+      - body
+    properties:
+      status:
+        type: integer
+      body:
+        type: object
+  emitsEvents:
+    type: array
+    items:
+      type: string
+  triggersJobs:
+    type: array
+    items:
+      type: string
+  constraints:
+    type: array
+    items:
+      type: object
+      required:
+        - rule
+      properties:
+        rule:
+          type: string
