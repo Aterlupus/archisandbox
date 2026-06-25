@@ -1,0 +1,8 @@
+.git
+.idea
+.cursor
+**/__pycache__/
+*.pyc
+reference/
+scraps/
+generated/

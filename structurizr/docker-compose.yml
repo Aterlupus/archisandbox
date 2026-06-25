@@ -1,0 +1,12 @@
+services:
+  generator:
+    build:
+      context: .
+    image: structurizr-gen
+    # Run as the host user so generated files keep correct ownership.
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /work
+    volumes:
+      - .:/work
+    # Default to printing help; the Makefile overrides the command per target.
+    command: ["python3", "scripts/generate_structurizr.py", "--help"]
