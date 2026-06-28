@@ -1,0 +1,116 @@
+workspace:
+  name: "ACI Backend Class Type Dependencies"
+  systemName: "ACI"
+  serviceName: "aci-backend"
+  viewName: "AciBackendClassTypes"
+
+views:
+  generateDefaultComponentView: false
+  includeFiles:
+    - "../views/view1.txt"
+
+layers:
+  Domain:
+    #persistence
+    - aggregate
+    - valueObject
+    #operation
+    - useCase
+    #Event
+    - domainEvent
+    #Interface
+    - repositoryInterface
+    - loggerInterface
+  Application:
+    #Bus
+    - busInterface
+    #Command
+    - command
+    - commandHandler
+    #Query
+    - query
+    - queryHandler
+    - queryResponse
+  Infrastructure:
+    #Controller
+    - controller
+    - request
+    - response
+    #Messages
+    - messageListener
+    #Repositories
+    - doctrineRepository
+    - cacheRepository
+    - fileRepository
+    #Api
+    - httpClient
+    - httpRequest
+    - httpResponse
+    #Adapters
+    - commandBus
+    - queryBus
+    - logger
+    #Events
+    - eventListener
+  "*":
+    - factory
+
+relationshipTypes:
+  uses:
+    description: "Uses"
+    tags:
+      - Uses
+  implements:
+    description: "Implements"
+    tags:
+      - Implements
+
+relationships:
+  #Domain
+  - "useCase --uses-> aggregate"
+  - "useCase --uses-> valueObject"
+  - "useCase --uses-> repositoryInterface"
+  - "useCase --uses-> loggerInterface"
+  - "useCase --uses-> domainEvent"
+  - "aggregate --uses-> valueObject"
+  - "aggregate --uses-> domainEvent"
+  #Application
+  - "commandHandler --uses-> command"
+  - "commandHandler --uses-> useCase"
+  - "commandHandler --uses-> busInterface"
+  - "queryHandler --uses-> query"
+  - "queryHandler --uses-> queryResponse"
+  - "queryHandler --uses-> useCase"
+  - "queryHandler --uses-> busInterface"
+  #Infrastructure
+  - "controller --uses-> request"
+  - "controller --uses-> response"
+  - "controller --uses-> command"
+  - "controller --uses-> query"
+  - "controller --uses-> commandBus"
+  - "controller --uses-> queryBus"
+  - "response --uses-> queryResponse"
+  - "messageListener --uses-> domainEvent"
+  - "messageListener --uses-> command"
+  - "messageListener --uses-> commandBus"
+  - "eventListener --uses-> domainEvent"
+  - "eventListener --uses-> command"
+  - "eventListener --uses-> query"
+  - "eventListener --uses-> commandBus"
+  - "eventListener --uses-> queryBus"
+  - "commandBus --implements-> busInterface"
+  - "commandBus --uses-> command"
+  - "commandBus --uses-> commandHandler"
+  - "queryBus --implements-> busInterface"
+  - "queryBus --uses-> query"
+  - "queryBus --uses-> queryHandler"
+  - "httpClient --uses-> httpRequest"
+  - "httpClient --uses-> httpResponse"
+  - "doctrineRepository --implements-> repositoryInterface"
+  - "doctrineRepository --uses-> aggregate"
+  - "cacheRepository --implements-> repositoryInterface"
+  - "cacheRepository --uses-> repositoryInterface"
+  - "cacheRepository --uses-> aggregate"
+  - "fileRepository --implements-> repositoryInterface"
+  - "fileRepository --uses-> aggregate"
+  - "logger --implements-> loggerInterface"

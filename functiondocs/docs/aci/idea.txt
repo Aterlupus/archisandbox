@@ -1,0 +1,26 @@
+
+Item:
+ - name
+ - description
+ - status [planned, existing, liquidated]
+ - type [material, virtual, abstract]
+
+Collection:
+ - name
+ - description
+ - items [unique list of items]
+
+Actor:
+ - name
+ - description
+ - type [person, organization, system]
+ - role [unique list of roles from among (owner, viewer, consumer, producer)] (this role allows to have role related to item, see below)
+ - item role [actor role respective to given item, e.g. user is owner of one item, viewer of another item, etc.]
+
+
+
+
+
+All beings have identity (id + uuid), related aggregates, created and updated timestamps and version.
+The identity is a unique identifier for the being, which can be used to reference it in other parts of the system.
+The version number is used for optimistic concurrency control, to ensure that updates to the being are not lost due to concurrent modifications.

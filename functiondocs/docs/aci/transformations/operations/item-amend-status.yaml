@@ -1,0 +1,42 @@
+schema: operation
+kind: endpoint
+name: AmendItemStatus
+summary: Updates only the lifecycle status of an existing item.
+trigger:
+  type: http
+  method: PATCH
+  path: /api/v1/aci/items/{uuid}/status
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - status
+  properties:
+    version:
+      type: int
+    status:
+      type: string
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - status
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      status:
+        type: string
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ItemStatusAmended
+constraints:
+  - rule: Version must match the current item version.
+  - rule: Status must be one of planned, existing, liquidated.

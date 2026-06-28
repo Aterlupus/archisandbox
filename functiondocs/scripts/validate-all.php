@@ -16,6 +16,7 @@ $schemaToMetaFile = [
     'endpoint' => 'endpoint.yaml',
     'event-listener' => 'event-listener.yaml',
     'job' => 'job.yaml',
+    'operation' => 'operation.yaml',
 ];
 
 if (!is_file($validateScript)) {

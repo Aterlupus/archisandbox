@@ -1,0 +1,39 @@
+schema: operation
+kind: endpoint
+name: RemoveItemFromCollection
+summary: Removes an item from a collection membership list.
+trigger:
+  type: http
+  method: DELETE
+  path: /api/v1/aci/collections/{uuid}/items/{itemUuid}
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - itemUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      itemUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - CollectionItemRemoved
+constraints:
+  - rule: Version must match the current collection version.
+  - rule: Item must be a member of the collection.

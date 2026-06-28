@@ -1,0 +1,63 @@
+schema: operation
+kind: endpoint
+name: UpdateActor
+summary: Updates mutable fields of an existing actor.
+trigger:
+  type: http
+  method: PATCH
+  path: /api/v1/aci/actors/{uuid}
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - name
+    - description
+    - type
+    - roles
+  properties:
+    version:
+      type: int
+    name:
+      type: string
+    description:
+      type: string
+    type:
+      type: string
+    roles:
+      type: array
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - type
+      - roles
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      type:
+        type: string
+      roles:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ActorUpdated
+constraints:
+  - rule: Version must match the current actor version.
+  - rule: Name cannot be empty.
+  - rule: Type must be one of person, organization, system.
+  - rule: Roles must be unique.
+  - rule: Each role must be one of owner, viewer, consumer, producer.

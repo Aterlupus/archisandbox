@@ -1,0 +1,46 @@
+schema: operation
+kind: endpoint
+name: SetActorItemRole
+summary: Assigns or updates an actor role for a specific item.
+trigger:
+  type: http
+  method: PUT
+  path: /api/v1/aci/actors/{uuid}/items/{itemUuid}/role
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - role
+  properties:
+    version:
+      type: int
+    role:
+      type: string
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - actorUuid
+      - itemUuid
+      - role
+      - version
+      - updatedAt
+    properties:
+      actorUuid:
+        type: string
+      itemUuid:
+        type: string
+      role:
+        type: string
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ActorItemRoleSet
+constraints:
+  - rule: Version must match the current actor version.
+  - rule: Actor and item must exist.
+  - rule: Role must be one of owner, viewer, consumer, producer.

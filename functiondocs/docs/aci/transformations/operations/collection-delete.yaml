@@ -1,0 +1,29 @@
+schema: operation
+kind: endpoint
+name: DeleteCollection
+summary: Deletes a collection by uuid without deleting its items.
+trigger:
+  type: http
+  method: DELETE
+  path: /api/v1/aci/collections/{uuid}
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+    properties:
+      uuid:
+        type: string
+emitsEvents:
+  - CollectionDeleted
+constraints:
+  - rule: Version must match the current collection version.

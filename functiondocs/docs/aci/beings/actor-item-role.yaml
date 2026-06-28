@@ -1,0 +1,19 @@
+entity: ActorItemRole
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: actorUuid
+    type: string
+  - name: itemUuid
+    type: string
+  - name: role
+    type: string
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null
+  - name: version
+    type: int

@@ -1,0 +1,62 @@
+schema: operation
+kind: endpoint
+name: UpdateItem
+summary: Updates mutable fields of an existing item.
+trigger:
+  type: http
+  method: PATCH
+  path: /api/v1/aci/items/{uuid}
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - name
+    - description
+    - status
+    - type
+  properties:
+    version:
+      type: int
+    name:
+      type: string
+    description:
+      type: string
+    status:
+      type: string
+    type:
+      type: string
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - status
+      - type
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ItemUpdated
+constraints:
+  - rule: Version must match the current item version.
+  - rule: Name cannot be empty.
+  - rule: Status must be one of planned, existing, liquidated.
+  - rule: Type must be one of material, virtual, abstract.

@@ -1,0 +1,58 @@
+schema: operation
+kind: endpoint
+name: CreateItem
+summary: Creates a new item with name, description, status, and type.
+trigger:
+  type: http
+  method: POST
+  path: /api/v1/aci/items
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - status
+    - type
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    status:
+      type: string
+    type:
+      type: string
+output:
+  type: http
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - status
+      - type
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      status:
+        type: string
+      type:
+        type: string
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - ItemCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Status must be one of planned, existing, liquidated.
+  - rule: Type must be one of material, virtual, abstract.

@@ -1,0 +1,51 @@
+schema: operation
+kind: endpoint
+name: UpdateCollection
+summary: Updates mutable fields of an existing collection.
+trigger:
+  type: http
+  method: PATCH
+  path: /api/v1/aci/collections/{uuid}
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - name
+    - description
+  properties:
+    version:
+      type: int
+    name:
+      type: string
+    description:
+      type: string
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - itemUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      itemUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - CollectionUpdated
+constraints:
+  - rule: Version must match the current collection version.
+  - rule: Name cannot be empty.

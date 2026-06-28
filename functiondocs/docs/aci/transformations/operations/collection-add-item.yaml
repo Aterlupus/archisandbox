@@ -1,0 +1,43 @@
+schema: operation
+kind: endpoint
+name: AddItemToCollection
+summary: Adds an item to a collection membership list.
+trigger:
+  type: http
+  method: POST
+  path: /api/v1/aci/collections/{uuid}/items
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - itemUuid
+  properties:
+    version:
+      type: int
+    itemUuid:
+      type: string
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - itemUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      itemUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - CollectionItemAdded
+constraints:
+  - rule: Version must match the current collection version.
+  - rule: Item must exist.
+  - rule: Item must not already be in the collection.

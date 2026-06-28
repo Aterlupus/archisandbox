@@ -1,0 +1,47 @@
+schema: operation
+kind: endpoint
+name: CreateCollection
+summary: Creates a new collection with name and description.
+trigger:
+  type: http
+  method: POST
+  path: /api/v1/aci/collections
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - name
+    - description
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+output:
+  type: http
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - itemUuids
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      itemUuids:
+        type: array
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - CollectionCreated
+constraints:
+  - rule: Name cannot be empty.

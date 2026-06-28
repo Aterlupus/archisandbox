@@ -1,0 +1,43 @@
+schema: operation
+kind: endpoint
+name: AmendActorRoles
+summary: Replaces the global role list assigned to an actor.
+trigger:
+  type: http
+  method: PATCH
+  path: /api/v1/aci/actors/{uuid}/roles
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - version
+    - roles
+  properties:
+    version:
+      type: int
+    roles:
+      type: array
+output:
+  type: http
+  status: 200
+  body:
+    required:
+      - uuid
+      - roles
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      roles:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ActorRolesAmended
+constraints:
+  - rule: Version must match the current actor version.
+  - rule: Roles must be unique.
+  - rule: Each role must be one of owner, viewer, consumer, producer.

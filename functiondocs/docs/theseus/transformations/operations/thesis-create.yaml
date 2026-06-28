@@ -1,0 +1,48 @@
+schema: operation
+kind: endpoint
+name: CreateThesis
+summary: Creates a new thesis authored by the authenticated user.
+trigger:
+  type: http
+  method: POST
+  path: /api/v1/theses
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - title
+    - description
+  properties:
+    title:
+      type: string
+    description:
+      type: string
+output:
+  type: http
+  status: 201
+  body:
+    required:
+      - uuid
+      - title
+      - description
+      - authorUuid
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+      authorUuid:
+        type: string
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - ThesisCreated
+triggersJobs:
+  - RebuildThesisSearchProjectionJob
+constraints:
+  - rule: Title cannot be empty.
+  - rule: Title length cannot exceed 255 characters.
+  - rule: Description length cannot exceed 10000 characters.

@@ -1,0 +1,59 @@
+schema: operation
+kind: endpoint
+name: CreateActor
+summary: Creates a new actor with name, description, type, and global roles.
+trigger:
+  type: http
+  method: POST
+  path: /api/v1/aci/actors
+  auth: required
+input:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - type
+    - roles
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    type:
+      type: string
+    roles:
+      type: array
+output:
+  type: http
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - type
+      - roles
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      type:
+        type: string
+      roles:
+        type: array
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - ActorCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Type must be one of person, organization, system.
+  - rule: Roles must be unique.
+  - rule: Each role must be one of owner, viewer, consumer, producer.
