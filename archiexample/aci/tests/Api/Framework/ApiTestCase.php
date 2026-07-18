@@ -104,7 +104,7 @@ abstract class ApiTestCase extends TestCase
 
     private function shouldTruncateEurotaxTestDatabase(): bool
     {
-        return str_ends_with((string) DB::connection('eurotax')->getDatabaseName(), '-test');
+        return str_ends_with((string) DB::connection('eurotax')->getDatabaseName(), '-tests');
     }
 
     private function truncateConnection(Connection $connection): void
@@ -113,14 +113,14 @@ abstract class ApiTestCase extends TestCase
         $connection->statement('SET FOREIGN_KEY_CHECKS=0;');
 
         $dbName = $connection->getDatabaseName();
-        if ($dbName !== 'vash-test' && $dbName !== 'vehis-eurotax-test') {
+        if ($dbName !== 'vash-tests' && $dbName !== 'vehis-eurotax-tests') {
             var_dump('dd', $dbName);
             die;
         }
 
-        if (false === str_ends_with($dbName, '-test')) {
+        if (false === str_ends_with($dbName, '-tests')) {
             throw new \RuntimeException(sprintf(
-                'Refusing to truncate database "%s" because it does not end with "-test".',
+                'Refusing to truncate database "%s" because it does not end with "-tests".',
                 $dbName
             ));
         }
