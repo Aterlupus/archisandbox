@@ -1,0 +1,11 @@
+controllers:
+    resource:
+        path: ../src/Controller/
+        namespace: App\Controller
+    type: attribute
+
+aic_controllers:
+    resource:
+        path: ../src/Aic/Infrastructure/Http/Controller/
+        namespace: Src\Aic\Infrastructure\Http\Controller
+    type: attribute
