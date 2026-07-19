@@ -10,7 +10,7 @@ final class Version20260628153000 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return 'Create AIC item, collection, actor, membership, and actor-item role tables.';
+        return 'Create ACI item, collection, actor, membership, and actor-item role tables.';
     }
 
     public function up(Schema $schema): void

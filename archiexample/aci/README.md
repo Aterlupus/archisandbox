@@ -1,4 +1,4 @@
-# AIC Symfony Backend
+# ACI Symfony Backend
 
 Symfony implementation of the ACI bounded context.
 
@@ -26,7 +26,7 @@ Services:
 
 - `php`: PHP 8.3 FPM Symfony runtime
 - `nginx`: public HTTP entrypoint rooted at `public/`
-- `mysql`: AIC database
+- `mysql`: ACI database
 - `redis`: available for future cache/message work
 - `mailpit`: available for future email work
 
@@ -79,10 +79,10 @@ Error mapping:
 
 ## Architecture
 
-The active AIC code is split by namespace:
+The active ACI code is split by namespace:
 
-- `Src\Aic\Domain`: aggregates, value objects, events, repository interfaces, use cases
-- `Src\Aic\Application`: commands, handlers, response DTOs
-- `Src\Aic\Infrastructure`: Symfony HTTP controllers and Doctrine DBAL repositories
+- `Src\Aci\Domain`: aggregates, value objects, events, repository interfaces, use cases
+- `Src\Aci\Application`: commands, handlers, response DTOs
+- `Src\Aci\Infrastructure`: Symfony HTTP controllers and Doctrine DBAL repositories
 
 `src/Shared` and `src/Core` were copied from Theseus for traceability. Symfony service discovery only registers the framework-neutral Shared Domain/Application classes and the Symfony bus replacement, not the copied Laravel/Illuminate infrastructure.

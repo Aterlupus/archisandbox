@@ -4,8 +4,8 @@ controllers:
         namespace: App\Controller
     type: attribute
 
-aic_controllers:
+aci_controllers:
     resource:
-        path: ../src/Aic/Infrastructure/Http/Controller/
-        namespace: Src\Aic\Infrastructure\Http\Controller
+        path: ../src/Aci/Infrastructure/Http/Controller/
+        namespace: Src\Aci\Infrastructure\Http\Controller
     type: attribute

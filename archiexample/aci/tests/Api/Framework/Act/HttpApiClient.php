@@ -23,9 +23,9 @@ abstract readonly class HttpApiClient
     /**
      * @param array<string, string> $headers
      */
-    protected function delete(string $uri, array $headers = []): ApiResult
+    protected function delete(string $uri, ?array $payload = null, array $headers = []): ApiResult
     {
-        return $this->request('DELETE', $uri, null, $headers);
+        return $this->request('DELETE', $uri, $payload, $headers);
     }
 
     /**
@@ -41,11 +41,18 @@ abstract readonly class HttpApiClient
      * @param array<string, mixed> $payload
      * @param array<string, string> $headers
      */
-    protected function postMultipart(string $uri, array $payload, array $headers = []): ApiResult
+    protected function patch(string $uri, array $payload, array $headers = []): ApiResult
     {
-        $response = $this->testCase->callApiMultipart('POST', $uri, $payload, $headers);
+        return $this->request('PATCH', $uri, $payload, $headers);
+    }
 
-        return new ApiResult($response);
+    /**
+     * @param array<string, mixed> $payload
+     * @param array<string, string> $headers
+     */
+    protected function put(string $uri, array $payload, array $headers = []): ApiResult
+    {
+        return $this->request('PUT', $uri, $payload, $headers);
     }
 
     /**
@@ -54,8 +61,6 @@ abstract readonly class HttpApiClient
      */
     protected function request(string $method, string $uri, ?array $payload = null, array $headers = []): ApiResult
     {
-        $response = $this->testCase->callApi($method, $uri, $payload ?? [], $headers);
-
-        return new ApiResult($response);
+        return $this->testCase->callApi($method, $uri, $payload ?? [], $headers);
     }
 }

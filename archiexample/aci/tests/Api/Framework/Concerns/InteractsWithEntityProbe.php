@@ -4,15 +4,38 @@ declare(strict_types=1);
 
 namespace App\Tests\Api\Framework\Concerns;
 
-use App\Tests\Api\Framework\Probe\EloquentEntityProbe;
+use App\Tests\Api\Framework\Probe\AciEntityProbe;
 use App\Tests\Api\Framework\Probe\EntityProbeInterface;
+use Doctrine\DBAL\Connection;
+use Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface;
+use Src\Aci\Domain\Repository\ActorRepositoryInterface;
+use Src\Aci\Domain\Repository\CollectionRepositoryInterface;
+use Src\Aci\Domain\Repository\ItemRepositoryInterface;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 trait InteractsWithEntityProbe
 {
     private ?EntityProbeInterface $entityProbe = null;
 
+    protected function configureEntityProbe(Connection $connection): void
+    {
+        $container = WebTestCase::getContainer();
+
+        $this->entityProbe = new AciEntityProbe(
+            $connection,
+            $container->get(ItemRepositoryInterface::class),
+            $container->get(CollectionRepositoryInterface::class),
+            $container->get(ActorRepositoryInterface::class),
+            $container->get(ActorItemRoleRepositoryInterface::class),
+        );
+    }
+
     protected function getEntityProbe(): EntityProbeInterface
     {
-        return $this->entityProbe ??= new EloquentEntityProbe();
+        if ($this->entityProbe === null) {
+            throw new \LogicException('Entity probe has not been configured.');
+        }
+
+        return $this->entityProbe;
     }
 }

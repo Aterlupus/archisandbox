@@ -4,27 +4,22 @@ declare(strict_types=1);
 
 namespace App\Tests\Api\Framework\Act;
 
-use Illuminate\Testing\TestResponse;
 use JsonException;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 final readonly class ApiResult
 {
-    public function __construct(private TestResponse $response)
+    public function __construct(private Response $response)
     {
     }
 
     public function getStatusCode(): int
     {
-        return $this->response->baseResponse->getStatusCode();
+        return $this->response->getStatusCode();
     }
 
     public function getRawBody(): string
     {
-        if ($this->response->baseResponse instanceof StreamedResponse) {
-            return $this->response->streamedContent();
-        }
-
         return $this->response->getContent() ?: '';
     }
 
@@ -42,7 +37,7 @@ final readonly class ApiResult
         return $this->response->headers->get($name);
     }
 
-    public function getTestResponse(): TestResponse
+    public function getResponse(): Response
     {
         return $this->response;
     }

@@ -7,26 +7,43 @@ namespace App\Tests\Api\Framework;
 use App\Tests\Api\Framework\Arrange\Mother\AbstractMother;
 use App\Tests\Api\Framework\Concerns\InteractsWithEntityProbe;
 use App\Tests\Api\Framework\Concerns\InteractsWithResponseAssertions;
-use App\Tests\Api\Framework\Persistence\EloquentEntityPersister;
-use Illuminate\Database\Connection;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Testing\TestResponse;
-use Tests\TestCase;
+use App\Tests\Api\Framework\Persistence\RepositoryEntityPersister;
+use Doctrine\DBAL\Connection;
+use Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface;
+use Src\Aci\Domain\Repository\ActorRepositoryInterface;
+use Src\Aci\Domain\Repository\CollectionRepositoryInterface;
+use Src\Aci\Domain\Repository\ItemRepositoryInterface;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 
-abstract class ApiTestCase extends TestCase
+abstract class ApiTestCase extends WebTestCase
 {
     use InteractsWithEntityProbe;
     use InteractsWithResponseAssertions;
+
+    private static bool $mothersConfigured = false;
 
     protected function setUp(): void
     {
         parent::setUp();
 
-        AbstractMother::setEntityPersister(new EloquentEntityPersister());
-        $this->ensureImaginBaseFileExists();
-        $this->truncateDatabase();
+        self::ensureKernelShutdown();
+        static::createClient();
+
+        if (!self::$mothersConfigured) {
+            $container = static::getContainer();
+
+            AbstractMother::setEntityPersister(new RepositoryEntityPersister(
+                $container->get(ItemRepositoryInterface::class),
+                $container->get(CollectionRepositoryInterface::class),
+                $container->get(ActorRepositoryInterface::class),
+                $container->get(ActorItemRoleRepositoryInterface::class),
+            ));
+            self::$mothersConfigured = true;
+        }
+
+        $this->configureEntityProbe(static::getContainer()->get(Connection::class));
+        $this->truncateAciTables();
     }
 
     /**
@@ -57,80 +74,77 @@ abstract class ApiTestCase extends TestCase
         return $entityProbe->count($class, $criteria);
     }
 
-    /**
-     * @param array<string, mixed> $payload
-     * @param array<string, string> $headers
-     */
-    public function callApi(string $method, string $uri, array $payload = [], array $headers = []): TestResponse
+    public function getHttpClient(): KernelBrowser
     {
-        return $this->json($method, $uri, $payload, $headers);
+        $client = static::getClient();
+
+        if (null === $client) {
+            throw new \RuntimeException('KernelBrowser is not initialized. Call createClient() first.');
+        }
+
+        return $client;
     }
 
     /**
      * @param array<string, mixed> $payload
      * @param array<string, string> $headers
      */
-    public function callApiMultipart(string $method, string $uri, array $payload = [], array $headers = []): TestResponse
+    public function callApi(string $method, string $uri, array $payload = [], array $headers = []): Act\ApiResult
     {
-        return $this->post($uri, $payload, $headers);
+        return (new Act\HttpApiTunnel())->exchange(
+            $this,
+            $method,
+            $uri,
+            $payload,
+            $this->normalizeHeaders($headers),
+        );
     }
 
     public static function getService(string $class): object
     {
-        return test()->app->make($class);
+        return static::getContainer()->get($class);
     }
 
-    public static function mockService(string $class, object $mock): void
+    /**
+     * @param array<string, string> $headers
+     *
+     * @return array<string, string>
+     */
+    private function normalizeHeaders(array $headers): array
     {
-        test()->app->instance($class, $mock);
-    }
+        $normalized = [];
 
-    private function ensureImaginBaseFileExists(): void
-    {
-        if (!Storage::exists('imagin/imagin_base.json')) {
-            Storage::makeDirectory('imagin');
-            Storage::put('imagin/imagin_base.json', '{}');
-        }
-    }
-
-    private function truncateDatabase(): void
-    {
-        $this->truncateConnection(DB::connection());
-
-        if ($this->shouldTruncateEurotaxTestDatabase()) {
-            $this->truncateConnection(DB::connection('eurotax'));
-        }
-    }
-
-    private function shouldTruncateEurotaxTestDatabase(): bool
-    {
-        return str_ends_with((string) DB::connection('eurotax')->getDatabaseName(), '-tests');
-    }
-
-    private function truncateConnection(Connection $connection): void
-    {
-        $connection->statement('SET SESSION lock_wait_timeout = 10;');
-        $connection->statement('SET FOREIGN_KEY_CHECKS=0;');
-
-        $dbName = $connection->getDatabaseName();
-        if ($dbName !== 'vash-tests' && $dbName !== 'vehis-eurotax-tests') {
-            var_dump('dd', $dbName);
-            die;
+        foreach ($headers as $name => $value) {
+            $normalized[sprintf('HTTP_%s', strtoupper(str_replace('-', '_', $name)))] = $value;
         }
 
-        if (false === str_ends_with($dbName, '-tests')) {
+        return $normalized;
+    }
+
+    private function truncateAciTables(): void
+    {
+        $connection = static::getContainer()->get(Connection::class);
+        $databaseName = (string) $connection->getDatabase();
+
+        if (!str_ends_with($databaseName, '_test')) {
             throw new \RuntimeException(sprintf(
-                'Refusing to truncate database "%s" because it does not end with "-tests".',
-                $dbName
+                'Refusing to truncate database "%s" because it does not end with "_test".',
+                $databaseName,
             ));
         }
 
-        foreach (Schema::connection($connection->getName())->getTableListing() as $tableName) {
-            if ($tableName !== 'migrations') {
-                $connection->table($tableName)->truncate();
-            }
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
+
+        foreach ([
+            'aci_actor_item_roles',
+            'aci_collection_items',
+            'aci_actors',
+            'aci_collections',
+            'aci_items',
+        ] as $tableName) {
+            $connection->executeStatement(sprintf('TRUNCATE TABLE %s', $tableName));
         }
 
-        $connection->statement('SET FOREIGN_KEY_CHECKS=1;');
+        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
     }
 }

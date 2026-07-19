@@ -1,0 +1,85 @@
+PROJECT_NAME = aci
+PHP_SERVICE = php
+COMPOSE = docker compose
+APP_PORT = 8080
+TEST_DATABASE = aci_test
+
+.DEFAULT_GOAL := help
+
+.PHONY: help up stop down build bash ps init migrate clear-cache \
+	phpunit-init phpunit phpunit-api phpunit-api-testdox
+
+## Show available commands and their descriptions
+help:
+	@echo "ACI Symfony backend — development commands"
+	@echo ""
+	@awk '/^## / { desc=substr($$0, 4); getline; if ($$0 ~ /^[a-zA-Z0-9_-]+:/) { sub(/:.*/, "", $$0); printf "  \033[36m%-22s\033[0m %s\n", $$0, desc } }' $(MAKEFILE_LIST) | sort
+
+## Start containers in the background
+up:
+	$(COMPOSE) up -d
+
+## Stop running containers without removing them
+stop:
+	$(COMPOSE) stop
+
+## Stop and remove containers, networks, and default volumes
+down:
+	$(COMPOSE) down
+
+## Build or rebuild Docker images
+build:
+	$(COMPOSE) build
+
+## Open an interactive bash shell in the PHP container
+bash:
+	$(COMPOSE) exec $(PHP_SERVICE) bash
+
+## Show container status
+ps:
+	$(COMPOSE) ps
+
+## First-time setup: build, start, install deps, migrate, and init test DB
+init:
+	@test -f phpunit.xml || cp phpunit.dist.xml phpunit.xml
+	$(COMPOSE) build
+	$(MAKE) up
+	$(COMPOSE) exec $(PHP_SERVICE) composer install
+	$(COMPOSE) exec $(PHP_SERVICE) chmod -R 775 var
+	$(MAKE) migrate
+	$(MAKE) --no-print-directory -s phpunit-init
+	@echo ""
+	@status=$$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:$(APP_PORT)); \
+	if [ "$$status" != "000" ]; then \
+		echo "✅ \033[1;32mAPP RUNNING\033[0m on http://localhost:$(APP_PORT) (HTTP $$status)\n"; \
+	else \
+		echo "❌ \033[1;31mAPP NOT RESPONDING\033[0m on http://localhost:$(APP_PORT)"; \
+	fi
+
+## Run Doctrine migrations against the dev database
+migrate:
+	$(COMPOSE) exec $(PHP_SERVICE) php bin/console doctrine:migrations:migrate --no-interaction
+
+## Clear the Symfony application cache
+clear-cache:
+	$(COMPOSE) exec $(PHP_SERVICE) php bin/console cache:clear
+
+## Create the test database and run migrations (internal prerequisite)
+phpunit-init:
+	$(COMPOSE) exec -T mysql mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS \`$(TEST_DATABASE)\`; GRANT ALL PRIVILEGES ON \`$(TEST_DATABASE)\`.* TO 'admin'@'%'; FLUSH PRIVILEGES;"
+	$(COMPOSE) exec -T $(PHP_SERVICE) php bin/console doctrine:migrations:migrate --no-interaction --env=test
+
+## Run the full PHPUnit test suite
+phpunit:
+	$(MAKE) --no-print-directory -s phpunit-init
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit
+
+## Run API integration tests
+phpunit-api:
+	$(MAKE) --no-print-directory -s phpunit-init
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api
+
+## Run API tests with human-readable testdox output
+phpunit-api-testdox:
+	$(MAKE) --no-print-directory -s phpunit-init
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api --testdox --no-progress

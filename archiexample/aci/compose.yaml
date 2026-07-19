@@ -18,7 +18,7 @@ services:
       mailpit:
         condition: service_started
     networks:
-      - aic
+      - aci
 
   nginx:
     image: nginx:1.27-alpine
@@ -31,7 +31,7 @@ services:
     depends_on:
       - php
     networks:
-      - aic
+      - aci
 
   mysql:
     image: mysql:8.0
@@ -51,7 +51,7 @@ services:
     ports:
       - "${MYSQL_PORT:-3306}:3306"
     networks:
-      - aic
+      - aci
 
   redis:
     image: redis:7-alpine
@@ -59,7 +59,7 @@ services:
     ports:
       - "${REDIS_PORT:-6379}:6379"
     networks:
-      - aic
+      - aci
 
   mailpit:
     image: axllent/mailpit:latest
@@ -68,11 +68,11 @@ services:
       - "${MAILPIT_SMTP_PORT:-1025}:1025"
       - "${MAILPIT_HTTP_PORT:-8025}:8025"
     networks:
-      - aic
+      - aci
 
 volumes:
   mysql_data:
 
 networks:
-  aic:
+  aci:
     driver: bridge

@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Api\Aci\Arrange\RequestFactory;
+
+use App\Tests\Api\Framework\Arrange\RequestFactory\RequestFactoryInterface;
+use Src\Aci\Domain\Data\ActorRoleMap;
+
+final class SetActorItemRoleRequestFactory implements RequestFactoryInterface
+{
+    /**
+     * @return array{version: int, role: string}
+     */
+    public static function valid(int $version, string $role = ActorRoleMap::VIEWER): array
+    {
+        return [
+            'version' => $version,
+            'role' => $role,
+        ];
+    }
+}

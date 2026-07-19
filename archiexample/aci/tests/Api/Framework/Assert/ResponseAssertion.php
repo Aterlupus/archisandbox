@@ -36,19 +36,16 @@ final readonly class ResponseAssertion
         return $this;
     }
 
-    /**
-     * @param list<string> $expectedFields
-     */
-    public function hasValidationErrors(array $expectedFields): self
+    public function hasError(int $expectedStatus, ?string $expectedMessage = null): self
     {
-        ResponseAssert::assertValidationErrors($this->result, $expectedFields);
+        ResponseAssert::assertError($this->result, $expectedStatus, $expectedMessage);
 
         return $this;
     }
 
-    public function isUnauthorized(): self
+    public function hasErrorContaining(int $expectedStatus, string $expectedSubstring): self
     {
-        ResponseAssert::assertUnauthorized($this->result);
+        ResponseAssert::assertErrorContains($this->result, $expectedStatus, $expectedSubstring);
 
         return $this;
     }

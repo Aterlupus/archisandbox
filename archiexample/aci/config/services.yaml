@@ -20,15 +20,21 @@ services:
     App\:
         resource: '../src/'
         exclude:
-            - '../src/Aic/'
+            - '../src/Aci/'
             - '../src/Core/'
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
             - '../src/Shared/'
 
-    Src\Aic\:
-        resource: '../src/Aic/'
+    Src\Aci\:
+        resource: '../src/Aci/'
+        exclude:
+            - '../src/Aci/Infrastructure/Http/Controller/'
+
+    Src\Aci\Infrastructure\Http\Controller\:
+        resource: '../src/Aci/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
 
     Src\Shared\Domain\:
         resource: '../src/Shared/Domain/'
@@ -43,17 +49,17 @@ services:
     Src\Shared\Application\Bus\CommandBusInterface:
         alias: Src\Shared\Infrastructure\Bus\SymfonyCommandBus
 
-    Src\Aic\Domain\Repository\ItemRepositoryInterface:
-        alias: Src\Aic\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
+    Src\Aci\Domain\Repository\ItemRepositoryInterface:
+        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
 
-    Src\Aic\Domain\Repository\CollectionRepositoryInterface:
-        alias: Src\Aic\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
+    Src\Aci\Domain\Repository\CollectionRepositoryInterface:
+        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
 
-    Src\Aic\Domain\Repository\ActorRepositoryInterface:
-        alias: Src\Aic\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
+    Src\Aci\Domain\Repository\ActorRepositoryInterface:
+        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
 
-    Src\Aic\Domain\Repository\ActorItemRoleRepositoryInterface:
-        alias: Src\Aic\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
+    Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface:
+        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

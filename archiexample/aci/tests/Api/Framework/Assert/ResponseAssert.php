@@ -36,50 +36,26 @@ final class ResponseAssert
         Assert::assertStringStartsWith('application/json', $contentType);
     }
 
-    public static function assertErrors(ApiResult $result, array $expectedErrors): void
+    public static function assertError(ApiResult $result, int $expectedStatus, ?string $expectedMessage = null): void
     {
+        self::assertStatus($result, $expectedStatus);
+
         $content = $result->getJsonBody();
         Assert::assertIsArray($content);
-        Assert::assertArrayHasKey('errors', $content);
-        Assert::assertArrayHasKey('count', $content);
-        Assert::assertCount(count($expectedErrors), $content['errors']);
-        Assert::assertSame(count($expectedErrors), $content['count']);
+        Assert::assertArrayHasKey('error', $content);
 
-        foreach ($expectedErrors as $index => $expectedError) {
-            Assert::assertSame($expectedError, $content['errors'][$index]['message']);
+        if ($expectedMessage !== null) {
+            Assert::assertSame($expectedMessage, $content['error']);
         }
     }
 
-    /**
-     * @param list<string> $expectedFields
-     */
-    public static function assertValidationErrors(ApiResult $result, array $expectedFields): void
+    public static function assertErrorContains(ApiResult $result, int $expectedStatus, string $expectedSubstring): void
     {
-        $content = $result->getJsonBody();
-        Assert::assertIsArray($content);
-        Assert::assertArrayHasKey('errors', $content);
-        Assert::assertIsArray($content['errors']);
-
-        foreach ($expectedFields as $field) {
-            Assert::assertArrayHasKey($field, $content['errors'], sprintf('Expected validation error for field "%s".', $field));
-            Assert::assertNotEmpty($content['errors'][$field]);
-        }
-    }
-
-    /**
-     * @param list<string> $expectedFields
-     */
-    public static function assertSessionHasValidationErrors(ApiResult $result, array $expectedFields): void
-    {
-        $result->getTestResponse()->assertSessionHasErrors($expectedFields);
-    }
-
-    public static function assertUnauthorized(ApiResult $result): void
-    {
-        self::assertStatus($result, 401);
+        self::assertStatus($result, $expectedStatus);
 
         $content = $result->getJsonBody();
         Assert::assertIsArray($content);
-        Assert::assertArrayHasKey('message', $content);
+        Assert::assertArrayHasKey('error', $content);
+        Assert::assertStringContainsString($expectedSubstring, (string) $content['error']);
     }
 }

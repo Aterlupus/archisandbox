@@ -1,6 +1,6 @@
 {
-    "name": "archiexample/aic",
-    "description": "Symfony backend for the AIC bounded context.",
+    "name": "archiexample/aci",
+    "description": "Symfony backend for the ACI bounded context.",
     "type": "project",
     "license": "proprietary",
     "minimum-stability": "stable",
@@ -67,10 +67,15 @@
             "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "@fix-framework-tests-config"
         ],
         "post-update-cmd": [
-            "@auto-scripts"
+            "@auto-scripts",
+            "@fix-framework-tests-config"
+        ],
+        "fix-framework-tests-config": [
+            "bash -c '[ -f vendor/symfony/framework-bundle/Resources/config/test.php ] && cp vendor/symfony/framework-bundle/Resources/config/test.php vendor/symfony/framework-bundle/Resources/config/tests.php || true'"
         ]
     },
     "conflict": {
@@ -81,5 +86,10 @@
             "allow-contrib": false,
             "require": "7.2.*"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5",
+        "symfony/browser-kit": "7.2.*",
+        "symfony/css-selector": "7.2.*"
     }
 }

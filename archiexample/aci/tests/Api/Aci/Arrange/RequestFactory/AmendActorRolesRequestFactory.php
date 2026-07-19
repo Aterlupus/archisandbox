@@ -1,0 +1,24 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Api\Aci\Arrange\RequestFactory;
+
+use App\Tests\Api\Framework\Arrange\RequestFactory\RequestFactoryInterface;
+use Src\Aci\Domain\Data\ActorRoleMap;
+
+final class AmendActorRolesRequestFactory implements RequestFactoryInterface
+{
+    /**
+     * @param string[] $roles
+     *
+     * @return array{version: int, roles: string[]}
+     */
+    public static function valid(int $version, array $roles = [ActorRoleMap::PRODUCER]): array
+    {
+        return [
+            'version' => $version,
+            'roles' => $roles,
+        ];
+    }
+}
