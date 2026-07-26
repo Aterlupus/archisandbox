@@ -25,7 +25,6 @@ services:
             - '../src/Item/'
             - '../src/Core/'
             - '../src/DependencyInjection/'
-            - '../src/Entity/'
             - '../src/Kernel.php'
             - '../src/Shared/'
 
