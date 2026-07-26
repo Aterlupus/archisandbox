@@ -20,4 +20,14 @@ final class CreateCollectionRequestFactory implements RequestFactoryInterface
             'description' => $description,
         ];
     }
+
+    /**
+     * @return array{name: string}
+     */
+    public static function invalidMissingDescription(string $name = 'Only name'): array
+    {
+        return [
+            'name' => $name,
+        ];
+    }
 }

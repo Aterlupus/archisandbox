@@ -26,4 +26,19 @@ final class CreateItemRequestFactory implements RequestFactoryInterface
             'type' => $type,
         ];
     }
+
+    /**
+     * @return array{name: string, description: string, status: string}
+     */
+    public static function invalidMissingType(
+        string $name = 'Missing fields item',
+        string $description = 'Description only',
+        string $status = ItemStatusMap::PLANNED,
+    ): array {
+        return [
+            'name' => $name,
+            'description' => $description,
+            'status' => $status,
+        ];
+    }
 }

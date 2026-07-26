@@ -11,16 +11,19 @@ use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRoleActorUuid;
 use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRoleItemUuid;
 use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRoleRole;
 use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRoleUuid;
-use Src\Item\Domain\Aggregate\Item;
 use Src\Actor\Domain\Data\ActorRoleMap;
+use Src\Item\Domain\Aggregate\Item;
 
 final class ActorItemRoleMother extends AbstractMother
 {
     public static function create(
-        Actor $actor,
-        Item $item,
+        ?Actor $actor = null,
+        ?Item $item = null,
         string $role = ActorRoleMap::VIEWER,
     ): ActorItemRole {
+        $actor ??= ActorMother::create();
+        $item ??= ItemMother::create();
+
         $actorItemRole = ActorItemRole::create(
             ActorItemRoleUuid::createNew(),
             ActorItemRoleActorUuid::create($actor->getUuid()->getValue()),

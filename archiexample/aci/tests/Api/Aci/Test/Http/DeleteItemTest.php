@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Test\Http;
 
 use App\Tests\Api\Aci\AciTestCase;
-use App\Tests\Api\Aci\Arrange\Mother\CollectionMother;
+use App\Tests\Api\Aci\Arrange\Fixture\CollectionWithItemFixture;
 use App\Tests\Api\Aci\Arrange\Mother\ItemMother;
 use App\Tests\Api\Aci\Arrange\RequestFactory\DeleteVersionedEntityRequestFactory;
 use App\Tests\Api\Aci\Assert\ItemStoreAssert;
@@ -55,11 +55,10 @@ final class DeleteItemTest extends AciTestCase
 
     public function testItReturnsConflictWhenItemIsReferencedByCollection(): void
     {
-        $item = ItemMother::create();
-        CollectionMother::create(items: [$item]);
-        $payload = DeleteVersionedEntityRequestFactory::valid($item->getVersion()->getValue());
+        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $payload = DeleteVersionedEntityRequestFactory::valid($context->item->getVersion()->getValue());
 
-        $response = $this->aciClient()->deleteItem($item->getUuid()->getValue(), $payload);
+        $response = $this->aciClient()->deleteItem($context->item->getUuid()->getValue(), $payload);
 
         ResponseAssert::assertError(
             $response,

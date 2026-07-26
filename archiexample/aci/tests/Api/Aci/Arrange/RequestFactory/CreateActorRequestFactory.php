@@ -28,4 +28,19 @@ final class CreateActorRequestFactory implements RequestFactoryInterface
             'roles' => $roles,
         ];
     }
+
+    /**
+     * @return array{name: string, description: string, type: string}
+     */
+    public static function invalidMissingRoles(
+        string $name = 'Actor without roles',
+        string $description = 'Description',
+        string $type = ActorTypeMap::PERSON,
+    ): array {
+        return [
+            'name' => $name,
+            'description' => $description,
+            'type' => $type,
+        ];
+    }
 }

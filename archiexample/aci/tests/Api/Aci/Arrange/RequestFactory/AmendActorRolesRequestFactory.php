@@ -21,4 +21,15 @@ final class AmendActorRolesRequestFactory implements RequestFactoryInterface
             'roles' => $roles,
         ];
     }
+
+    /**
+     * @return array{version: int, roles: string[]}
+     */
+    public static function invalidRole(int $version, string $role = 'invalid-role'): array
+    {
+        return [
+            'version' => $version,
+            'roles' => [$role],
+        ];
+    }
 }

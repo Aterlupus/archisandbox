@@ -5,7 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Test\Http;
 
 use App\Tests\Api\Aci\AciTestCase;
-use App\Tests\Api\Aci\Arrange\Mother\CollectionMother;
+use App\Tests\Api\Aci\Arrange\Fixture\CollectionAndItemFixture;
+use App\Tests\Api\Aci\Arrange\Fixture\CollectionWithItemFixture;
 use App\Tests\Api\Aci\Arrange\Mother\ItemMother;
 use App\Tests\Api\Aci\Arrange\RequestFactory\DeleteVersionedEntityRequestFactory;
 use App\Tests\Api\Aci\Assert\CollectionStoreAssert;
@@ -17,13 +18,12 @@ final class RemoveItemFromCollectionTest extends AciTestCase
 {
     public function testItRemovesItemFromCollection(): void
     {
-        $item = ItemMother::create();
-        $collection = CollectionMother::create(items: [$item]);
-        $payload = DeleteVersionedEntityRequestFactory::valid($collection->getVersion()->getValue());
+        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue());
 
         $response = $this->aciClient()->removeItemFromCollection(
-            $collection->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->collection->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 
@@ -34,14 +34,14 @@ final class RemoveItemFromCollectionTest extends AciTestCase
         $body = $response->getJsonBody();
         self::assertIsArray($body);
         self::assertSame([], $body['itemUuids']);
-        self::assertSame($collection->getVersion()->getValue() + 1, $body['version']);
+        self::assertSame($context->collection->getVersion()->getValue() + 1, $body['version']);
 
         (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
-            $collection->getUuid()->getValue(),
-            $collection->getName()->getValue(),
-            $collection->getDescription()->getValue(),
+            $context->collection->getUuid()->getValue(),
+            $context->collection->getName()->getValue(),
+            $context->collection->getDescription()->getValue(),
             [],
-            $collection->getVersion()->getValue() + 1,
+            $context->collection->getVersion()->getValue() + 1,
         );
     }
 
@@ -58,13 +58,12 @@ final class RemoveItemFromCollectionTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenItemIsNotInCollection(): void
     {
-        $collection = CollectionMother::create();
-        $item = ItemMother::create();
-        $payload = DeleteVersionedEntityRequestFactory::valid($collection->getVersion()->getValue());
+        $context = (new CollectionAndItemFixture())->build()->getContext();
+        $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue());
 
         $response = $this->aciClient()->removeItemFromCollection(
-            $collection->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->collection->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 
@@ -77,13 +76,12 @@ final class RemoveItemFromCollectionTest extends AciTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $item = ItemMother::create();
-        $collection = CollectionMother::create(items: [$item]);
-        $payload = DeleteVersionedEntityRequestFactory::valid($collection->getVersion()->getValue() + 1);
+        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue() + 1);
 
         $response = $this->aciClient()->removeItemFromCollection(
-            $collection->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->collection->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 

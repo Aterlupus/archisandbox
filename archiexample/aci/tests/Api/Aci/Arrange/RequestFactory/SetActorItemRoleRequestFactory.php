@@ -19,4 +19,15 @@ final class SetActorItemRoleRequestFactory implements RequestFactoryInterface
             'role' => $role,
         ];
     }
+
+    /**
+     * @return array{version: int, role: string}
+     */
+    public static function invalidRole(int $version, string $role = 'invalid-role'): array
+    {
+        return [
+            'version' => $version,
+            'role' => $role,
+        ];
+    }
 }

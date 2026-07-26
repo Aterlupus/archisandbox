@@ -5,9 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Test\Http;
 
 use App\Tests\Api\Aci\AciTestCase;
-use App\Tests\Api\Aci\Arrange\Mother\ActorItemRoleMother;
+use App\Tests\Api\Aci\Arrange\Fixture\ActorWithItemRoleFixture;
 use App\Tests\Api\Aci\Arrange\Mother\ActorMother;
-use App\Tests\Api\Aci\Arrange\Mother\ItemMother;
 use App\Tests\Api\Aci\Arrange\RequestFactory\DeleteVersionedEntityRequestFactory;
 use App\Tests\Api\Aci\Assert\ActorStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
@@ -56,12 +55,10 @@ final class DeleteActorTest extends AciTestCase
 
     public function testItReturnsConflictWhenActorHasItemRoleAssignments(): void
     {
-        $actor = ActorMother::create();
-        $item = ItemMother::create();
-        ActorItemRoleMother::create($actor, $item);
-        $payload = DeleteVersionedEntityRequestFactory::valid($actor->getVersion()->getValue());
+        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $payload = DeleteVersionedEntityRequestFactory::valid($context->actor->getVersion()->getValue());
 
-        $response = $this->aciClient()->deleteActor($actor->getUuid()->getValue(), $payload);
+        $response = $this->aciClient()->deleteActor($context->actor->getUuid()->getValue(), $payload);
 
         ResponseAssert::assertError(
             $response,

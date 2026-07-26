@@ -53,10 +53,7 @@ final class AmendActorRolesTest extends AciTestCase
     public function testItReturnsValidationErrorWhenRolesAreInvalid(): void
     {
         $actor = ActorMother::create();
-        $payload = [
-            'version' => $actor->getVersion()->getValue(),
-            'roles' => ['invalid-role'],
-        ];
+        $payload = AmendActorRolesRequestFactory::invalidRole($actor->getVersion()->getValue());
 
         $response = $this->aciClient()->amendActorRoles($actor->getUuid()->getValue(), $payload);
 

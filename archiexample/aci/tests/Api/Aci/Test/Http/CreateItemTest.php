@@ -8,8 +8,6 @@ use App\Tests\Api\Aci\AciTestCase;
 use App\Tests\Api\Aci\Arrange\RequestFactory\CreateItemRequestFactory;
 use App\Tests\Api\Aci\Assert\ItemStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
-use Src\Item\Domain\Data\ItemStatusMap;
-use Src\Item\Domain\Data\ItemTypeMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class CreateItemTest extends AciTestCase
@@ -75,11 +73,7 @@ final class CreateItemTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
     {
-        $response = $this->aciClient()->createItem([
-            'name' => 'Missing fields item',
-            'description' => 'Description only',
-            'status' => ItemStatusMap::PLANNED,
-        ]);
+        $response = $this->aciClient()->createItem(CreateItemRequestFactory::invalidMissingType());
 
         ResponseAssert::assertErrorContains(
             $response,

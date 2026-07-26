@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Test\Http;
 
 use App\Tests\Api\Aci\AciTestCase;
+use App\Tests\Api\Aci\Arrange\Fixture\ActorAndItemFixture;
 use App\Tests\Api\Aci\Arrange\Mother\ActorMother;
 use App\Tests\Api\Aci\Arrange\Mother\ItemMother;
 use App\Tests\Api\Aci\Arrange\RequestFactory\SetActorItemRoleRequestFactory;
@@ -18,13 +19,12 @@ final class SetActorItemRoleTest extends AciTestCase
 {
     public function testItSetsActorItemRole(): void
     {
-        $actor = ActorMother::create();
-        $item = ItemMother::create();
-        $payload = SetActorItemRoleRequestFactory::valid($actor->getVersion()->getValue());
+        $context = (new ActorAndItemFixture())->build()->getContext();
+        $payload = SetActorItemRoleRequestFactory::valid($context->actor->getVersion()->getValue());
 
         $response = $this->aciClient()->setActorItemRole(
-            $actor->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 
@@ -34,21 +34,21 @@ final class SetActorItemRoleTest extends AciTestCase
 
         $body = $response->getJsonBody();
         self::assertIsArray($body);
-        self::assertSame($actor->getUuid()->getValue(), $body['actorUuid']);
-        self::assertSame($item->getUuid()->getValue(), $body['itemUuid']);
+        self::assertSame($context->actor->getUuid()->getValue(), $body['actorUuid']);
+        self::assertSame($context->item->getUuid()->getValue(), $body['itemUuid']);
         self::assertSame($payload['role'], $body['role']);
 
         (new ActorItemRoleStoreAssert($this->getEntityProbe()))->assertStored(
-            $actor->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload['role'],
         );
         (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
-            $actor->getUuid()->getValue(),
-            $actor->getName()->getValue(),
-            $actor->getDescription()->getValue(),
-            $actor->getType()->getValue(),
-            $actor->getRoles()->getValue(),
+            $context->actor->getUuid()->getValue(),
+            $context->actor->getName()->getValue(),
+            $context->actor->getDescription()->getValue(),
+            $context->actor->getType()->getValue(),
+            $context->actor->getRoles()->getValue(),
             2,
         );
     }
@@ -77,16 +77,12 @@ final class SetActorItemRoleTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenRoleIsInvalid(): void
     {
-        $actor = ActorMother::create();
-        $item = ItemMother::create();
-        $payload = [
-            'version' => $actor->getVersion()->getValue(),
-            'role' => 'invalid-role',
-        ];
+        $context = (new ActorAndItemFixture())->build()->getContext();
+        $payload = SetActorItemRoleRequestFactory::invalidRole($context->actor->getVersion()->getValue());
 
         $response = $this->aciClient()->setActorItemRole(
-            $actor->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 
@@ -95,13 +91,12 @@ final class SetActorItemRoleTest extends AciTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $actor = ActorMother::create();
-        $item = ItemMother::create();
-        $payload = SetActorItemRoleRequestFactory::valid($actor->getVersion()->getValue() + 1);
+        $context = (new ActorAndItemFixture())->build()->getContext();
+        $payload = SetActorItemRoleRequestFactory::valid($context->actor->getVersion()->getValue() + 1);
 
         $response = $this->aciClient()->setActorItemRole(
-            $actor->getUuid()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
             $payload,
         );
 

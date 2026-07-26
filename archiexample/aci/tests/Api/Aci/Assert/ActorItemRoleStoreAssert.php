@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Api\Aci\Assert;
 
-use App\Tests\Api\Framework\Probe\AciEntityProbe;
+use App\Tests\Api\Aci\Probe\AciEntityProbe;
 use App\Tests\Api\Framework\Probe\EntityProbeInterface;
 use PHPUnit\Framework\Assert;
 

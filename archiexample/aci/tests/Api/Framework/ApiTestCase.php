@@ -4,24 +4,15 @@ declare(strict_types=1);
 
 namespace App\Tests\Api\Framework;
 
-use App\Tests\Api\Framework\Arrange\Mother\AbstractMother;
 use App\Tests\Api\Framework\Concerns\InteractsWithEntityProbe;
 use App\Tests\Api\Framework\Concerns\InteractsWithResponseAssertions;
-use App\Tests\Api\Framework\Persistence\RepositoryEntityPersister;
-use Doctrine\DBAL\Connection;
-use Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface;
-use Src\Actor\Domain\Repository\ActorRepositoryInterface;
-use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
-use Src\Item\Domain\Repository\ItemRepositoryInterface;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 abstract class ApiTestCase extends WebTestCase
 {
     use InteractsWithEntityProbe;
     use InteractsWithResponseAssertions;
-
-    private static bool $mothersConfigured = false;
 
     protected function setUp(): void
     {
@@ -29,21 +20,6 @@ abstract class ApiTestCase extends WebTestCase
 
         self::ensureKernelShutdown();
         static::createClient();
-
-        if (!self::$mothersConfigured) {
-            $container = static::getContainer();
-
-            AbstractMother::setEntityPersister(new RepositoryEntityPersister(
-                $container->get(ItemRepositoryInterface::class),
-                $container->get(CollectionRepositoryInterface::class),
-                $container->get(ActorRepositoryInterface::class),
-                $container->get(ActorItemRoleRepositoryInterface::class),
-            ));
-            self::$mothersConfigured = true;
-        }
-
-        $this->configureEntityProbe(static::getContainer()->get(Connection::class));
-        $this->truncateAciTables();
     }
 
     /**
@@ -119,32 +95,5 @@ abstract class ApiTestCase extends WebTestCase
         }
 
         return $normalized;
-    }
-
-    private function truncateAciTables(): void
-    {
-        $connection = static::getContainer()->get(Connection::class);
-        $databaseName = (string) $connection->getDatabase();
-
-        if (!str_ends_with($databaseName, '_test')) {
-            throw new \RuntimeException(sprintf(
-                'Refusing to truncate database "%s" because it does not end with "_test".',
-                $databaseName,
-            ));
-        }
-
-        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
-
-        foreach ([
-            'aci_actor_item_roles',
-            'aci_collection_items',
-            'aci_actors',
-            'aci_collections',
-            'aci_items',
-        ] as $tableName) {
-            $connection->executeStatement(sprintf('TRUNCATE TABLE %s', $tableName));
-        }
-
-        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
     }
 }

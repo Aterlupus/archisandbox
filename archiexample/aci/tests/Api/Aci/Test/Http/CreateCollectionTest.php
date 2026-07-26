@@ -49,7 +49,7 @@ final class CreateCollectionTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
     {
-        $response = $this->aciClient()->createCollection(['name' => 'Only name']);
+        $response = $this->aciClient()->createCollection(CreateCollectionRequestFactory::invalidMissingDescription());
 
         ResponseAssert::assertErrorContains(
             $response,

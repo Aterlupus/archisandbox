@@ -2,19 +2,20 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Api\Framework\Persistence;
+namespace App\Tests\Api\Aci\Persistence;
 
+use App\Tests\Api\Framework\Persistence\EntityPersisterInterface;
 use InvalidArgumentException;
 use Src\Actor\Domain\Aggregate\Actor;
 use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRole;
-use Src\Collection\Domain\Aggregate\Collection;
-use Src\Item\Domain\Aggregate\Item;
 use Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface;
 use Src\Actor\Domain\Repository\ActorRepositoryInterface;
+use Src\Collection\Domain\Aggregate\Collection;
 use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
+use Src\Item\Domain\Aggregate\Item;
 use Src\Item\Domain\Repository\ItemRepositoryInterface;
 
-final readonly class RepositoryEntityPersister implements EntityPersisterInterface
+final readonly class AciRepositoryEntityPersister implements EntityPersisterInterface
 {
     public function __construct(
         private ItemRepositoryInterface $itemRepository,

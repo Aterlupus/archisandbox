@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Test\Http;
 
 use App\Tests\Api\Aci\AciTestCase;
+use App\Tests\Api\Aci\Arrange\Fixture\CollectionAndItemFixture;
+use App\Tests\Api\Aci\Arrange\Fixture\CollectionWithItemFixture;
 use App\Tests\Api\Aci\Arrange\Mother\CollectionMother;
 use App\Tests\Api\Aci\Arrange\Mother\ItemMother;
 use App\Tests\Api\Aci\Arrange\RequestFactory\AddItemToCollectionRequestFactory;
@@ -17,14 +19,13 @@ final class AddItemToCollectionTest extends AciTestCase
 {
     public function testItAddsItemToCollection(): void
     {
-        $collection = CollectionMother::create();
-        $item = ItemMother::create();
+        $context = (new CollectionAndItemFixture())->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
-            $collection->getVersion()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->collection->getVersion()->getValue(),
+            $context->item->getUuid()->getValue(),
         );
 
-        $response = $this->aciClient()->addItemToCollection($collection->getUuid()->getValue(), $payload);
+        $response = $this->aciClient()->addItemToCollection($context->collection->getUuid()->getValue(), $payload);
 
         $this->assertResponse($response)
             ->hasStatus(Response::HTTP_OK)
@@ -32,14 +33,14 @@ final class AddItemToCollectionTest extends AciTestCase
 
         $body = $response->getJsonBody();
         self::assertIsArray($body);
-        self::assertSame([$item->getUuid()->getValue()], $body['itemUuids']);
+        self::assertSame([$context->item->getUuid()->getValue()], $body['itemUuids']);
         self::assertSame(2, $body['version']);
 
         (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
-            $collection->getUuid()->getValue(),
-            $collection->getName()->getValue(),
-            $collection->getDescription()->getValue(),
-            [$item->getUuid()->getValue()],
+            $context->collection->getUuid()->getValue(),
+            $context->collection->getName()->getValue(),
+            $context->collection->getDescription()->getValue(),
+            [$context->item->getUuid()->getValue()],
             2,
         );
     }
@@ -71,14 +72,13 @@ final class AddItemToCollectionTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenItemAlreadyInCollection(): void
     {
-        $item = ItemMother::create();
-        $collection = CollectionMother::create(items: [$item]);
+        $context = (new CollectionWithItemFixture())->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
-            $collection->getVersion()->getValue(),
-            $item->getUuid()->getValue(),
+            $context->collection->getVersion()->getValue(),
+            $context->item->getUuid()->getValue(),
         );
 
-        $response = $this->aciClient()->addItemToCollection($collection->getUuid()->getValue(), $payload);
+        $response = $this->aciClient()->addItemToCollection($context->collection->getUuid()->getValue(), $payload);
 
         ResponseAssert::assertError(
             $response,
@@ -89,14 +89,13 @@ final class AddItemToCollectionTest extends AciTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $collection = CollectionMother::create();
-        $item = ItemMother::create();
+        $context = (new CollectionAndItemFixture())->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
-            $collection->getVersion()->getValue() + 1,
-            $item->getUuid()->getValue(),
+            $context->collection->getVersion()->getValue() + 1,
+            $context->item->getUuid()->getValue(),
         );
 
-        $response = $this->aciClient()->addItemToCollection($collection->getUuid()->getValue(), $payload);
+        $response = $this->aciClient()->addItemToCollection($context->collection->getUuid()->getValue(), $payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_CONFLICT, 'Version mismatch');
     }

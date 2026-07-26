@@ -9,7 +9,6 @@ use App\Tests\Api\Aci\Arrange\RequestFactory\CreateActorRequestFactory;
 use App\Tests\Api\Aci\Assert\ActorStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
 use Src\Actor\Domain\Data\ActorRoleMap;
-use Src\Actor\Domain\Data\ActorTypeMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class CreateActorTest extends AciTestCase
@@ -84,11 +83,7 @@ final class CreateActorTest extends AciTestCase
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
     {
-        $response = $this->aciClient()->createActor([
-            'name' => 'Actor without roles',
-            'description' => 'Description',
-            'type' => ActorTypeMap::PERSON,
-        ]);
+        $response = $this->aciClient()->createActor(CreateActorRequestFactory::invalidMissingRoles());
 
         ResponseAssert::assertErrorContains(
             $response,
