@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Arrange\Mother;
 
 use App\Tests\Api\Framework\Arrange\Mother\AbstractMother;
-use Src\Aci\Domain\Aggregate\Collection\Collection;
-use Src\Aci\Domain\Aggregate\Collection\CollectionDescription;
-use Src\Aci\Domain\Aggregate\Collection\CollectionName;
-use Src\Aci\Domain\Aggregate\Collection\CollectionUuid;
-use Src\Aci\Domain\Aggregate\Item\Item;
+use Src\Collection\Domain\Aggregate\Collection;
+use Src\Collection\Domain\Aggregate\CollectionDescription;
+use Src\Collection\Domain\Aggregate\CollectionName;
+use Src\Collection\Domain\Aggregate\CollectionUuid;
+use Src\Item\Domain\Aggregate\Item;
 
 final class CollectionMother extends AbstractMother
 {

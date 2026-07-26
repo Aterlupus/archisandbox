@@ -5,14 +5,14 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Arrange\Mother;
 
 use App\Tests\Api\Framework\Arrange\Mother\AbstractMother;
-use Src\Aci\Domain\Aggregate\Item\Item;
-use Src\Aci\Domain\Aggregate\Item\ItemDescription;
-use Src\Aci\Domain\Aggregate\Item\ItemName;
-use Src\Aci\Domain\Aggregate\Item\ItemStatus;
-use Src\Aci\Domain\Aggregate\Item\ItemType;
-use Src\Aci\Domain\Aggregate\Item\ItemUuid;
-use Src\Aci\Domain\Data\ItemStatusMap;
-use Src\Aci\Domain\Data\ItemTypeMap;
+use Src\Item\Domain\Aggregate\Item;
+use Src\Item\Domain\Aggregate\ItemDescription;
+use Src\Item\Domain\Aggregate\ItemName;
+use Src\Item\Domain\Aggregate\ItemStatus;
+use Src\Item\Domain\Aggregate\ItemType;
+use Src\Item\Domain\Aggregate\ItemUuid;
+use Src\Item\Domain\Data\ItemStatusMap;
+use Src\Item\Domain\Data\ItemTypeMap;
 
 final class ItemMother extends AbstractMother
 {

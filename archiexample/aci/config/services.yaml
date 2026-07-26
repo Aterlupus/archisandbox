@@ -20,20 +20,40 @@ services:
     App\:
         resource: '../src/'
         exclude:
-            - '../src/Aci/'
+            - '../src/Actor/'
+            - '../src/Collection/'
+            - '../src/Item/'
             - '../src/Core/'
             - '../src/DependencyInjection/'
             - '../src/Entity/'
             - '../src/Kernel.php'
             - '../src/Shared/'
 
-    Src\Aci\:
-        resource: '../src/Aci/'
+    Src\Item\:
+        resource: '../src/Item/'
         exclude:
-            - '../src/Aci/Infrastructure/Http/Controller/'
+            - '../src/Item/Infrastructure/Http/Controller/'
 
-    Src\Aci\Infrastructure\Http\Controller\:
-        resource: '../src/Aci/Infrastructure/Http/Controller/'
+    Src\Item\Infrastructure\Http\Controller\:
+        resource: '../src/Item/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
+
+    Src\Collection\:
+        resource: '../src/Collection/'
+        exclude:
+            - '../src/Collection/Infrastructure/Http/Controller/'
+
+    Src\Collection\Infrastructure\Http\Controller\:
+        resource: '../src/Collection/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
+
+    Src\Actor\:
+        resource: '../src/Actor/'
+        exclude:
+            - '../src/Actor/Infrastructure/Http/Controller/'
+
+    Src\Actor\Infrastructure\Http\Controller\:
+        resource: '../src/Actor/Infrastructure/Http/Controller/'
         tags: ['controller.service_arguments']
 
     Src\Shared\Domain\:
@@ -49,17 +69,17 @@ services:
     Src\Shared\Application\Bus\CommandBusInterface:
         alias: Src\Shared\Infrastructure\Bus\SymfonyCommandBus
 
-    Src\Aci\Domain\Repository\ItemRepositoryInterface:
-        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
+    Src\Item\Domain\Repository\ItemRepositoryInterface:
+        alias: Src\Item\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
 
-    Src\Aci\Domain\Repository\CollectionRepositoryInterface:
-        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
+    Src\Collection\Domain\Repository\CollectionRepositoryInterface:
+        alias: Src\Collection\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
 
-    Src\Aci\Domain\Repository\ActorRepositoryInterface:
-        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
+    Src\Actor\Domain\Repository\ActorRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
 
-    Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface:
-        alias: Src\Aci\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
+    Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

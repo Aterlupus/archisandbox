@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Arrange\RequestFactory;
 
 use App\Tests\Api\Framework\Arrange\RequestFactory\RequestFactoryInterface;
-use Src\Aci\Domain\Data\ActorRoleMap;
+use Src\Actor\Domain\Data\ActorRoleMap;
 
 final class AmendActorRolesRequestFactory implements RequestFactoryInterface
 {

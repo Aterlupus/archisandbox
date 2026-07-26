@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Arrange\RequestFactory;
 
 use App\Tests\Api\Framework\Arrange\RequestFactory\RequestFactoryInterface;
-use Src\Aci\Domain\Data\ItemStatusMap;
-use Src\Aci\Domain\Data\ItemTypeMap;
+use Src\Item\Domain\Data\ItemStatusMap;
+use Src\Item\Domain\Data\ItemTypeMap;
 
 final class CreateItemRequestFactory implements RequestFactoryInterface
 {

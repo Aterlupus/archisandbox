@@ -7,7 +7,7 @@ namespace App\Tests\Api\Aci\Assert;
 use App\Tests\Api\Framework\Assert\EntityStoreAssert;
 use App\Tests\Api\Framework\Probe\EntityProbeInterface;
 use PHPUnit\Framework\Assert;
-use Src\Aci\Domain\Aggregate\Item\Item;
+use Src\Item\Domain\Aggregate\Item;
 
 final readonly class ItemStoreAssert
 {

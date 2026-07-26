@@ -8,8 +8,8 @@ use App\Tests\Api\Aci\AciTestCase;
 use App\Tests\Api\Aci\Arrange\RequestFactory\CreateActorRequestFactory;
 use App\Tests\Api\Aci\Assert\ActorStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
-use Src\Aci\Domain\Data\ActorRoleMap;
-use Src\Aci\Domain\Data\ActorTypeMap;
+use Src\Actor\Domain\Data\ActorRoleMap;
+use Src\Actor\Domain\Data\ActorTypeMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class CreateActorTest extends AciTestCase

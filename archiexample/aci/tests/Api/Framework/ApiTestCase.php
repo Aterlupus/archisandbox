@@ -9,10 +9,10 @@ use App\Tests\Api\Framework\Concerns\InteractsWithEntityProbe;
 use App\Tests\Api\Framework\Concerns\InteractsWithResponseAssertions;
 use App\Tests\Api\Framework\Persistence\RepositoryEntityPersister;
 use Doctrine\DBAL\Connection;
-use Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface;
-use Src\Aci\Domain\Repository\ActorRepositoryInterface;
-use Src\Aci\Domain\Repository\CollectionRepositoryInterface;
-use Src\Aci\Domain\Repository\ItemRepositoryInterface;
+use Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface;
+use Src\Actor\Domain\Repository\ActorRepositoryInterface;
+use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
+use Src\Item\Domain\Repository\ItemRepositoryInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api\Aci\Arrange\RequestFactory;
 
 use App\Tests\Api\Framework\Arrange\RequestFactory\RequestFactoryInterface;
-use Src\Aci\Domain\Data\ItemStatusMap;
+use Src\Item\Domain\Data\ItemStatusMap;
 
 final class AmendItemStatusRequestFactory implements RequestFactoryInterface
 {

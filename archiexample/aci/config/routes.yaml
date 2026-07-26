@@ -4,8 +4,20 @@ controllers:
         namespace: App\Controller
     type: attribute
 
-aci_controllers:
+item_controllers:
     resource:
-        path: ../src/Aci/Infrastructure/Http/Controller/
-        namespace: Src\Aci\Infrastructure\Http\Controller
+        path: ../src/Item/Infrastructure/Http/Controller/
+        namespace: Src\Item\Infrastructure\Http\Controller
+    type: attribute
+
+collection_controllers:
+    resource:
+        path: ../src/Collection/Infrastructure/Http/Controller/
+        namespace: Src\Collection\Infrastructure\Http\Controller
+    type: attribute
+
+actor_controllers:
+    resource:
+        path: ../src/Actor/Infrastructure/Http/Controller/
+        namespace: Src\Actor\Infrastructure\Http\Controller
     type: attribute

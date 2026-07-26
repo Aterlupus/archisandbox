@@ -6,14 +6,14 @@ namespace App\Tests\Api\Framework\Probe;
 
 use Doctrine\DBAL\Connection;
 use InvalidArgumentException;
-use Src\Aci\Domain\Aggregate\Actor\Actor;
-use Src\Aci\Domain\Aggregate\ActorItemRole\ActorItemRole;
-use Src\Aci\Domain\Aggregate\Collection\Collection;
-use Src\Aci\Domain\Aggregate\Item\Item;
-use Src\Aci\Domain\Repository\ActorItemRoleRepositoryInterface;
-use Src\Aci\Domain\Repository\ActorRepositoryInterface;
-use Src\Aci\Domain\Repository\CollectionRepositoryInterface;
-use Src\Aci\Domain\Repository\ItemRepositoryInterface;
+use Src\Actor\Domain\Aggregate\Actor;
+use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRole;
+use Src\Collection\Domain\Aggregate\Collection;
+use Src\Item\Domain\Aggregate\Item;
+use Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface;
+use Src\Actor\Domain\Repository\ActorRepositoryInterface;
+use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
+use Src\Item\Domain\Repository\ItemRepositoryInterface;
 
 final readonly class AciEntityProbe implements EntityProbeInterface
 {

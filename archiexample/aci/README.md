@@ -79,10 +79,12 @@ Error mapping:
 
 ## Architecture
 
-The active ACI code is split by namespace:
+The active ACI code is split into three domain roots (Theseus-style):
 
-- `Src\Aci\Domain`: aggregates, value objects, events, repository interfaces, use cases
-- `Src\Aci\Application`: commands, handlers, response DTOs
-- `Src\Aci\Infrastructure`: Symfony HTTP controllers and Doctrine DBAL repositories
+- `Src\Item\{Domain,Application,Infrastructure}`
+- `Src\Collection\{Domain,Application,Infrastructure}`
+- `Src\Actor\{Domain,Application,Infrastructure}` (includes ActorItemRole)
+
+Shared domain exceptions live under `Src\Shared\Domain\Exception`. HTTP uses one invokable controller class per endpoint under each domain's `Infrastructure/Http/Controller`, with shared request/error helpers in `Src\Shared\Infrastructure\Http\JsonApiControllerTrait`.
 
 `src/Shared` and `src/Core` were copied from Theseus for traceability. Symfony service discovery only registers the framework-neutral Shared Domain/Application classes and the Symfony bus replacement, not the copied Laravel/Illuminate infrastructure.

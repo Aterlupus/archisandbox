@@ -8,8 +8,8 @@ use App\Tests\Api\Aci\AciTestCase;
 use App\Tests\Api\Aci\Arrange\RequestFactory\CreateItemRequestFactory;
 use App\Tests\Api\Aci\Assert\ItemStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
-use Src\Aci\Domain\Data\ItemStatusMap;
-use Src\Aci\Domain\Data\ItemTypeMap;
+use Src\Item\Domain\Data\ItemStatusMap;
+use Src\Item\Domain\Data\ItemTypeMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class CreateItemTest extends AciTestCase
