@@ -1,0 +1,90 @@
+deptrac:
+  paths:
+    - tests/Api
+
+  exclude_files:
+    - '#.*\\.phpunit\\.cache.*#'
+
+  layers:
+    - name: Framework
+      collectors:
+        - type: directory
+          value: tests/Api/Framework/.*
+
+    - name: Shared
+      collectors:
+        - type: directory
+          value: tests/Api/Shared/.*
+
+    - name: ActorMother
+      collectors:
+        - type: directory
+          value: tests/Api/Actor/Arrange/Mother/.*
+
+    - name: ItemMother
+      collectors:
+        - type: directory
+          value: tests/Api/Item/Arrange/Mother/.*
+
+    - name: CollectionMother
+      collectors:
+        - type: directory
+          value: tests/Api/Collection/Arrange/Mother/.*
+
+    - name: Actor
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: tests/Api/Actor/.*
+          must_not:
+            - type: layer
+              value: ActorMother
+
+    - name: Item
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: tests/Api/Item/.*
+          must_not:
+            - type: layer
+              value: ItemMother
+
+    - name: Collection
+      collectors:
+        - type: bool
+          must:
+            - type: directory
+              value: tests/Api/Collection/.*
+          must_not:
+            - type: layer
+              value: CollectionMother
+
+  ruleset:
+    Framework: []
+    Shared:
+      - Framework
+    ActorMother:
+      - Framework
+      - ItemMother
+    ItemMother:
+      - Framework
+    CollectionMother:
+      - Framework
+      - ItemMother
+    Actor:
+      - Framework
+      - Shared
+      - ActorMother
+      - ItemMother
+    Item:
+      - Framework
+      - Shared
+      - ItemMother
+      - CollectionMother
+    Collection:
+      - Framework
+      - Shared
+      - CollectionMother
+      - ItemMother

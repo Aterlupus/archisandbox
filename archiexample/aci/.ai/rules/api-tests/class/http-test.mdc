@@ -5,7 +5,7 @@ alwaysApply: false
 ---
 # http-test
 
-LOC: tests/Api/{Module}/Test/Http/{Name}Test.php | App\Tests\Api\{Module}\Test\Http | final extends {Module}TestCase|ApiTestCase
+LOC: tests/Api/{Module}/Test/Http/{Name}Test.php | App\Tests\Api\{Module}\Test\Http | final extends {Module}TestCase
 
 DO.1: Arrange via Mother|Fixture + RequestFactory; ApiClient Arrange only if prior HTTP flow required
 DO.2: Act = exactly one HTTP op under test via module ApiClient gateway
@@ -20,14 +20,14 @@ DONT.4: magic status integers or legacy ResponseAssert::assertStatus with ints
 
 EX.1:
 ```php
-final class DeleteActorTest extends AciTestCase
+final class DeleteActorTest extends ActorTestCase
 {
     public function testItDeletesActor(): void
     {
         $actor = ActorMother::create();
         $payload = DeleteVersionedEntityRequestFactory::valid($actor->getVersion()->getValue());
 
-        $response = $this->aciClient()->deleteActor($actor->getUuid()->getValue(), $payload);
+        $response = $this->actorClient()->deleteActor($actor->getUuid()->getValue(), $payload);
 
         $this->assertResponse($response)
             ->hasStatus(Response::HTTP_OK)

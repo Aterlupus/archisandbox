@@ -17,11 +17,11 @@ DONT.3: bare class name `ApiClient` in new code
 
 EX.1:
 ```php
-final readonly class AciApiClient extends HttpApiClient
+final readonly class ActorApiClient extends HttpApiClient
 {
     public function createActor(array $payload): ApiResult
     {
-        return $this->post(AciRoutes::ACTORS, $payload);
+        return $this->post(ActorRoutes::ACTORS, $payload);
     }
 }
 ```
