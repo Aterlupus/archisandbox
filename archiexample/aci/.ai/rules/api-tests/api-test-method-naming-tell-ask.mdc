@@ -1,0 +1,28 @@
+---
+description: API test method naming — tell/ask conventions (tests/Api)
+globs: tests/Api/**/*
+alwaysApply: false
+---
+
+# Method naming (tell / ask)
+
+Every method MUST fit exactly one category:
+
+1. **Tell (command)** — returns `void`, changes state, action name (`deleteNotification()`, `markAsRead()`).
+2. **Ask (query)** — returns a value, no state change, name starts with `get`, `find`, `count`, `has`, `is`, or `can`.
+3. **PHPUnit lifecycle** — `setUp()`, `tearDown()`, `testIt...()` exempt.
+4. **ApiClient / gateway** — transport boundary; side effects + return coupled by design; name HTTP intent clearly.
+5. **Mother factory** — only `create` or `createXyz` for object construction.
+6. **Assertion helper** — returns `void`, starts with `assert` (`assertStatus()`, `assertNotificationDeleted()`).
+7. **RequestFactory** — query-style `get...`, no persistence or state mutation.
+8. **Fixture** — `build()` (tell, composes Mothers, returns `static`); `getContext()` (ask, no mutation). No HTTP payloads in `build()`.
+9. **Assert gateway (TestCase trait)** — ask-style factories returning Assert instances (`assertInputStore()`); `assertResponse($result)` returns fluent wrapper. StoreAssert methods stay tell-style.
+
+## Review rejects
+
+- Methods that return data **and** mutate state.
+- Side-effecting methods with query-style names (`get...`, `find...`, `is...`).
+- Pure queries named like commands (`create...`, `delete...`), except Mother factories above.
+- Assertion helpers not named `assert...`.
+
+Name for behavior, not implementation.

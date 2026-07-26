@@ -1,0 +1,50 @@
+---
+description: API test Fixture Context class conventions (tests/Api)
+globs: tests/Api/**/Arrange/Fixture/Context/*Context.php
+alwaysApply: false
+---
+
+# Context
+
+Immutable snapshot of entities and values produced by a **Fixture**.
+
+## When to use
+
+- Created inside Fixture `build()` — never instantiated in tests.
+- One Context class per Fixture class.
+
+## Location
+
+- `tests/Api/{Module}/Arrange/Fixture/Context/{Name}Context.php`
+- Namespace: `App\Tests\Api\{Module}\Arrange\Fixture\Context`
+- `final readonly`, implements `ContextInterface`
+
+## Naming
+
+`{Name}Fixture` → `{Name}Context` (e.g. `DateOfCollectingTaskContext`)
+
+## Rules
+
+- Constructor-promoted `public readonly` properties only.
+- Include all entities and scalar values tests need from the scenario.
+- Use typed properties (`User`, `Car`, `string`, etc.).
+- No methods beyond the constructor (data carrier only).
+- No mutation, persistence, HTTP payloads, or assertions.
+
+## Example
+
+```php
+final readonly class DateOfCollectingTaskContext implements ContextInterface
+{
+    public function __construct(
+        public string $parentUuid,
+        public User $user,
+        public Car $car,
+        public CarOrderTask $carOrderTask,
+    ) {}
+}
+
+// Test — after $fixture->build()->getContext()
+$context->parentUuid;
+$context->carOrderTask;
+```

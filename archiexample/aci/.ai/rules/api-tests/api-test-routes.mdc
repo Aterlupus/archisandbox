@@ -1,0 +1,55 @@
+---
+description: API test Routes class conventions (tests/Api)
+globs: tests/Api/**/*Routes.php
+alwaysApply: false
+---
+
+# Routes
+
+HTTP path definitions for a test module. Consumed by **ApiClient** only.
+
+## Location
+
+- `tests/Api/{Module}/{Module}Routes.php` (preferred)
+- Namespace: `App\Tests\Api\{Module}`
+- `final` class; class name **must** include the module name — never bare `Routes` in new code
+
+Legacy modules may still have `Routes.php` alongside `{Module}Routes.php` — prefer `{Module}Routes` for new endpoints.
+
+## Static endpoint (no path params)
+
+- `public const` with the full path.
+- SCREAMING_SNAKE_CASE name describing the endpoint.
+
+## Parameterized endpoint
+
+- `private const` with path template and placeholders.
+- `public static function` accepting params, returning resolved `string`.
+- Method name describes the endpoint; do not call HTTP here.
+
+## Rules
+
+- One Routes class per module.
+- Keep paths identical to the real API routes.
+- Use `sprintf` / string interpolation only inside param methods.
+- No HTTP calls; do not mix routes from other modules.
+
+## Example
+
+```php
+final class LabelRoutes
+{
+    public const LABELS = '/api/front/labels';
+
+    private const LABEL = '/api/front/labels/%d';
+
+    public static function show(int $labelId): string
+    {
+        return sprintf(self::LABEL, $labelId);
+    }
+}
+
+// ApiClient
+$this->post(LabelRoutes::LABELS, $payload);
+$this->post(CarOrderTaskRoutes::saveDateOfCollecting($parentUuid), $payload);
+```

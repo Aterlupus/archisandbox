@@ -1,0 +1,56 @@
+---
+description: API test ApiClient conventions (tests/Api)
+globs: tests/Api/**/Act/*.php
+alwaysApply: false
+---
+
+# ApiClient
+
+HTTP Act boundary for a module's API endpoints.
+
+## When to use
+
+- Every HTTP call in Act goes through an ApiClient — never raw `$this->post()` in tests.
+
+## Location
+
+- `tests/Api/{Module}/Act/{Module}ApiClient.php` (preferred)
+- Namespace: `App\Tests\Api\{Module}\Act`
+- `final readonly`, extends `HttpApiClient`
+
+## Naming
+
+- **Prefer** `{Module}ApiClient` (e.g. `CarOrderTaskApiClient`, `FrontCarApiClient`).
+- Legacy modules may use `Act/ApiClient.php`; the module namespace disambiguates. Do not introduce new bare `ApiClient` classes outside a module namespace.
+- Class name must not be ambiguous across modules.
+
+## Rules
+
+- Methods map to HTTP operations on **this module's endpoints**.
+- Paths from `{Module}Routes` only — no inline URLs.
+- Method names express HTTP intent (`createLabel`, `getLabels`, `saveDateOfCollectingTask`).
+
+## Authentication
+
+- **Do not** add login/auth endpoints to new feature module ApiClients.
+- Login belongs in `tests/Api/Auth/Act/AuthApiClient.php`.
+- Prefer `actingAs($user)` or module `actingAsStandardUser()` when session auth suffices.
+- Token-based flows: obtain token via `AuthApiClient`, not feature ApiClient `login()`.
+- Legacy feature clients with `login()` exist — do not extend that pattern.
+
+## Do not
+
+- Call endpoints from other modules.
+- Perform HTTP in Arrange via ApiClient when Mothers/Fixtures suffice.
+
+## Example
+
+```php
+final readonly class LabelApiClient extends HttpApiClient
+{
+    public function createLabel(array $payload, ?string $token = null): ApiResult
+    {
+        return $this->post(LabelRoutes::LABELS, $payload, $this->getAuthHeaders($token));
+    }
+}
+```

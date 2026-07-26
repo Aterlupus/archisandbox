@@ -1,0 +1,42 @@
+---
+description: API test StoreAssert conventions (tests/Api)
+globs: tests/Api/**/Assert/*StoreAssert.php
+alwaysApply: false
+---
+
+# StoreAssert
+
+Verify persisted state after Act.
+
+## When to use
+
+- Assert DB records created/updated/deleted by the HTTP endpoint under test.
+
+## Location
+
+- `tests/Api/{Module}/Assert/{Entity}StoreAssert.php`
+- `final readonly`
+
+## Rules
+
+- Public methods: `assert...`, return `void`.
+- Delegate to `EntityStoreAssert` / `EntityProbe` — no HTTP calls.
+- One StoreAssert per primary entity or aggregate root when practical.
+
+## Do not
+
+- Assert HTTP response bodies (use `assertResponse()` / `ResponseAssertion`).
+- Assert external outbound calls (use boundary Assert, e.g. `HooksEmailAssert`).
+
+## Example
+
+```php
+final readonly class LabelStoreAssert
+{
+    public function assertLabelStored(int $expectedId, string $expectedName, string $expectedColor): void
+    {
+        $label = (new EntityStoreAssert($this->entityProbe))->findOneBy(Label::class, ['id' => $expectedId]);
+        Assert::assertSame($expectedName, $label->name);
+    }
+}
+```

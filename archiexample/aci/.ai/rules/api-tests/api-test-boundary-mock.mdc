@@ -1,0 +1,66 @@
+---
+description: API test external boundary Mock conventions (tests/Api)
+globs: tests/Api/**/Arrange/Mock/*.php
+alwaysApply: false
+---
+
+# Mock (external boundary)
+
+Separate **what we test** (this service's behavior) from **what we cannot control** (systems outside this codebase).
+
+## When to use
+
+- App calls external HTTP, message broker, or similar I/O you must stub in tests.
+- External dependencies must not block test creation — add mocks instead of skipping coverage.
+
+## Location
+
+- `tests/Api/{Module}/Arrange/Mock/{Name}Mock.php`
+- `final` class with `public static function register(): void`
+
+## Mock only true external boundaries
+
+- Third-party API clients, vendor interfaces, infrastructure adapters leaving the service boundary.
+- **Do not** mock internal application services, domain services, use cases, or handlers.
+- **Do not** fake HTTP to **this** app's own API — exercise those via **ApiClient**.
+
+## Outgoing HTTP (`Http::fake`)
+
+| Concern | Where it lives |
+|---------|----------------|
+| Register `Http::fake(...)` | `{Module}/Arrange/Mock/{Name}Mock.php` only |
+| Enable in test setup | TestCase calls `SomeMock::register()` |
+| Verify outbound calls | Assert class (e.g. reads `Http::recorded()`) |
+
+Same applies to similar facade fakes for external I/O (message broker, etc.).
+
+## Rules
+
+- One Mock per external system or hook group (e.g. `HooksHttpMock`).
+- `Http::fake` and similar **only** in Mock classes — never in tests, Fixtures, or Mothers.
+- TestCase `setUp()` may call `SomeMock::register()` — not inline `Http::fake`.
+- Prefer mocking the lowest boundary where control is lost.
+- Keep internal orchestration real so tests verify service logic.
+
+## Review rejects
+
+- `Http::fake` in test classes or Fixtures.
+- Omitting tests solely because external HTTP or async workers are involved.
+- Mocking internal service-layer collaborators with no external boundary involved.
+
+## Example
+
+```php
+final class HooksHttpMock
+{
+    public static function register(): void
+    {
+        Http::fake([
+            rtrim((string) env('HOOK_URL'), '/').'/send-email' => Http::response('', 200),
+        ]);
+    }
+}
+
+// TestCase::setUp()
+HooksHttpMock::register();
+```
