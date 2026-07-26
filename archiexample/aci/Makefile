@@ -86,4 +86,4 @@ phpunit-api-testdox:
 
 ## Analyse API test layer dependencies (Framework/Shared/modules/Mothers)
 deptrac-api-tests:
-	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-api-tests.yaml
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-api-tests.yaml --fail-on-uncovered

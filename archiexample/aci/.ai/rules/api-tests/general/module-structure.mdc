@@ -13,6 +13,7 @@ DO.3: create `{Module}/` before first module-specific class
 DO.4: Mothers live only in their owning module (`Item/Arrange/Mother/ItemMother`, …)
 DO.5: other modules may import another module’s Mothers only — no other cross-module imports
 DO.6: one ApiClient + Routes + TestCase per module (Actor|Item|Collection)
+DO.7: Deptrac layer `Mothers` = all `*/Arrange/Mother/`; modules may depend on `Mothers`, not on each other
 
 DONT.1: put feature Mothers|ApiClients|Asserts in Framework when owned by one module
 DONT.2: cross-module import of non-Mother types (Fixtures|Asserts|ApiClients|RequestFactories|Tests)

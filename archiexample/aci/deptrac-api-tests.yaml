@@ -6,6 +6,27 @@ deptrac:
     - '#.*\\.phpunit\\.cache.*#'
 
   layers:
+    - name: Src
+      collectors:
+        - type: classLike
+          value: Src\\.*
+        - type: classLike
+          value: App\\Kernel
+
+    - name: Vendor
+      collectors:
+        - type: classLike
+          value: Symfony\\.*
+        - type: classLike
+          value: Doctrine\\.*
+        - type: classLike
+          value: PHPUnit\\.*
+        - type: classLike
+          value: Ramsey\\.*
+        - type: classLike
+          value: Psr\\.*
+
+    # --- API test harness ---
     - name: Framework
       collectors:
         - type: directory
@@ -16,18 +37,13 @@ deptrac:
         - type: directory
           value: tests/Api/Shared/.*
 
-    - name: ActorMother
+    # All Mothers as one layer (files still under each module’s Arrange/Mother/)
+    - name: Mothers
       collectors:
         - type: directory
           value: tests/Api/Actor/Arrange/Mother/.*
-
-    - name: ItemMother
-      collectors:
         - type: directory
           value: tests/Api/Item/Arrange/Mother/.*
-
-    - name: CollectionMother
-      collectors:
         - type: directory
           value: tests/Api/Collection/Arrange/Mother/.*
 
@@ -39,7 +55,7 @@ deptrac:
               value: tests/Api/Actor/.*
           must_not:
             - type: layer
-              value: ActorMother
+              value: Mothers
 
     - name: Item
       collectors:
@@ -49,7 +65,7 @@ deptrac:
               value: tests/Api/Item/.*
           must_not:
             - type: layer
-              value: ItemMother
+              value: Mothers
 
     - name: Collection
       collectors:
@@ -59,32 +75,46 @@ deptrac:
               value: tests/Api/Collection/.*
           must_not:
             - type: layer
-              value: CollectionMother
+              value: Mothers
 
   ruleset:
-    Framework: []
+    Src: []
+    Vendor: []
+
+    # Framework must not depend on Shared, Mothers, or feature modules
+    Framework:
+      - Vendor
+
     Shared:
       - Framework
-    ActorMother:
+      - Vendor
+      - Src
+
+    # Mothers may use Framework + domain; may compose other Mothers
+    Mothers:
       - Framework
-      - ItemMother
-    ItemMother:
-      - Framework
-    CollectionMother:
-      - Framework
-      - ItemMother
+      - Vendor
+      - Src
+      - Mothers
+
+    # Feature modules: no cross-module deps except via Mothers
     Actor:
       - Framework
       - Shared
-      - ActorMother
-      - ItemMother
+      - Mothers
+      - Vendor
+      - Src
+
     Item:
       - Framework
       - Shared
-      - ItemMother
-      - CollectionMother
+      - Mothers
+      - Vendor
+      - Src
+
     Collection:
       - Framework
       - Shared
-      - CollectionMother
-      - ItemMother
+      - Mothers
+      - Vendor
+      - Src
