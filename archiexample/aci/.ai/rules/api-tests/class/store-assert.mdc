@@ -1,0 +1,29 @@
+---
+description: StoreAssert — persisted-state assertions
+globs: tests/Api/**/Assert/*StoreAssert.php
+alwaysApply: false
+---
+# store-assert
+
+LOC: tests/Api/{Module}/Assert/{Entity}StoreAssert.php | App\Tests\Api\{Module}\Assert | final readonly
+
+DO.1: public methods `assert…` return void → method-naming.DO.7
+DO.2: delegate to EntityStoreAssert|EntityProbe; no HTTP
+DO.3: one StoreAssert per primary entity/aggregate when practical
+
+DONT.1: assert HTTP response bodies → http-test.DO.4
+DONT.2: assert external outbound I/O → boundary-mock
+
+EX.1:
+```php
+final readonly class ActorStoreAssert
+{
+    public function __construct(private EntityProbeInterface $entityProbe) {}
+
+    public function assertDeleted(string $uuid): void
+    {
+        $actor = (new EntityStoreAssert($this->entityProbe))->findOneByUuid(Actor::class, $uuid);
+        Assert::assertNull($actor);
+    }
+}
+```

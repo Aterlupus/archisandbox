@@ -1,0 +1,27 @@
+---
+description: ApiClient Act boundary
+globs: tests/Api/**/Act/*ApiClient.php
+alwaysApply: false
+---
+# apiclient
+
+LOC: tests/Api/{Module}/Act/{Module}ApiClient.php | App\Tests\Api\{Module}\Act | final readonly extends HttpApiClient
+
+DO.1: methods = this module’s HTTP ops only
+DO.2: paths from `{Module}Routes` only — no inline URLs
+DO.3: method names → method-naming.DO.5
+
+DONT.1: call other-module endpoints
+DONT.2: Arrange HTTP when Mother|Fixture suffice → http-test.DO.1
+DONT.3: bare class name `ApiClient` in new code
+
+EX.1:
+```php
+final readonly class AciApiClient extends HttpApiClient
+{
+    public function createActor(array $payload): ApiResult
+    {
+        return $this->post(AciRoutes::ACTORS, $payload);
+    }
+}
+```

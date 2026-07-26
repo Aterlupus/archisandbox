@@ -1,0 +1,16 @@
+---
+description: API test module directory layout
+globs: tests/Api/**/*
+alwaysApply: false
+---
+# module-structure
+
+LOC: tests/Api/{Module}/ | App\Tests\Api\{Module} | one dir per bounded context / API surface
+
+DO.1: put all module-specific types under `tests/Api/{Module}/` (Arrange|Act|Assert|Test|Routes)
+DO.2: shared harness only in `tests/Api/Framework/`
+DO.3: create `{Module}/` before first module-specific class
+DO.4: if another module’s Mother is needed, colocate a copy under this module’s `Arrange/Mother/`
+
+DONT.1: put feature Mothers|ApiClients|Asserts in Framework when owned by one module
+DONT.2: share one Mother class across modules via cross-module imports

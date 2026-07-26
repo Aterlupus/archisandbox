@@ -1,0 +1,42 @@
+---
+description: Mother — persist one entity for Arrange
+globs: tests/Api/**/Arrange/Mother/*.php
+alwaysApply: false
+---
+# mother
+
+LOC: tests/Api/{Module}/Arrange/Mother/{Entity}Mother.php | App\Tests\Api\{Module}\Arrange\Mother | final extends AbstractMother
+
+DO.1: construct + `self::save()` only the named primary entity; return it
+DO.2: required deps via their Mothers; nullable param default null; if passed skip that Mother
+DO.3: one Mother per entity type per module
+DO.4: method names → method-naming.DO.6
+DO.5: defaults minimal and scenario-agnostic; use domain VOs/enums on primary
+
+DONT.1: `new`+save any non-primary model
+DONT.2: HTTP payloads → request-factory
+DONT.3: multi-entity scenarios → fixture
+DONT.4: assertions → store-assert
+
+EX.1:
+```php
+final class ActorMother extends AbstractMother
+{
+    public static function create(
+        string $name = 'Test Actor',
+        string $description = 'Test actor description',
+        string $type = ActorTypeMap::PERSON,
+        array $roles = [ActorRoleMap::OWNER],
+    ): Actor {
+        $actor = Actor::create(
+            ActorUuid::createNew(),
+            ActorName::create($name),
+            ActorDescription::create($description),
+            ActorType::create($type),
+            ActorRoles::create($roles),
+        );
+        self::save($actor);
+        return $actor;
+    }
+}
+```

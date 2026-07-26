@@ -1,0 +1,35 @@
+---
+description: RequestFactory — HTTP payload builders
+globs: tests/Api/**/Arrange/RequestFactory/*.php
+alwaysApply: false
+---
+# request-factory
+
+LOC: tests/Api/{Module}/Arrange/RequestFactory/{Action}RequestFactory.php | App\Tests\Api\{Module}\Arrange\RequestFactory | final implements RequestFactoryInterface
+
+DO.1: return arrays only
+DO.2: one factory per request shape / endpoint action
+DO.3: method names → method-naming.DO.8
+
+DONT.1: persist models or call ApiClient
+DONT.2: scenario orchestration → fixture
+
+EX.1:
+```php
+final class CreateActorRequestFactory implements RequestFactoryInterface
+{
+    public static function valid(
+        string $name = 'New Actor',
+        string $description = 'New actor description',
+        string $type = ActorTypeMap::PERSON,
+        array $roles = [ActorRoleMap::OWNER],
+    ): array {
+        return [
+            'name' => $name,
+            'description' => $description,
+            'type' => $type,
+            'roles' => $roles,
+        ];
+    }
+}
+```

@@ -1,0 +1,27 @@
+---
+description: Module TestCase — thin shared HTTP setup
+globs: tests/Api/**/*TestCase.php
+alwaysApply: false
+---
+# testcase
+
+LOC: tests/Api/{Module}/{Module}TestCase.php | App\Tests\Api\{Module} | abstract extends ApiTestCase
+
+DO.1: use only for thin module-wide concerns (client gateway, Mock::register, env)
+DO.2: prefer Fixture|Framework utilities over new intermediary TestCases
+DO.3: ApiClient access via gateway e.g. `aciClient()` → getApiClient(…)
+
+DONT.1: duplicate Arrange that belongs in Fixture|Mother
+DONT.2: HTTP Act helpers that belong on ApiClient
+DONT.3: inline external fakes — → boundary-mock.DO.3
+
+EX.1:
+```php
+abstract class AciTestCase extends ApiTestCase
+{
+    protected function aciClient(): AciApiClient
+    {
+        return $this->getApiClient(AciApiClient::class);
+    }
+}
+```

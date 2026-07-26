@@ -1,0 +1,33 @@
+---
+description: Fixture — multi-entity Arrange scenario
+globs: tests/Api/**/Arrange/Fixture/*Fixture.php
+alwaysApply: false
+---
+# fixture
+
+LOC: tests/Api/{Module}/Arrange/Fixture/{Name}Fixture.php | App\Tests\Api\{Module}\Arrange\Fixture | final extends AbstractFixture|implements FixtureInterface
+
+DO.1: one Fixture class = one scenario; new scenario → new class
+DO.2: compose Mothers only in `build()`; assign Context; return `$this`
+DO.3: expose result only via `getContext()` after `build()`
+DO.4: pair `{Name}Fixture` ↔ `{Name}Context` → context.DO.1
+DO.5: optional `{Name}FixtureConfig` only when ctor params exceed a few primitives
+DO.6: method roles → method-naming.DO.9
+
+DONT.1: direct `new`+save models (use Mothers)
+DONT.2: return array|stdClass from getContext
+DONT.3: HTTP payloads → request-factory
+DONT.4: assertions → store-assert
+DONT.5: Config class for one/two primitive params
+
+EX.1:
+```php
+final class StoredActorFixture extends AbstractFixture
+{
+    public function build(): static
+    {
+        $this->context = new StoredActorContext(ActorMother::create());
+        return $this;
+    }
+}
+```

@@ -1,0 +1,38 @@
+---
+description: Http Test — AAA for one endpoint behavior
+globs: tests/Api/**/Test/Http/*Test.php
+alwaysApply: false
+---
+# http-test
+
+LOC: tests/Api/{Module}/Test/Http/{Name}Test.php | App\Tests\Api\{Module}\Test\Http | final extends {Module}TestCase|ApiTestCase
+
+DO.1: Arrange via Mother|Fixture + RequestFactory; ApiClient Arrange only if prior HTTP flow required
+DO.2: Act = exactly one HTTP op under test via module ApiClient gateway
+DO.3: complete in-Act any async side effects the endpoint enqueues (Framework Act helpers)
+DO.4: Assert HTTP via `$this->assertResponse($result)` + named `Response::HTTP_*` constants
+DO.5: Assert persistence via StoreAssert (+ EntityProbe); keep tests thin
+
+DONT.1: skip because external boundaries appear — mock → boundary-mock
+DONT.2: inline paths, direct model persistence, or raw `$this->post()` in tests
+DONT.3: construct Fixture Context in tests → context.DONT.3
+DONT.4: magic status integers or legacy ResponseAssert::assertStatus with ints
+
+EX.1:
+```php
+final class DeleteActorTest extends AciTestCase
+{
+    public function testItDeletesActor(): void
+    {
+        $actor = ActorMother::create();
+        $payload = DeleteVersionedEntityRequestFactory::valid($actor->getVersion()->getValue());
+
+        $response = $this->aciClient()->deleteActor($actor->getUuid()->getValue(), $payload);
+
+        $this->assertResponse($response)
+            ->hasStatus(Response::HTTP_OK)
+            ->hasJsonContentType();
+        (new ActorStoreAssert($this->getEntityProbe()))->assertDeleted($actor->getUuid()->getValue());
+    }
+}
+```

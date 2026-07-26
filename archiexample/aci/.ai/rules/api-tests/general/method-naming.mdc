@@ -1,0 +1,23 @@
+---
+description: API test method naming — tell/ask
+globs: tests/Api/**/*
+alwaysApply: false
+---
+# method-naming
+
+LOC: tests/Api/**/*.php | every public/protected method in API test tree
+
+DO.1: each method ∈ exactly one of tell|ask|lifecycle|transport|mother-factory|assert|request-factory|fixture
+DO.2: tell = mutates; returns void; action name
+DO.3: ask = returns value; no mutate; prefix get|find|count|has|is|can
+DO.4: lifecycle exempt = setUp|tearDown|testIt*
+DO.5: transport (ApiClient) = HTTP intent name; may couple side effect + ApiResult
+DO.6: mother-factory = create|createXyz only
+DO.7: assert = void; name starts with assert
+DO.8: request-factory = valid|invalid*|…; returns array; no mutate
+DO.9: fixture = build(): static (tell); getContext(): Context (ask)
+
+DONT.1: return data and mutate in same method
+DONT.2: side-effecting method with ask-style name
+DONT.3: pure query named as command (except mother-factory)
+DONT.4: assertion helper not named assert*
