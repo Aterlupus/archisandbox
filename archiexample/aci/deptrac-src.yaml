@@ -1,0 +1,67 @@
+deptrac:
+  paths:
+    - src
+
+  exclude_files:
+    - '#.*\\.phpunit\\.cache.*#'
+    - '#.*/Kernel\\.php$#'
+
+  layers:
+    - name: Core
+      collectors:
+        - type: classLike
+          value: '^Src\\Core\\'
+
+    - name: Domain
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Domain\\'
+
+    - name: Application
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Application\\'
+
+    - name: Infrastructure
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Infrastructure\\'
+
+    - name: Vendor
+      collectors:
+        - type: classLike
+          value: '^Symfony\\'
+        - type: classLike
+          value: '^Doctrine\\'
+        - type: classLike
+          value: '^Ramsey\\'
+        - type: classLike
+          value: '^Psr\\'
+        - type: classLike
+          value: '^Monolog\\'
+        - type: classLike
+          value: '^Illuminate\\'
+        - type: classLike
+          value: '^Webmozart\\'
+        - type: classLike
+          value: '^Aws\\'
+        - type: classLike
+          value: '^Tymon\\'
+
+  ruleset:
+    Core: []
+
+    Domain:
+      - Core
+
+    Application:
+      - Domain
+      - Core
+
+    Infrastructure:
+      - Application
+      - Domain
+      - Core
+      - Vendor
+
+    Vendor: []

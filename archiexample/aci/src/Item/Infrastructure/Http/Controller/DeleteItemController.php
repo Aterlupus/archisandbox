@@ -4,24 +4,23 @@ declare(strict_types=1);
 namespace Src\Item\Infrastructure\Http\Controller;
 
 use Src\Item\Application\DeleteItem\DeleteItemCommand;
-use Src\Item\Application\DeleteItem\DeleteItemCommandHandler;
-use Src\Shared\Infrastructure\Http\JsonApiControllerTrait;
+use Src\Item\Infrastructure\Http\Request\DeleteItemRequest;
+use Src\Item\Infrastructure\Http\Response\DeleteItemResponse;
+use Src\Shared\Application\Bus\CommandBusInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class DeleteItemController
 {
-    use JsonApiControllerTrait;
+    public function __construct(private CommandBusInterface $commandBus) {}
 
     #[Route('/api/v1/aci/items/{uuid}', methods: ['DELETE'])]
-    public function __invoke(string $uuid, Request $request, DeleteItemCommandHandler $handler): JsonResponse
+    public function __invoke(string $uuid, Request $httpRequest): JsonResponse
     {
-        return $this->handle(function () use ($handler, $request, $uuid): JsonResponse {
-            $body = $this->body($request, ['version']);
-            $handler(new DeleteItemCommand($uuid, (int) $body['version']));
+        $request = DeleteItemRequest::fromHttp($httpRequest, $uuid);
+        $this->commandBus->dispatch(new DeleteItemCommand($request->uuid, $request->version));
 
-            return new JsonResponse(['uuid' => $uuid]);
-        });
+        return (new DeleteItemResponse($request->uuid))->toJsonResponse();
     }
 }

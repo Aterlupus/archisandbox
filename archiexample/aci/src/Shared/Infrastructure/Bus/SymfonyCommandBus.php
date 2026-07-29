@@ -16,13 +16,12 @@ readonly class SymfonyCommandBus implements CommandBusInterface
         private iterable $handlers,
     ) {}
 
-    public function dispatch(CommandInterface $command): void
+    public function dispatch(CommandInterface $command): mixed
     {
         foreach ($this->handlers as $handler) {
             $handledCommand = preg_replace('/Handler$/', '', $handler::class);
             if ($handledCommand === $command::class) {
-                $handler($command);
-                return;
+                return $handler($command);
             }
         }
 

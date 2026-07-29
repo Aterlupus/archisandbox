@@ -4,27 +4,30 @@ declare(strict_types=1);
 namespace Src\Collection\Infrastructure\Http\Controller;
 
 use Src\Collection\Application\AddItemToCollection\AddItemToCollectionCommand;
-use Src\Collection\Application\AddItemToCollection\AddItemToCollectionCommandHandler;
-use Src\Shared\Infrastructure\Http\JsonApiControllerTrait;
+use Src\Collection\Application\Response\CollectionResponse;
+use Src\Collection\Infrastructure\Http\Request\AddItemToCollectionRequest;
+use Src\Collection\Infrastructure\Http\Response\AddItemToCollectionResponse;
+use Src\Shared\Application\Bus\CommandBusInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class AddItemToCollectionController
 {
-    use JsonApiControllerTrait;
+    public function __construct(private CommandBusInterface $commandBus) {}
 
     #[Route('/api/v1/aci/collections/{uuid}/items', methods: ['POST'])]
-    public function __invoke(string $uuid, Request $request, AddItemToCollectionCommandHandler $handler): JsonResponse
+    public function __invoke(string $uuid, Request $httpRequest): JsonResponse
     {
-        return $this->handle(function () use ($handler, $request, $uuid): JsonResponse {
-            $body = $this->body($request, ['version', 'itemUuid']);
+        $request = AddItemToCollectionRequest::fromHttp($httpRequest, $uuid);
 
-            return new JsonResponse($handler(new AddItemToCollectionCommand(
-                $uuid,
-                (int) $body['version'],
-                (string) $body['itemUuid'],
-            )));
-        });
+        /** @var CollectionResponse $collection */
+        $collection = $this->commandBus->dispatch(new AddItemToCollectionCommand(
+            $request->uuid,
+            $request->version,
+            $request->itemUuid,
+        ));
+
+        return AddItemToCollectionResponse::fromCommandResult($collection)->toJsonResponse();
     }
 }

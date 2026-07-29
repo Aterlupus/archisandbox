@@ -18,8 +18,8 @@ class CommandBus extends AbstractBus implements CommandBusInterface
         return $this->commandHandlersGenerator;
     }
 
-    public function dispatch(CommandInterface $command): void
+    public function dispatch(CommandInterface $command): mixed
     {
-        $this->getHandler($command)($command);
+        return $this->getHandler($command)($command);
     }
 }

@@ -3,33 +3,32 @@ declare(strict_types=1);
 
 namespace Src\Actor\Infrastructure\Http\Controller;
 
+use Src\Actor\Application\Response\ActorItemRoleResponse;
 use Src\Actor\Application\SetActorItemRole\SetActorItemRoleCommand;
-use Src\Actor\Application\SetActorItemRole\SetActorItemRoleCommandHandler;
-use Src\Shared\Infrastructure\Http\JsonApiControllerTrait;
+use Src\Actor\Infrastructure\Http\Request\SetActorItemRoleRequest;
+use Src\Actor\Infrastructure\Http\Response\SetActorItemRoleResponse;
+use Src\Shared\Application\Bus\CommandBusInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class SetActorItemRoleController
 {
-    use JsonApiControllerTrait;
+    public function __construct(private CommandBusInterface $commandBus) {}
 
     #[Route('/api/v1/aci/actors/{uuid}/items/{itemUuid}/role', methods: ['PUT'])]
-    public function __invoke(
-        string $uuid,
-        string $itemUuid,
-        Request $request,
-        SetActorItemRoleCommandHandler $handler,
-    ): JsonResponse {
-        return $this->handle(function () use ($handler, $itemUuid, $request, $uuid): JsonResponse {
-            $body = $this->body($request, ['version', 'role']);
+    public function __invoke(string $uuid, string $itemUuid, Request $httpRequest): JsonResponse
+    {
+        $request = SetActorItemRoleRequest::fromHttp($httpRequest, $uuid, $itemUuid);
 
-            return new JsonResponse($handler(new SetActorItemRoleCommand(
-                $uuid,
-                (int) $body['version'],
-                $itemUuid,
-                (string) $body['role'],
-            )));
-        });
+        /** @var ActorItemRoleResponse $actorItemRole */
+        $actorItemRole = $this->commandBus->dispatch(new SetActorItemRoleCommand(
+            $request->uuid,
+            $request->version,
+            $request->itemUuid,
+            $request->role,
+        ));
+
+        return SetActorItemRoleResponse::fromCommandResult($actorItemRole)->toJsonResponse();
     }
 }

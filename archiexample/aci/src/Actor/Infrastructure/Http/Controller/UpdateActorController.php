@@ -3,31 +3,34 @@ declare(strict_types=1);
 
 namespace Src\Actor\Infrastructure\Http\Controller;
 
+use Src\Actor\Application\Response\ActorResponse;
 use Src\Actor\Application\UpdateActor\UpdateActorCommand;
-use Src\Actor\Application\UpdateActor\UpdateActorCommandHandler;
-use Src\Shared\Infrastructure\Http\JsonApiControllerTrait;
+use Src\Actor\Infrastructure\Http\Request\UpdateActorRequest;
+use Src\Actor\Infrastructure\Http\Response\UpdateActorResponse;
+use Src\Shared\Application\Bus\CommandBusInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class UpdateActorController
 {
-    use JsonApiControllerTrait;
+    public function __construct(private CommandBusInterface $commandBus) {}
 
     #[Route('/api/v1/aci/actors/{uuid}', methods: ['PATCH'])]
-    public function __invoke(string $uuid, Request $request, UpdateActorCommandHandler $handler): JsonResponse
+    public function __invoke(string $uuid, Request $httpRequest): JsonResponse
     {
-        return $this->handle(function () use ($handler, $request, $uuid): JsonResponse {
-            $body = $this->body($request, ['version', 'name', 'description', 'type', 'roles']);
+        $request = UpdateActorRequest::fromHttp($httpRequest, $uuid);
 
-            return new JsonResponse($handler(new UpdateActorCommand(
-                $uuid,
-                (int) $body['version'],
-                (string) $body['name'],
-                (string) $body['description'],
-                (string) $body['type'],
-                $this->arrayValue($body, 'roles'),
-            )));
-        });
+        /** @var ActorResponse $actor */
+        $actor = $this->commandBus->dispatch(new UpdateActorCommand(
+            $request->uuid,
+            $request->version,
+            $request->name,
+            $request->description,
+            $request->type,
+            $request->roles,
+        ));
+
+        return UpdateActorResponse::fromCommandResult($actor)->toJsonResponse();
     }
 }

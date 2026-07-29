@@ -20,6 +20,7 @@ DO.11: define policy once; elsewhere cite `→ {stem}.{KIND}.{n}`
 DO.12: indices append-only; never renumber/reuse; delete leaves gap
 DO.13: frontmatter: `description`, `globs` (or omit if alwaysApply), `alwaysApply`
 DO.14: no narrative, tables-as-docs, or duplicated policy text across files
+DO.15: tree also includes `src/{layer}/{class,general,ops}/` for source code stereotypes
 
 DONT.1: reshuffle indices after publish
 DONT.2: invent KIND outside DO|DONT|EX

@@ -4,22 +4,29 @@ declare(strict_types=1);
 namespace Src\Collection\Infrastructure\Http\Controller;
 
 use Src\Collection\Application\CreateCollection\CreateCollectionCommand;
-use Src\Collection\Application\CreateCollection\CreateCollectionCommandHandler;
-use Src\Shared\Infrastructure\Http\JsonApiControllerTrait;
+use Src\Collection\Application\Response\CollectionResponse;
+use Src\Collection\Infrastructure\Http\Request\CreateCollectionRequest;
+use Src\Collection\Infrastructure\Http\Response\CreateCollectionResponse;
+use Src\Shared\Application\Bus\CommandBusInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
 final class CreateCollectionController
 {
-    use JsonApiControllerTrait;
+    public function __construct(private CommandBusInterface $commandBus) {}
 
     #[Route('/api/v1/aci/collections', methods: ['POST'])]
-    public function __invoke(Request $request, CreateCollectionCommandHandler $handler): JsonResponse
+    public function __invoke(Request $httpRequest): JsonResponse
     {
-        return $this->handle(fn(): JsonResponse => new JsonResponse(
-            $handler(new CreateCollectionCommand(...$this->values($request, ['name', 'description']))),
-            201,
+        $request = CreateCollectionRequest::fromHttp($httpRequest);
+
+        /** @var CollectionResponse $collection */
+        $collection = $this->commandBus->dispatch(new CreateCollectionCommand(
+            $request->name,
+            $request->description,
         ));
+
+        return CreateCollectionResponse::fromCommandResult($collection)->toJsonResponse();
     }
 }

@@ -1,0 +1,38 @@
+---
+description: HTTP Controller — one endpoint, buses only
+globs: src/*/Infrastructure/Http/Controller/*Controller.php
+alwaysApply: false
+---
+# controller
+
+LOC: src/{Module}/Infrastructure/Http/Controller/{Name}Controller.php | Src\{Module}\Infrastructure\Http\Controller | final; single public `__invoke`
+
+DO.1: one Controller class = one HTTP endpoint (`#[Route]` on `__invoke` only)
+DO.2: interact with app only via `CommandBusInterface` and/or `QueryBusInterface`
+DO.3: build input via endpoint Request → request.DO.1
+DO.4: return HTTP via endpoint Response → response.DO.1
+DO.5: map Request fields into Command/Query; never pass Symfony `Request` into buses
+DO.6: name `{Verb}{Resource}Controller` matching the endpoint action
+
+DONT.1: inject Command/Query handlers, use cases, repositories, or domain services
+DONT.2: multi-route or multi-action controller classes
+DONT.3: parse JSON/body/query/route bags inline — → request
+DONT.4: `new JsonResponse([...])` with ad-hoc arrays — → response
+DONT.5: business rules or persistence in the controller
+
+EX.1:
+```php
+final class DeleteActorController
+{
+    public function __construct(private CommandBusInterface $commandBus) {}
+
+    #[Route('/api/v1/aci/actors/{uuid}', methods: ['DELETE'])]
+    public function __invoke(string $uuid, Request $httpRequest): JsonResponse
+    {
+        $request = DeleteActorRequest::fromHttp($httpRequest, $uuid);
+        $this->commandBus->dispatch(new DeleteActorCommand($request->uuid, $request->version));
+
+        return (new DeleteActorResponse($request->uuid))->toJsonResponse();
+    }
+}
+```

@@ -32,6 +32,8 @@ services:
         resource: '../src/Item/'
         exclude:
             - '../src/Item/Infrastructure/Http/Controller/'
+            - '../src/Item/Infrastructure/Http/Request/'
+            - '../src/Item/Infrastructure/Http/Response/'
 
     Src\Item\Infrastructure\Http\Controller\:
         resource: '../src/Item/Infrastructure/Http/Controller/'
@@ -41,6 +43,8 @@ services:
         resource: '../src/Collection/'
         exclude:
             - '../src/Collection/Infrastructure/Http/Controller/'
+            - '../src/Collection/Infrastructure/Http/Request/'
+            - '../src/Collection/Infrastructure/Http/Response/'
 
     Src\Collection\Infrastructure\Http\Controller\:
         resource: '../src/Collection/Infrastructure/Http/Controller/'
@@ -50,6 +54,8 @@ services:
         resource: '../src/Actor/'
         exclude:
             - '../src/Actor/Infrastructure/Http/Controller/'
+            - '../src/Actor/Infrastructure/Http/Request/'
+            - '../src/Actor/Infrastructure/Http/Response/'
 
     Src\Actor\Infrastructure\Http\Controller\:
         resource: '../src/Actor/Infrastructure/Http/Controller/'
@@ -60,6 +66,12 @@ services:
 
     Src\Shared\Application\:
         resource: '../src/Shared/Application/'
+
+    Src\Shared\Infrastructure\Http\:
+        resource: '../src/Shared/Infrastructure/Http/'
+        exclude:
+            - '../src/Shared/Infrastructure/Http/Middleware/'
+            - '../src/Shared/Infrastructure/Http/JsonHttpBody.php'
 
     Src\Shared\Infrastructure\Bus\SymfonyCommandBus:
         arguments:

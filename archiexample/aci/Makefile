@@ -84,6 +84,10 @@ phpunit-api-testdox:
 	$(MAKE) --no-print-directory -s phpunit-init
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api --testdox --no-progress
 
-## Analyse API test layer dependencies (Framework/Shared/modules/Mothers)
+## Analyse source layer dependencies
+deptrac-src:
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-src.yaml --fail-on-uncovered
+
+## Analyse API test layer dependencies
 deptrac-api-tests:
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-api-tests.yaml --fail-on-uncovered
