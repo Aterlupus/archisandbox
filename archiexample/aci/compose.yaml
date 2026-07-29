@@ -70,6 +70,18 @@ services:
     networks:
       - aci
 
+  # Tooling only: host python forbidden → .ai/rules/ops/docker-python.mdc
+  # Bind-mount is the aci project root only; not attached to the aci network.
+  python:
+    build:
+      context: ./docker/python
+    container_name: aci-python
+    working_dir: /work
+    volumes:
+      - .:/work
+    profiles:
+      - tools
+
 volumes:
   mysql_data:
 

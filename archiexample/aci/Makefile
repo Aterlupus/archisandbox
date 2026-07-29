@@ -1,5 +1,6 @@
 PROJECT_NAME = aci
 PHP_SERVICE = php
+PYTHON_SERVICE = python
 COMPOSE = docker compose
 APP_PORT = 8080
 TEST_DATABASE = aci_test
@@ -7,7 +8,8 @@ TEST_DATABASE = aci_test
 .DEFAULT_GOAL := help
 
 .PHONY: help up stop down build bash ps init migrate clear-cache \
-	phpunit-init phpunit phpunit-api phpunit-api-testdox deptrac-api-tests
+	phpunit-init phpunit phpunit-api phpunit-api-testdox deptrac-api-tests \
+	python python-bash
 
 ## Show available commands and their descriptions
 help:
@@ -91,3 +93,11 @@ deptrac-src:
 ## Analyse API test layer dependencies
 deptrac-api-tests:
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-api-tests.yaml --fail-on-uncovered
+
+## Run python3 in the tooling container (ARGS=… required; workdir = aci root)
+python:
+	$(COMPOSE) --profile tools run --rm -T -u "$(shell id -u):$(shell id -g)" $(PYTHON_SERVICE) python3 $(ARGS)
+
+## Open an interactive bash shell in the python tooling container
+python-bash:
+	$(COMPOSE) --profile tools run --rm -u "$(shell id -u):$(shell id -g)" $(PYTHON_SERVICE) bash
