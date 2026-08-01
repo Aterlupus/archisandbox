@@ -7,5 +7,5 @@ use Src\Shared\Application\CQRS\CommandInterface;
 
 interface CommandBusInterface
 {
-    public function dispatch(CommandInterface $command): mixed;
+    public function dispatch(CommandInterface $command): void;
 }

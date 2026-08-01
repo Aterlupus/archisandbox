@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Collection\Application\UpdateCollection;
 
-use Src\Collection\Application\Response\CollectionResponse;
 use Src\Collection\Domain\Aggregate\CollectionDescription;
 use Src\Collection\Domain\Aggregate\CollectionName;
 use Src\Collection\Domain\Aggregate\CollectionUuid;
@@ -16,15 +15,13 @@ readonly class UpdateCollectionCommandHandler implements CommandHandlerInterface
         private UpdateCollectionUseCase $updateCollectionUseCase,
     ) {}
 
-    public function __invoke(UpdateCollectionCommand $command): CollectionResponse
+    public function __invoke(UpdateCollectionCommand $command): void
     {
-        $collection = $this->updateCollectionUseCase->update(
+        $this->updateCollectionUseCase->update(
             CollectionUuid::create($command->getUuid()),
             $command->getVersion(),
             CollectionName::create($command->getName()),
             CollectionDescription::create($command->getDescription()),
         );
-
-        return CollectionResponse::createFromEntity($collection);
     }
 }

@@ -1,0 +1,23 @@
+---
+description: CommandBus — void dispatch of Commands
+globs: src/Shared/**/Bus/*CommandBus*.php
+alwaysApply: false
+---
+# commandbus
+
+LOC: src/Shared/Application/Bus/CommandBusInterface.php | Src\Shared\Application\Bus | dispatch(CommandInterface): void
+
+DO.1: `dispatch(CommandInterface $command): void` — tell only; never return handler results
+DO.2: Controllers call CommandBus for writes; then QueryBus when a body is needed → controller.DO.2
+DO.3: Symfony impl resolves `{Command}Handler` via `aci.command_handler` tag
+
+DONT.1: `mixed`|typed return on `dispatch`
+DONT.2: expose handler lookup or invoke handlers from Controllers
+
+EX.1:
+```php
+interface CommandBusInterface
+{
+    public function dispatch(CommandInterface $command): void;
+}
+```

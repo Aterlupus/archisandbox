@@ -1,0 +1,23 @@
+---
+description: QueryBus — ask dispatch returning read model
+globs: src/Shared/**/Bus/*QueryBus*.php
+alwaysApply: false
+---
+# querybus
+
+LOC: src/Shared/Application/Bus/QueryBusInterface.php | Src\Shared\Application\Bus | dispatch(QueryInterface): mixed
+
+DO.1: `dispatch(QueryInterface $query): mixed` — returns Application Response (or search result)
+DO.2: Controllers use QueryBus for reads and for post-command HTTP bodies → response.DO.4
+DO.3: Symfony impl resolves `{Query}Handler` via `aci.query_handler` tag
+
+DONT.1: mutate state inside the bus
+DONT.2: Controllers casting without knowing the QueryHandler return type
+
+EX.1:
+```php
+interface QueryBusInterface
+{
+    public function dispatch(QueryInterface $query): mixed;
+}
+```

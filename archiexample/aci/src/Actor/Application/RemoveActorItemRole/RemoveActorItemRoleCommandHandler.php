@@ -14,12 +14,9 @@ readonly class RemoveActorItemRoleCommandHandler implements CommandHandlerInterf
         private RemoveActorItemRoleUseCase $removeActorItemRoleUseCase,
     ) {}
 
-    /**
-     * @return array{actorUuid: string, itemUuid: string}
-     */
-    public function __invoke(RemoveActorItemRoleCommand $command): array
+    public function __invoke(RemoveActorItemRoleCommand $command): void
     {
-        return $this->removeActorItemRoleUseCase->remove(
+        $this->removeActorItemRoleUseCase->remove(
             ActorUuid::create($command->getUuid()),
             $command->getVersion(),
             ItemUuid::create($command->getItemUuid()),

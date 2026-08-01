@@ -1,0 +1,35 @@
+---
+description: Application QueryHandler — returns Application Response
+globs: src/*/Application/**/*QueryHandler.php
+alwaysApply: false
+---
+# queryhandler
+
+LOC: src/{Module}/Application/{Name}/{Name}QueryHandler.php | Src\{Module}\Application\{Name} | readonly implements QueryHandlerInterface
+
+DO.1: `__invoke({Name}Query $query): {ApplicationResponse}` — ask only
+DO.2: load via Domain Find/Get UseCase; map entity → Application Response DTO
+DO.3: implement `QueryHandlerInterface` (tagged `aci.query_handler`)
+DO.4: name `{Name}QueryHandler` matching `{Name}Query`
+
+DONT.1: mutate aggregates, call write UseCases, or save/delete
+DONT.2: return Domain entities or Symfony Response types
+DONT.3: inject Infrastructure types — UseCase (+ Application Response) only
+DONT.4: dispatch buses from a handler
+
+EX.1:
+```php
+readonly class GetActorByUuidQueryHandler implements QueryHandlerInterface
+{
+    public function __construct(
+        private FindActorByUuidUseCase $findActorByUuidUseCase,
+    ) {}
+
+    public function __invoke(GetActorByUuidQuery $query): ActorResponse
+    {
+        $actor = $this->findActorByUuidUseCase->find(ActorUuid::create($query->getUuid()));
+
+        return ActorResponse::createFromEntity($actor);
+    }
+}
+```

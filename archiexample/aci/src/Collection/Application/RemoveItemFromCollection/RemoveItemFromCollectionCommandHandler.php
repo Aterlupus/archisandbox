@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Collection\Application\RemoveItemFromCollection;
 
-use Src\Collection\Application\Response\CollectionResponse;
 use Src\Collection\Domain\Aggregate\CollectionUuid;
 use Src\Item\Domain\Aggregate\ItemUuid;
 use Src\Collection\Domain\UseCase\RemoveItemFromCollection\RemoveItemFromCollectionUseCase;
@@ -15,14 +14,12 @@ readonly class RemoveItemFromCollectionCommandHandler implements CommandHandlerI
         private RemoveItemFromCollectionUseCase $removeItemFromCollectionUseCase,
     ) {}
 
-    public function __invoke(RemoveItemFromCollectionCommand $command): CollectionResponse
+    public function __invoke(RemoveItemFromCollectionCommand $command): void
     {
-        $collection = $this->removeItemFromCollectionUseCase->remove(
+        $this->removeItemFromCollectionUseCase->remove(
             CollectionUuid::create($command->getUuid()),
             $command->getVersion(),
             ItemUuid::create($command->getItemUuid()),
         );
-
-        return CollectionResponse::createFromEntity($collection);
     }
 }

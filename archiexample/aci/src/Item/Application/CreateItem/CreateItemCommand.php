@@ -8,11 +8,17 @@ use Src\Shared\Application\CQRS\CommandInterface;
 readonly class CreateItemCommand implements CommandInterface
 {
     public function __construct(
+        private string $uuid,
         private string $name,
         private string $description,
         private string $status,
         private string $type,
     ) {}
+
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
 
     public function getName(): string
     {

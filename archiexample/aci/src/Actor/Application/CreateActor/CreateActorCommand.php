@@ -11,11 +11,17 @@ readonly class CreateActorCommand implements CommandInterface
      * @param string[] $roles
      */
     public function __construct(
+        private string $uuid,
         private string $name,
         private string $description,
         private string $type,
         private array $roles,
     ) {}
+
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
 
     public function getName(): string
     {

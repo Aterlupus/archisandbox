@@ -13,11 +13,12 @@ DO.3: expose `toJsonResponse(int $status = …): JsonResponse` as the only HTTP 
 DO.4: build from Controller using Request fields and/or QueryBus result (no Symfony `Request` here)
 DO.5: JSON body shape owned here — single place for this endpoint’s success payload
 
-DONT.1: methods beyond constructor + `toJsonResponse` (+ named factories like `fromQueryResult` if needed)
+DONT.1: methods beyond constructor + `toJsonResponse` (+ `fromQueryResult` when body comes from QueryBus)
 DONT.2: dispatch buses, call handlers, touch repositories/domain
 DONT.3: mutate after construction
 DONT.4: encode error/exception mapping here — keep on shared HTTP error boundary
 DONT.5: share one Response class across multiple endpoints
+DONT.6: `fromCommandResult` — Commands return void → commandbus.DO.1
 
 EX.1:
 ```php

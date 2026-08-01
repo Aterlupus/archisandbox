@@ -1,0 +1,39 @@
+---
+description: Application CommandHandler — void tell execution
+globs: src/*/Application/**/*CommandHandler.php
+alwaysApply: false
+---
+# commandhandler
+
+LOC: src/{Module}/Application/{Name}/{Name}CommandHandler.php | Src\{Module}\Application\{Name} | readonly implements CommandHandlerInterface
+
+DO.1: `__invoke({Name}Command $command): void` only — pure tell
+DO.2: map Command fields → Domain VOs; call one Domain UseCase; discard UseCase return
+DO.3: implement `CommandHandlerInterface` (tagged `aci.command_handler`)
+DO.4: name `{Name}CommandHandler` matching `{Name}Command`
+
+DONT.1: return Application Response DTOs, entities, or scalars via `__invoke`
+DONT.2: inject repositories or Infrastructure types — UseCase only
+DONT.3: dispatch QueryBus/CommandBus from a handler
+DONT.4: parse HTTP or build JsonResponse
+
+EX.1:
+```php
+readonly class CreateActorCommandHandler implements CommandHandlerInterface
+{
+    public function __construct(
+        private CreateActorUseCase $createActorUseCase,
+    ) {}
+
+    public function __invoke(CreateActorCommand $command): void
+    {
+        $this->createActorUseCase->create(
+            ActorUuid::create($command->getUuid()),
+            ActorName::create($command->getName()),
+            ActorDescription::create($command->getDescription()),
+            ActorType::create($command->getType()),
+            ActorRoles::create($command->getRoles()),
+        );
+    }
+}
+```

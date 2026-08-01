@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Actor\Application\UpdateActor;
 
-use Src\Actor\Application\Response\ActorResponse;
 use Src\Actor\Domain\Aggregate\ActorDescription;
 use Src\Actor\Domain\Aggregate\ActorName;
 use Src\Actor\Domain\Aggregate\ActorRoles;
@@ -18,9 +17,9 @@ readonly class UpdateActorCommandHandler implements CommandHandlerInterface
         private UpdateActorUseCase $updateActorUseCase,
     ) {}
 
-    public function __invoke(UpdateActorCommand $command): ActorResponse
+    public function __invoke(UpdateActorCommand $command): void
     {
-        $actor = $this->updateActorUseCase->update(
+        $this->updateActorUseCase->update(
             ActorUuid::create($command->getUuid()),
             $command->getVersion(),
             ActorName::create($command->getName()),
@@ -28,7 +27,5 @@ readonly class UpdateActorCommandHandler implements CommandHandlerInterface
             ActorType::create($command->getType()),
             ActorRoles::create($command->getRoles()),
         );
-
-        return ActorResponse::createFromEntity($actor);
     }
 }

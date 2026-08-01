@@ -10,7 +10,7 @@ final readonly class AmendActorRolesResponse
 {
     public function __construct(public ActorResponse $actor) {}
 
-    public static function fromCommandResult(ActorResponse $actor): self
+    public static function fromQueryResult(ActorResponse $actor): self
     {
         return new self($actor);
     }

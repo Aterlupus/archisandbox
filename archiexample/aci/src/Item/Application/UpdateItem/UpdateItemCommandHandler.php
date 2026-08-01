@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Item\Application\UpdateItem;
 
-use Src\Item\Application\Response\ItemResponse;
 use Src\Item\Domain\Aggregate\ItemDescription;
 use Src\Item\Domain\Aggregate\ItemName;
 use Src\Item\Domain\Aggregate\ItemStatus;
@@ -18,9 +17,9 @@ readonly class UpdateItemCommandHandler implements CommandHandlerInterface
         private UpdateItemUseCase $updateItemUseCase,
     ) {}
 
-    public function __invoke(UpdateItemCommand $command): ItemResponse
+    public function __invoke(UpdateItemCommand $command): void
     {
-        $item = $this->updateItemUseCase->update(
+        $this->updateItemUseCase->update(
             ItemUuid::create($command->getUuid()),
             $command->getVersion(),
             ItemName::create($command->getName()),
@@ -28,7 +27,5 @@ readonly class UpdateItemCommandHandler implements CommandHandlerInterface
             ItemStatus::create($command->getStatus()),
             ItemType::create($command->getType()),
         );
-
-        return ItemResponse::createFromEntity($item);
     }
 }

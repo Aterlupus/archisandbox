@@ -10,7 +10,7 @@ final readonly class CreateCollectionResponse
 {
     public function __construct(public CollectionResponse $collection) {}
 
-    public static function fromCommandResult(CollectionResponse $collection): self
+    public static function fromQueryResult(CollectionResponse $collection): self
     {
         return new self($collection);
     }

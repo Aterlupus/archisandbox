@@ -10,7 +10,6 @@ use Src\Item\Domain\Aggregate\ItemStatus;
 use Src\Item\Domain\Aggregate\ItemType;
 use Src\Item\Domain\Aggregate\ItemUuid;
 use Src\Item\Domain\Repository\ItemRepositoryInterface;
-use Src\Shared\Domain\UuidGenerator;
 
 readonly class CreateItemUseCase
 {
@@ -19,13 +18,14 @@ readonly class CreateItemUseCase
     ) {}
 
     public function create(
+        ItemUuid $uuid,
         ItemName $name,
         ItemDescription $description,
         ItemStatus $status,
         ItemType $type,
     ): Item {
         $item = Item::create(
-            ItemUuid::create(UuidGenerator::generate()),
+            $uuid,
             $name,
             $description,
             $status,

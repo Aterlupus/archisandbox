@@ -10,7 +10,7 @@ final readonly class SetActorItemRoleResponse
 {
     public function __construct(public ActorItemRoleResponse $actorItemRole) {}
 
-    public static function fromCommandResult(ActorItemRoleResponse $actorItemRole): self
+    public static function fromQueryResult(ActorItemRoleResponse $actorItemRole): self
     {
         return new self($actorItemRole);
     }

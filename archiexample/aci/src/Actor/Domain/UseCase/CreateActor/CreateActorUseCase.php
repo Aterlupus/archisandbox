@@ -10,7 +10,6 @@ use Src\Actor\Domain\Aggregate\ActorRoles;
 use Src\Actor\Domain\Aggregate\ActorType;
 use Src\Actor\Domain\Aggregate\ActorUuid;
 use Src\Actor\Domain\Repository\ActorRepositoryInterface;
-use Src\Shared\Domain\UuidGenerator;
 
 readonly class CreateActorUseCase
 {
@@ -19,13 +18,14 @@ readonly class CreateActorUseCase
     ) {}
 
     public function create(
+        ActorUuid $uuid,
         ActorName $name,
         ActorDescription $description,
         ActorType $type,
         ActorRoles $roles,
     ): Actor {
         $actor = Actor::create(
-            ActorUuid::create(UuidGenerator::generate()),
+            $uuid,
             $name,
             $description,
             $type,

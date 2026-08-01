@@ -13,11 +13,11 @@ readonly class DeleteItemCommandHandler implements CommandHandlerInterface
         private DeleteItemUseCase $deleteItemUseCase,
     ) {}
 
-    public function __invoke(DeleteItemCommand $command): string
+    public function __invoke(DeleteItemCommand $command): void
     {
-        return $this->deleteItemUseCase->delete(
+        $this->deleteItemUseCase->delete(
             ItemUuid::create($command->getUuid()),
             $command->getVersion(),
-        )->getValue();
+        );
     }
 }

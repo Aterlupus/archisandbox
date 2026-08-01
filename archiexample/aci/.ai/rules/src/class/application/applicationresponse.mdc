@@ -1,0 +1,41 @@
+---
+description: Application Response DTO — JsonSerializable read model
+globs: src/*/Application/Response/*Response.php
+alwaysApply: false
+---
+# applicationresponse
+
+LOC: src/{Module}/Application/Response/{Resource}Response.php | Src\{Module}\Application\Response | readonly implements JsonSerializable
+
+DO.1: one DTO per aggregate/read shape returned by QueryHandlers
+DO.2: `createFromEntity(...)` (or equivalent) is the only construction from Domain
+DO.3: `jsonSerialize(): array` owns the public JSON field map for this resource
+DO.4: used by QueryHandlers and HTTP Response `fromQueryResult` — not by CommandHandlers
+
+DONT.1: touch repositories, buses, or Symfony Request/Response
+DONT.2: mutate after construction
+DONT.3: one DTO shared as an HTTP endpoint Response — → response
+
+EX.1:
+```php
+readonly class ActorResponse implements JsonSerializable
+{
+    public static function createFromEntity(Actor $actor): self
+    {
+        return new self(
+            $actor->getUuid()->getValue(),
+            $actor->getName()->getValue(),
+            // …
+        );
+    }
+
+    public function jsonSerialize(): array
+    {
+        return [
+            'uuid' => $this->getUuid(),
+            'name' => $this->getName(),
+            // …
+        ];
+    }
+}
+```

@@ -13,11 +13,11 @@ readonly class DeleteCollectionCommandHandler implements CommandHandlerInterface
         private DeleteCollectionUseCase $deleteCollectionUseCase,
     ) {}
 
-    public function __invoke(DeleteCollectionCommand $command): string
+    public function __invoke(DeleteCollectionCommand $command): void
     {
-        return $this->deleteCollectionUseCase->delete(
+        $this->deleteCollectionUseCase->delete(
             CollectionUuid::create($command->getUuid()),
             $command->getVersion(),
-        )->getValue();
+        );
     }
 }

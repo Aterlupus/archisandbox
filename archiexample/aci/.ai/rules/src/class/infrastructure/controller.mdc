@@ -22,17 +22,31 @@ DONT.5: business rules or persistence in the controller
 
 EX.1:
 ```php
-final class DeleteActorController
+final class CreateActorController
 {
-    public function __construct(private CommandBusInterface $commandBus) {}
+    public function __construct(
+        private CommandBusInterface $commandBus,
+        private QueryBusInterface $queryBus,
+    ) {}
 
-    #[Route('/api/v1/aci/actors/{uuid}', methods: ['DELETE'])]
-    public function __invoke(string $uuid, Request $httpRequest): JsonResponse
+    #[Route('/api/v1/aci/actors', methods: ['POST'])]
+    public function __invoke(Request $httpRequest): JsonResponse
     {
-        $request = DeleteActorRequest::fromHttp($httpRequest, $uuid);
-        $this->commandBus->dispatch(new DeleteActorCommand($request->uuid, $request->version));
+        $request = CreateActorRequest::fromHttp($httpRequest);
+        $uuid = UuidGenerator::generate();
 
-        return (new DeleteActorResponse($request->uuid))->toJsonResponse();
+        $this->commandBus->dispatch(new CreateActorCommand(
+            $uuid,
+            $request->name,
+            $request->description,
+            $request->type,
+            $request->roles,
+        ));
+
+        /** @var ActorResponse $actor */
+        $actor = $this->queryBus->dispatch(new GetActorByUuidQuery($uuid));
+
+        return CreateActorResponse::fromQueryResult($actor)->toJsonResponse();
     }
 }
 ```

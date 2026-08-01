@@ -10,7 +10,7 @@ final readonly class UpdateItemResponse
 {
     public function __construct(public ItemResponse $item) {}
 
-    public static function fromCommandResult(ItemResponse $item): self
+    public static function fromQueryResult(ItemResponse $item): self
     {
         return new self($item);
     }

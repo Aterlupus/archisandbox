@@ -8,7 +8,6 @@ use Src\Collection\Domain\Aggregate\CollectionDescription;
 use Src\Collection\Domain\Aggregate\CollectionName;
 use Src\Collection\Domain\Aggregate\CollectionUuid;
 use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
-use Src\Shared\Domain\UuidGenerator;
 
 readonly class CreateCollectionUseCase
 {
@@ -17,11 +16,12 @@ readonly class CreateCollectionUseCase
     ) {}
 
     public function create(
+        CollectionUuid $uuid,
         CollectionName $name,
         CollectionDescription $description,
     ): Collection {
         $collection = Collection::create(
-            CollectionUuid::create(UuidGenerator::generate()),
+            $uuid,
             $name,
             $description,
         );

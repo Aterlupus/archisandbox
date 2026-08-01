@@ -1,0 +1,40 @@
+---
+description: Application Command — pure tell message
+globs: src/*/Application/**/*Command.php
+alwaysApply: false
+---
+# command
+
+LOC: src/{Module}/Application/{Name}/{Name}Command.php | Src\{Module}\Application\{Name} | readonly implements CommandInterface
+
+DO.1: one Command class = one write intent; name `{Verb}{Resource}Command`
+DO.2: constructor-promoted private typed fields + getters (or public readonly props); immutable
+DO.3: carry identity/input only — scalars, arrays of scalars; no entities, repositories, Symfony types
+DO.4: create commands include caller-supplied `uuid` so Controllers can query after dispatch
+DO.5: pair 1:1 with `{Name}CommandHandler` in the same directory
+
+DONT.1: return values, factories that load state, or business rules
+DONT.2: share one Command across multiple handlers
+DONT.3: put HTTP parsing here — → request
+
+EX.1:
+```php
+readonly class CreateActorCommand implements CommandInterface
+{
+    /**
+     * @param string[] $roles
+     */
+    public function __construct(
+        private string $uuid,
+        private string $name,
+        private string $description,
+        private string $type,
+        private array $roles,
+    ) {}
+
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
+}
+```
