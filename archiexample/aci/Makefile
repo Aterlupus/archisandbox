@@ -8,7 +8,8 @@ TEST_DATABASE = aci_test
 .DEFAULT_GOAL := help
 
 .PHONY: help up stop down build bash ps init migrate clear-cache \
-	phpunit-init phpunit phpunit-api phpunit-api-testdox deptrac-api-tests \
+	phpunit-init phpunit phpunit-api phpunit-api-testdox \
+	deptrac deptrac-src deptrac-api-tests \
 	python python-bash
 
 ## Show available commands and their descriptions
@@ -85,6 +86,9 @@ phpunit-api:
 phpunit-api-testdox:
 	$(MAKE) --no-print-directory -s phpunit-init
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api --testdox --no-progress
+
+## Run all Deptrac analyses
+deptrac: deptrac-src deptrac-api-tests
 
 ## Analyse source layer dependencies
 deptrac-src:
