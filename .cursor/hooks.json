@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "command": ".cursor/hooks/deny-host-python.sh",
+        "matcher": "python|pip",
+        "failClosed": true
+      }
+    ]
+  }
+}

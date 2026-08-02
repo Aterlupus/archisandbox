@@ -9,6 +9,7 @@ use App\Tests\Api\Framework\Arrange\Mother\AbstractMother;
 use App\Tests\Api\Shared\Persistence\AciRepositoryEntityPersister;
 use App\Tests\Api\Shared\Probe\AciEntityProbe;
 use Doctrine\DBAL\Connection;
+use Doctrine\ORM\EntityManagerInterface;
 use Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface;
 use Src\Actor\Domain\Repository\ActorRepositoryInterface;
 use Src\Collection\Domain\Repository\CollectionRepositoryInterface;
@@ -16,24 +17,21 @@ use Src\Item\Domain\Repository\ItemRepositoryInterface;
 
 abstract class SharedTestCase extends ApiTestCase
 {
-    private static bool $mothersConfigured = false;
-
     protected function setUp(): void
     {
         parent::setUp();
 
         $container = static::getContainer();
         $connection = $container->get(Connection::class);
+        $entityManager = $container->get(EntityManagerInterface::class);
 
-        if (!self::$mothersConfigured) {
-            AbstractMother::setEntityPersister(new AciRepositoryEntityPersister(
-                $container->get(ItemRepositoryInterface::class),
-                $container->get(CollectionRepositoryInterface::class),
-                $container->get(ActorRepositoryInterface::class),
-                $container->get(ActorItemRoleRepositoryInterface::class),
-            ));
-            self::$mothersConfigured = true;
-        }
+        AbstractMother::setEntityPersister(new AciRepositoryEntityPersister(
+            $container->get(ItemRepositoryInterface::class),
+            $container->get(CollectionRepositoryInterface::class),
+            $container->get(ActorRepositoryInterface::class),
+            $container->get(ActorItemRoleRepositoryInterface::class),
+            $entityManager,
+        ));
 
         $this->configureEntityProbe(new AciEntityProbe(
             $connection,
@@ -43,6 +41,7 @@ abstract class SharedTestCase extends ApiTestCase
             $container->get(ActorItemRoleRepositoryInterface::class),
         ));
         $this->truncateAciTables($connection);
+        $entityManager->clear();
     }
 
     private function truncateAciTables(Connection $connection): void
@@ -60,7 +59,6 @@ abstract class SharedTestCase extends ApiTestCase
 
         foreach ([
             'aci_actor_item_roles',
-            'aci_collection_items',
             'aci_actors',
             'aci_collections',
             'aci_items',

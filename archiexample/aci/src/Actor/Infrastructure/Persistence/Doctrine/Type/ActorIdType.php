@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+
+namespace Src\Actor\Infrastructure\Persistence\Doctrine\Type;
+
+use Src\Shared\Infrastructure\Persistence\Doctrine\Type\AbstractIntegerValueObjectType;
+use Src\Actor\Domain\Aggregate\ActorId;
+
+final class ActorIdType extends AbstractIntegerValueObjectType
+{
+    protected function getValueObjectClass(): string
+    {
+        return ActorId::class;
+    }
+}

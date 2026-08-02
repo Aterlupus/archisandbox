@@ -11,15 +11,15 @@ use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 class Actor extends AbstractAggregateArrayObject implements AggregateEntityInterface
 {
     public function __construct(
-        private readonly ActorId $id,
-        private readonly ActorUuid $uuid,
-        private readonly ActorName $name,
-        private readonly ActorDescription $description,
-        private readonly ActorType $type,
-        private readonly ActorRoles $roles,
-        private readonly ActorVersion $version,
-        private readonly ActorCreatedAt $createdAt,
-        private readonly ActorUpdatedAt $updatedAt,
+        private ActorId $id,
+        private ActorUuid $uuid,
+        private ActorName $name,
+        private ActorDescription $description,
+        private ActorType $type,
+        private ActorRoles $roles,
+        private ActorVersion $version,
+        private ActorCreatedAt $createdAt,
+        private ActorUpdatedAt $updatedAt,
     ) {}
 
     public static function create(
@@ -87,47 +87,31 @@ class Actor extends AbstractAggregateArrayObject implements AggregateEntityInter
         ActorType $type,
         ActorRoles $roles,
     ): self {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $name,
-            $description,
-            $type,
-            $roles,
-            $this->version->increment(),
-            $this->createdAt,
-            ActorUpdatedAt::createNow(),
-        );
+        $this->name = $name;
+        $this->description = $description;
+        $this->type = $type;
+        $this->roles = $roles;
+        $this->version = $this->version->increment();
+        $this->updatedAt = ActorUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function amendRoles(ActorRoles $roles): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->name,
-            $this->description,
-            $this->type,
-            $roles,
-            $this->version->increment(),
-            $this->createdAt,
-            ActorUpdatedAt::createNow(),
-        );
+        $this->roles = $roles;
+        $this->version = $this->version->increment();
+        $this->updatedAt = ActorUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function bumpVersion(): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->name,
-            $this->description,
-            $this->type,
-            $this->roles,
-            $this->version->increment(),
-            $this->createdAt,
-            ActorUpdatedAt::createNow(),
-        );
+        $this->version = $this->version->increment();
+        $this->updatedAt = ActorUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function getId(): ActorId

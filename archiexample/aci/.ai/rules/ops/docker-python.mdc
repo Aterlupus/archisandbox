@@ -1,18 +1,19 @@
 ---
-description: Run Python only via the aci python Compose service
+description: Run Python only via the aci python Compose service (skill python-via-docker; hook deny-host-python)
 alwaysApply: true
 ---
 # docker-python
 
-LOC: archiexample/aci | all python|python3|pip invocations
+LOC: archiexample/aci | all python|python3|pip invocations | enforced by `.cursor/hooks/deny-host-python.sh`
 
 DO.1: never run `python`|`python3`|`pip` on the host
 DO.2: prefer Make targets when present (`make python ARGS='…'`, `make python-bash`)
 DO.3: otherwise from `archiexample/aci`: `docker compose --profile tools run --rm -T -u "$(id -u):$(id -g)" python python3 <args>`
 DO.4: container filesystem root for scripts is `/work` (= this `aci` directory only)
 DO.5: build image first if missing: `docker compose --profile tools build python`
+DO.6: follow Cursor skill `python-via-docker` before any Python shell step
 
-DONT.1: assume host Python exists
+DONT.1: assume host Python exists; do not probe for a host Python binary
 DONT.2: mount paths outside `archiexample/aci` into the python service
 DONT.3: attach python workloads to the `aci` app network unless a future rule explicitly allows it
 DONT.4: run long-lived python daemons via this service — one-shot `run --rm` only

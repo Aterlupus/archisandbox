@@ -1,23 +1,38 @@
 ---
-description: CommandBus — void dispatch of Commands
-globs: src/Shared/**/Bus/*CommandBus*.php
+description: CommandBus — Application port + Symfony adapter
+globs: src/Shared/Application/Bus/CommandBusInterface.php,src/Shared/Infrastructure/Bus/SymfonyCommandBus.php
 alwaysApply: false
 ---
 # commandbus
 
-LOC: src/Shared/Application/Bus/CommandBusInterface.php | Src\Shared\Application\Bus | dispatch(CommandInterface): void
+LOC: src/Shared/Application/Bus/CommandBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyCommandBus.php | Src\Shared\{Application,Infrastructure}\Bus | dispatch(CommandInterface): void
 
-DO.1: `dispatch(CommandInterface $command): void` — tell only; never return handler results
-DO.2: Controllers call CommandBus for writes; then QueryBus when a body is needed → controller.DO.2
-DO.3: Symfony impl resolves `{Command}Handler` via `aci.command_handler` tag
+DO.1: Application port = `CommandBusInterface::dispatch(CommandInterface $command): void` — tell only; never return handler results
+DO.2: ACI adapter = `SymfonyCommandBus` implementing the port; wire alias in `services.yaml`
+DO.3: Controllers call CommandBus for writes; then QueryBus when a body is needed → controller.DO.2
+DO.4: adapter resolves `{Command}Handler` via `aci.command_handler` tagged iterators
 
 DONT.1: `mixed`|typed return on `dispatch`
 DONT.2: expose handler lookup or invoke handlers from Controllers
+DONT.3: new ACI wiring to Illuminate `CommandBus` / `AbstractBus` — use `SymfonyCommandBus`
 
 EX.1:
 ```php
-interface CommandBusInterface
+readonly class SymfonyCommandBus implements CommandBusInterface
 {
-    public function dispatch(CommandInterface $command): void;
+    /** @param iterable<object> $handlers */
+    public function __construct(private iterable $handlers) {}
+
+    public function dispatch(CommandInterface $command): void
+    {
+        foreach ($this->handlers as $handler) {
+            $handledCommand = preg_replace('/Handler$/', '', $handler::class);
+            if ($handledCommand === $command::class) {
+                $handler($command);
+                return;
+            }
+        }
+        throw new RuntimeException(sprintf('Handler for command "%s" was not found.', $command::class));
+    }
 }
 ```

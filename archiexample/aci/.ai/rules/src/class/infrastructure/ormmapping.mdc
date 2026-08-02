@@ -1,0 +1,30 @@
+---
+description: Doctrine XML ORM mapping for aggregates
+globs: src/*/Infrastructure/Persistence/Doctrine/Mapping/*.orm.xml
+alwaysApply: false
+---
+# ormmapping
+
+LOC: src/{Module}/Infrastructure/Persistence/Doctrine/Mapping/{Entity}.orm.xml | table `aci_*` | XML only
+
+DO.1: one `.orm.xml` per mapped aggregate; nested NS → dotted filename (`ActorItemRole.ActorItemRole.orm.xml`)
+DO.2: `entity name` = FQCN; `table` = existing/migrated `aci_*` name
+DO.3: field `type` = registered custom DBAL type name (`actor_name`, `collection_item_uuids`, …)
+DO.4: `id` uses IDENTITY + int VO type; uuid/unique indexes match migrations
+DO.5: wire mapping dir+prefix in `config/packages/doctrine.yaml` `orm.mappings`
+DO.6: JSON columns only for collection VOs with depth (`roles`, `item_uuids`)
+
+DONT.1: attributes/annotations on Domain aggregates
+DONT.2: map Infrastructure DTOs as entities
+DONT.3: invent column types that diverge from migrations without a migration
+
+EX.1:
+```xml
+<entity name="Src\Actor\Domain\Aggregate\Actor" table="aci_actors">
+    <id name="id" type="actor_id" column="id">
+        <generator strategy="IDENTITY"/>
+    </id>
+    <field name="name" type="actor_name" column="name" length="255"/>
+    <field name="roles" type="actor_roles" column="roles"/>
+</entity>
+```

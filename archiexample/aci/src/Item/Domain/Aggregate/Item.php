@@ -11,15 +11,15 @@ use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 class Item extends AbstractAggregateArrayObject implements AggregateEntityInterface
 {
     public function __construct(
-        private readonly ItemId $id,
-        private readonly ItemUuid $uuid,
-        private readonly ItemName $name,
-        private readonly ItemDescription $description,
-        private readonly ItemStatus $status,
-        private readonly ItemType $type,
-        private readonly ItemVersion $version,
-        private readonly ItemCreatedAt $createdAt,
-        private readonly ItemUpdatedAt $updatedAt,
+        private ItemId $id,
+        private ItemUuid $uuid,
+        private ItemName $name,
+        private ItemDescription $description,
+        private ItemStatus $status,
+        private ItemType $type,
+        private ItemVersion $version,
+        private ItemCreatedAt $createdAt,
+        private ItemUpdatedAt $updatedAt,
     ) {}
 
     public static function create(
@@ -87,32 +87,23 @@ class Item extends AbstractAggregateArrayObject implements AggregateEntityInterf
         ItemStatus $status,
         ItemType $type,
     ): self {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $name,
-            $description,
-            $status,
-            $type,
-            $this->version->increment(),
-            $this->createdAt,
-            ItemUpdatedAt::createNow(),
-        );
+        $this->name = $name;
+        $this->description = $description;
+        $this->status = $status;
+        $this->type = $type;
+        $this->version = $this->version->increment();
+        $this->updatedAt = ItemUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function amendStatus(ItemStatus $status): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->name,
-            $this->description,
-            $status,
-            $this->type,
-            $this->version->increment(),
-            $this->createdAt,
-            ItemUpdatedAt::createNow(),
-        );
+        $this->status = $status;
+        $this->version = $this->version->increment();
+        $this->updatedAt = ItemUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function getId(): ItemId

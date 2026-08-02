@@ -1,0 +1,30 @@
+---
+description: Custom DBAL types for aggregate VOs
+globs: src/**/Infrastructure/Persistence/Doctrine/Type/*Type.php
+alwaysApply: false
+---
+# doctrinetype
+
+LOC: src/{Module|Shared}/Infrastructure/Persistence/Doctrine/Type/{Name}Type.php | Src\…\Doctrine\Type | final extends Shared abstract
+
+DO.1: scalars = native SQL types via Shared abstracts (`AbstractString|Text|Integer|DateTime|NullableDateTimeValueObjectType`)
+DO.2: JSON only for depth (string-collection VOs) via `AbstractStringCollectionJsonType`
+DO.3: `getValueObjectClass()` returns the concrete VO class
+DO.4: `convertToDatabaseValue` accepts VO **or** primitive (criteria/`findBy` params)
+DO.5: register type name in `config/packages/doctrine.yaml` `dbal.types`
+DO.6: empty int id (`0`) → `null` for IDENTITY inserts — → AbstractIntegerValueObjectType
+
+DONT.1: wrap scalar VOs as JSON (`{"value":…}`) — columns stay VARCHAR/INT/DATETIME
+DONT.2: put Type classes under Domain
+DONT.3: one-off Type logic duplicating Shared abstracts
+
+EX.1:
+```php
+final class ActorNameType extends AbstractStringValueObjectType
+{
+    protected function getValueObjectClass(): string
+    {
+        return ActorName::class;
+    }
+}
+```

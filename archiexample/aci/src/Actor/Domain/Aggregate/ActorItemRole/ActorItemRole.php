@@ -10,14 +10,14 @@ use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 class ActorItemRole extends AbstractAggregateArrayObject
 {
     public function __construct(
-        private readonly ActorItemRoleId $id,
-        private readonly ActorItemRoleUuid $uuid,
-        private readonly ActorItemRoleActorUuid $actorUuid,
-        private readonly ActorItemRoleItemUuid $itemUuid,
-        private readonly ActorItemRoleRole $role,
-        private readonly ActorItemRoleVersion $version,
-        private readonly ActorItemRoleCreatedAt $createdAt,
-        private readonly ActorItemRoleUpdatedAt $updatedAt,
+        private ActorItemRoleId $id,
+        private ActorItemRoleUuid $uuid,
+        private ActorItemRoleActorUuid $actorUuid,
+        private ActorItemRoleItemUuid $itemUuid,
+        private ActorItemRoleRole $role,
+        private ActorItemRoleVersion $version,
+        private ActorItemRoleCreatedAt $createdAt,
+        private ActorItemRoleUpdatedAt $updatedAt,
     ) {}
 
     public static function create(
@@ -76,16 +76,11 @@ class ActorItemRole extends AbstractAggregateArrayObject
 
     public function update(ActorItemRoleRole $role): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->actorUuid,
-            $this->itemUuid,
-            $role,
-            $this->version->increment(),
-            $this->createdAt,
-            ActorItemRoleUpdatedAt::createNow(),
-        );
+        $this->role = $role;
+        $this->version = $this->version->increment();
+        $this->updatedAt = ActorItemRoleUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function getId(): ActorItemRoleId

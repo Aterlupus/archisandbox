@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="Src\Actor\Domain\Aggregate\Actor" table="aci_actors">
+        <id name="id" type="actor_id" column="id">
+            <generator strategy="IDENTITY"/>
+        </id>
+
+        <field name="uuid" type="actor_uuid" column="uuid" length="36"/>
+        <field name="name" type="actor_name" column="name" length="255"/>
+        <field name="description" type="actor_description" column="description"/>
+        <field name="type" type="actor_type" column="type" length="32"/>
+        <field name="roles" type="actor_roles" column="roles"/>
+        <field name="version" type="actor_version" column="version"/>
+        <field name="createdAt" type="actor_created_at" column="created_at"/>
+        <field name="updatedAt" type="actor_updated_at" column="updated_at" nullable="true"/>
+
+        <unique-constraints>
+            <unique-constraint name="uniq_aci_actors_uuid" columns="uuid"/>
+        </unique-constraints>
+    </entity>
+</doctrine-mapping>

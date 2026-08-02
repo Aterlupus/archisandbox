@@ -17,7 +17,7 @@ final class Version20260628153000 extends AbstractMigration
     {
         $this->addSql('CREATE TABLE aci_items (
             id INT AUTO_INCREMENT NOT NULL,
-            uuid CHAR(36) NOT NULL,
+            uuid VARCHAR(36) NOT NULL,
             name VARCHAR(255) NOT NULL,
             description LONGTEXT NOT NULL,
             status VARCHAR(32) NOT NULL,
@@ -31,7 +31,7 @@ final class Version20260628153000 extends AbstractMigration
 
         $this->addSql('CREATE TABLE aci_collections (
             id INT AUTO_INCREMENT NOT NULL,
-            uuid CHAR(36) NOT NULL,
+            uuid VARCHAR(36) NOT NULL,
             name VARCHAR(255) NOT NULL,
             description LONGTEXT NOT NULL,
             version INT NOT NULL,
@@ -43,8 +43,8 @@ final class Version20260628153000 extends AbstractMigration
 
         $this->addSql('CREATE TABLE aci_collection_items (
             id INT AUTO_INCREMENT NOT NULL,
-            collection_uuid CHAR(36) NOT NULL,
-            item_uuid CHAR(36) NOT NULL,
+            collection_uuid VARCHAR(36) NOT NULL,
+            item_uuid VARCHAR(36) NOT NULL,
             UNIQUE INDEX uniq_aci_collection_item (collection_uuid, item_uuid),
             INDEX idx_aci_collection_items_collection_uuid (collection_uuid),
             INDEX idx_aci_collection_items_item_uuid (item_uuid),
@@ -53,7 +53,7 @@ final class Version20260628153000 extends AbstractMigration
 
         $this->addSql('CREATE TABLE aci_actors (
             id INT AUTO_INCREMENT NOT NULL,
-            uuid CHAR(36) NOT NULL,
+            uuid VARCHAR(36) NOT NULL,
             name VARCHAR(255) NOT NULL,
             description LONGTEXT NOT NULL,
             type VARCHAR(32) NOT NULL,
@@ -67,9 +67,9 @@ final class Version20260628153000 extends AbstractMigration
 
         $this->addSql('CREATE TABLE aci_actor_item_roles (
             id INT AUTO_INCREMENT NOT NULL,
-            uuid CHAR(36) NOT NULL,
-            actor_uuid CHAR(36) NOT NULL,
-            item_uuid CHAR(36) NOT NULL,
+            uuid VARCHAR(36) NOT NULL,
+            actor_uuid VARCHAR(36) NOT NULL,
+            item_uuid VARCHAR(36) NOT NULL,
             role VARCHAR(32) NOT NULL,
             version INT NOT NULL,
             created_at DATETIME NOT NULL,

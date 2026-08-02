@@ -42,19 +42,10 @@ final readonly class AciEntityProbe implements EntityProbeInterface
 
     public function findBy(string $entityClass, array $criteria = []): array
     {
-        $table = $this->resolveTable($entityClass);
-        $queryBuilder = $this->connection->createQueryBuilder()
-            ->select('*')
-            ->from($table);
-
-        foreach ($criteria as $field => $value) {
-            $queryBuilder->andWhere(sprintf('%s = :%s', $this->toColumn($field), $field))
-                ->setParameter($field, $value);
-        }
-
-        $rows = $queryBuilder->fetchAllAssociative();
-
-        return array_map(fn(array $row): object => $this->hydrate($entityClass, $row), $rows);
+        return match ($entityClass) {
+            Item::class, Collection::class, Actor::class, ActorItemRole::class => $this->findViaConnection($entityClass, $criteria),
+            default => throw new InvalidArgumentException(sprintf('Unsupported entity class "%s".', $entityClass)),
+        };
     }
 
     public function count(string $entityClass, array $criteria = []): int
@@ -90,12 +81,61 @@ final readonly class AciEntityProbe implements EntityProbeInterface
 
     private function findActorItemRoleByUuid(string $uuid): ?ActorItemRole
     {
-        $row = $this->connection->fetchAssociative(
-            'SELECT * FROM aci_actor_item_roles WHERE uuid = :uuid',
-            ['uuid' => $uuid],
-        );
+        $rows = $this->findViaConnection(ActorItemRole::class, ['uuid' => $uuid]);
 
-        return false === $row ? null : $this->hydrate(ActorItemRole::class, $row);
+        return $rows[0] ?? null;
+    }
+
+    /**
+     * @param class-string $entityClass
+     * @return list<object>
+     */
+    private function findViaConnection(string $entityClass, array $criteria): array
+    {
+        $results = [];
+        if (Item::class === $entityClass && isset($criteria['uuid'])) {
+            $item = $this->itemRepository->findByUuid((string) $criteria['uuid']);
+
+            return null === $item ? [] : [$item];
+        }
+        if (Collection::class === $entityClass && isset($criteria['uuid'])) {
+            $collection = $this->collectionRepository->findByUuid((string) $criteria['uuid']);
+
+            return null === $collection ? [] : [$collection];
+        }
+        if (Actor::class === $entityClass && isset($criteria['uuid'])) {
+            $actor = $this->actorRepository->findByUuid((string) $criteria['uuid']);
+
+            return null === $actor ? [] : [$actor];
+        }
+
+        $table = $this->resolveTable($entityClass);
+        $queryBuilder = $this->connection->createQueryBuilder()
+            ->select('*')
+            ->from($table);
+
+        foreach ($criteria as $field => $value) {
+            $queryBuilder->andWhere(sprintf('%s = :%s', $this->toColumn($field), $field))
+                ->setParameter($field, $value);
+        }
+
+        foreach ($queryBuilder->fetchAllAssociative() as $row) {
+            $entity = match ($entityClass) {
+                Item::class => $this->itemRepository->findByUuid((string) $row['uuid']),
+                Collection::class => $this->collectionRepository->findByUuid((string) $row['uuid']),
+                Actor::class => $this->actorRepository->findByUuid((string) $row['uuid']),
+                ActorItemRole::class => $this->actorItemRoleRepository->findByActorAndItem(
+                    (string) $row['actor_uuid'],
+                    (string) $row['item_uuid'],
+                ),
+                default => null,
+            };
+            if (null !== $entity) {
+                $results[] = $entity;
+            }
+        }
+
+        return $results;
     }
 
     /**
@@ -113,49 +153,5 @@ final readonly class AciEntityProbe implements EntityProbeInterface
     private function toColumn(string $field): string
     {
         return strtolower(preg_replace('/([a-z])([A-Z])/', '$1_$2', $field) ?? $field);
-    }
-
-    /**
-     * @param class-string $entityClass
-     */
-    private function hydrate(string $entityClass, array $row): object
-    {
-        return match ($entityClass) {
-            Item::class => Item::createFromPrimitives(
-                (int) $row['id'],
-                (string) $row['uuid'],
-                (string) $row['name'],
-                (string) $row['description'],
-                (string) $row['status'],
-                (string) $row['type'],
-                (int) $row['version'],
-                new \DateTime((string) $row['created_at']),
-                null !== $row['updated_at'] ? new \DateTime((string) $row['updated_at']) : null,
-            ),
-            Collection::class => $this->collectionRepository->findByUuid((string) $row['uuid'])
-                ?? throw new InvalidArgumentException('Collection not found after fetch.'),
-            Actor::class => Actor::createFromPrimitives(
-                (int) $row['id'],
-                (string) $row['uuid'],
-                (string) $row['name'],
-                (string) $row['description'],
-                (string) $row['type'],
-                json_decode((string) $row['roles'], true, 512, JSON_THROW_ON_ERROR),
-                (int) $row['version'],
-                new \DateTime((string) $row['created_at']),
-                null !== $row['updated_at'] ? new \DateTime((string) $row['updated_at']) : null,
-            ),
-            ActorItemRole::class => ActorItemRole::createFromPrimitives(
-                (int) $row['id'],
-                (string) $row['uuid'],
-                (string) $row['actor_uuid'],
-                (string) $row['item_uuid'],
-                (string) $row['role'],
-                (int) $row['version'],
-                new \DateTime((string) $row['created_at']),
-                null !== $row['updated_at'] ? new \DateTime((string) $row['updated_at']) : null,
-            ),
-            default => throw new InvalidArgumentException(sprintf('Unsupported entity class "%s".', $entityClass)),
-        };
     }
 }

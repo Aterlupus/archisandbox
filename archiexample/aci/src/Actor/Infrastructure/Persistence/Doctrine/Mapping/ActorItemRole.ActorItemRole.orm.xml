@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+
+    <entity name="Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRole" table="aci_actor_item_roles">
+        <id name="id" type="actor_item_role_id" column="id">
+            <generator strategy="IDENTITY"/>
+        </id>
+
+        <field name="uuid" type="actor_item_role_uuid" column="uuid" length="36"/>
+        <field name="actorUuid" type="actor_item_role_actor_uuid" column="actor_uuid" length="36"/>
+        <field name="itemUuid" type="actor_item_role_item_uuid" column="item_uuid" length="36"/>
+        <field name="role" type="actor_item_role_role" column="role" length="32"/>
+        <field name="version" type="actor_item_role_version" column="version"/>
+        <field name="createdAt" type="actor_item_role_created_at" column="created_at"/>
+        <field name="updatedAt" type="actor_item_role_updated_at" column="updated_at" nullable="true"/>
+
+        <unique-constraints>
+            <unique-constraint name="uniq_aci_actor_item_roles_uuid" columns="uuid"/>
+            <unique-constraint name="uniq_aci_actor_item_role_assignment" columns="actor_uuid,item_uuid"/>
+        </unique-constraints>
+
+        <indexes>
+            <index name="idx_aci_actor_item_roles_actor_uuid" columns="actor_uuid"/>
+            <index name="idx_aci_actor_item_roles_item_uuid" columns="item_uuid"/>
+        </indexes>
+    </entity>
+</doctrine-mapping>

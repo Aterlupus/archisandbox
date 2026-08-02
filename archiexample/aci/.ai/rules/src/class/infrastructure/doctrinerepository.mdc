@@ -1,0 +1,38 @@
+---
+description: Doctrine ORM repository — EntityManager only
+globs: src/*/Infrastructure/Persistence/Doctrine/Doctrine*Repository.php
+alwaysApply: false
+---
+# doctrinerepository
+
+LOC: src/{Module}/Infrastructure/Persistence/Doctrine/Doctrine{Name}Repository.php | Src\{Module}\Infrastructure\Persistence\Doctrine | readonly; implements domain repository
+
+DO.1: inject `EntityManagerInterface` only (no raw row hydrate)
+DO.2: implement the module Domain repository interface; wire alias in `services.yaml`
+DO.3: `save` = `persist` + `flush`; `delete` = `remove` + `flush`
+DO.4: `find*` via repository when it's possible
+DO.5: QueryBuilder on mapped aggregates when DO.4 is not feasible
+DO.6: native SQL only when DO.5 is not feasible (e.g. `JSON_CONTAINS`) or more optimal implementation is possible this way
+
+DONT.1: `Connection::fetchAssociative` + `createFromPrimitives` hydrate (unless DO.6 takes place)
+DONT.2: manual INSERT/UPDATE/DELETE of mapped tables
+DONT.3: map DB rows in the repository — → ormmapping / doctrinetype
+
+EX.1:
+```php
+readonly class DoctrineActorRepository implements ActorRepositoryInterface
+{
+    public function __construct(private EntityManagerInterface $entityManager) {}
+
+    public function save(Actor $actor): void
+    {
+        $this->entityManager->persist($actor);
+        $this->entityManager->flush();
+    }
+
+    public function findByUuid(string $uuid): ?Actor
+    {
+        return $this->entityManager->getRepository(Actor::class)->findOneBy(['uuid' => $uuid]);
+    }
+}
+```

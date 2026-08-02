@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Tests\Api\Shared\Persistence;
 
 use App\Tests\Api\Framework\Persistence\EntityPersisterInterface;
+use Doctrine\ORM\EntityManagerInterface;
 use InvalidArgumentException;
 use Src\Actor\Domain\Aggregate\Actor;
 use Src\Actor\Domain\Aggregate\ActorItemRole\ActorItemRole;
@@ -22,6 +23,7 @@ final readonly class AciRepositoryEntityPersister implements EntityPersisterInte
         private CollectionRepositoryInterface $collectionRepository,
         private ActorRepositoryInterface $actorRepository,
         private ActorItemRoleRepositoryInterface $actorItemRoleRepository,
+        private EntityManagerInterface $entityManager,
     ) {
     }
 
@@ -37,5 +39,8 @@ final readonly class AciRepositoryEntityPersister implements EntityPersisterInte
                 $entity::class,
             )),
         };
+
+        // Keep Arrange snapshots independent from request-scoped managed instances.
+        $this->entityManager->detach($entity);
     }
 }

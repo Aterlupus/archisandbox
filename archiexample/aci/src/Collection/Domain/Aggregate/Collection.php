@@ -11,14 +11,14 @@ use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 class Collection extends AbstractAggregateArrayObject implements AggregateEntityInterface
 {
     public function __construct(
-        private readonly CollectionId $id,
-        private readonly CollectionUuid $uuid,
-        private readonly CollectionName $name,
-        private readonly CollectionDescription $description,
-        private readonly CollectionItemUuids $itemUuids,
-        private readonly CollectionVersion $version,
-        private readonly CollectionCreatedAt $createdAt,
-        private readonly CollectionUpdatedAt $updatedAt,
+        private CollectionId $id,
+        private CollectionUuid $uuid,
+        private CollectionName $name,
+        private CollectionDescription $description,
+        private CollectionItemUuids $itemUuids,
+        private CollectionVersion $version,
+        private CollectionCreatedAt $createdAt,
+        private CollectionUpdatedAt $updatedAt,
     ) {}
 
     public static function create(
@@ -78,44 +78,30 @@ class Collection extends AbstractAggregateArrayObject implements AggregateEntity
         CollectionName $name,
         CollectionDescription $description,
     ): self {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $name,
-            $description,
-            $this->itemUuids,
-            $this->version->increment(),
-            $this->createdAt,
-            CollectionUpdatedAt::createNow(),
-        );
+        $this->name = $name;
+        $this->description = $description;
+        $this->version = $this->version->increment();
+        $this->updatedAt = CollectionUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function addItem(string $itemUuid): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->name,
-            $this->description,
-            $this->itemUuids->withAdded($itemUuid),
-            $this->version->increment(),
-            $this->createdAt,
-            CollectionUpdatedAt::createNow(),
-        );
+        $this->itemUuids = $this->itemUuids->withAdded($itemUuid);
+        $this->version = $this->version->increment();
+        $this->updatedAt = CollectionUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function removeItem(string $itemUuid): self
     {
-        return new self(
-            $this->id,
-            $this->uuid,
-            $this->name,
-            $this->description,
-            $this->itemUuids->withRemoved($itemUuid),
-            $this->version->increment(),
-            $this->createdAt,
-            CollectionUpdatedAt::createNow(),
-        );
+        $this->itemUuids = $this->itemUuids->withRemoved($itemUuid);
+        $this->version = $this->version->increment();
+        $this->updatedAt = CollectionUpdatedAt::createNow();
+
+        return $this;
     }
 
     public function getId(): CollectionId

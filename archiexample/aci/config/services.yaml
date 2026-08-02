@@ -36,6 +36,8 @@ services:
             - '../src/Item/Infrastructure/Http/Controller/'
             - '../src/Item/Infrastructure/Http/Request/'
             - '../src/Item/Infrastructure/Http/Response/'
+            - '../src/Item/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Item/Infrastructure/Persistence/Doctrine/Type/'
 
     Src\Item\Infrastructure\Http\Controller\:
         resource: '../src/Item/Infrastructure/Http/Controller/'
@@ -47,6 +49,8 @@ services:
             - '../src/Collection/Infrastructure/Http/Controller/'
             - '../src/Collection/Infrastructure/Http/Request/'
             - '../src/Collection/Infrastructure/Http/Response/'
+            - '../src/Collection/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Collection/Infrastructure/Persistence/Doctrine/Type/'
 
     Src\Collection\Infrastructure\Http\Controller\:
         resource: '../src/Collection/Infrastructure/Http/Controller/'
@@ -58,6 +62,8 @@ services:
             - '../src/Actor/Infrastructure/Http/Controller/'
             - '../src/Actor/Infrastructure/Http/Request/'
             - '../src/Actor/Infrastructure/Http/Response/'
+            - '../src/Actor/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Actor/Infrastructure/Persistence/Doctrine/Type/'
 
     Src\Actor\Infrastructure\Http\Controller\:
         resource: '../src/Actor/Infrastructure/Http/Controller/'
