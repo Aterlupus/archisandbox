@@ -8,7 +8,7 @@ TEST_DATABASE = aci_test
 .DEFAULT_GOAL := help
 
 .PHONY: help up stop down build bash ps init migrate clear-cache \
-	phpunit-init phpunit phpunit-api phpunit-api-testdox \
+	phpunit-init phpunit phpunit-api phpunit-api-testdox phpunit-coverage \
 	deptrac deptrac-src deptrac-api-tests \
 	python python-bash
 
@@ -86,6 +86,18 @@ phpunit-api:
 phpunit-api-testdox:
 	$(MAKE) --no-print-directory -s phpunit-init
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api --testdox --no-progress
+
+## Run the full test suite with coverage reports under var/coverage/<datetime>/
+phpunit-coverage: COVERAGE_DIR := var/coverage/$(shell date +%Y-%m-%d_%H-%M-%S)
+phpunit-coverage:
+	$(MAKE) --no-print-directory -s phpunit-init
+	@mkdir -p $(COVERAGE_DIR)/html
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit \
+		--coverage-html=$(COVERAGE_DIR)/html \
+		--coverage-clover=$(COVERAGE_DIR)/clover.xml \
+		--coverage-text=$(COVERAGE_DIR)/coverage.txt
+	@$(COMPOSE) exec -T $(PHP_SERVICE) chown -R "$(shell id -u):$(shell id -g)" var/coverage
+	@echo "Coverage reports: $(COVERAGE_DIR)/ (html/, clover.xml, coverage.txt)"
 
 ## Run all Deptrac analyses
 deptrac: deptrac-src deptrac-api-tests
