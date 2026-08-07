@@ -5,19 +5,27 @@ declare(strict_types=1);
 namespace App\Tests\Unit\Core\Map;
 
 use PHPUnit\Framework\TestCase;
-use Src\Actor\Domain\Data\ActorRoleMap;
+use Src\Core\Map\AbstractMap;
 
 final class AbstractMapTest extends TestCase
 {
     public function testHasValueCountAndAssertKnownValues(): void
     {
-        self::assertTrue(ActorRoleMap::hasValue(ActorRoleMap::OWNER));
-        self::assertFalse(ActorRoleMap::hasValue('nope'));
-        self::assertSame(4, ActorRoleMap::count());
-        self::assertContains(ActorRoleMap::VIEWER, ActorRoleMap::getValues());
+        /** @var AbstractMap $map */
+        $map = new class extends AbstractMap {
+            protected static function loadAllValues(): array
+            {
+                return ['owner', 'viewer', 'producer', 'consumer'];
+            }
+        }::class;
 
-        ActorRoleMap::assertHasValue(ActorRoleMap::CONSUMER);
-        ActorRoleMap::assertHasValues([ActorRoleMap::OWNER, ActorRoleMap::PRODUCER]);
+        self::assertTrue($map::hasValue('owner'));
+        self::assertFalse($map::hasValue('nope'));
+        self::assertSame(4, $map::count());
+        self::assertContains('viewer', $map::getValues());
+
+        $map::assertHasValue('consumer');
+        $map::assertHasValues(['owner', 'producer']);
         $this->addToAssertionCount(2);
     }
 }

@@ -7,19 +7,19 @@ namespace App\Tests\Unit\Shared\Domain\ValueObject;
 use DateTime;
 use PHPUnit\Framework\TestCase;
 use Ramsey\Uuid\Uuid;
-use Src\Actor\Domain\Aggregate\ActorCreatedAt;
-use Src\Actor\Domain\Aggregate\ActorDescription;
-use Src\Actor\Domain\Aggregate\ActorRoles;
-use Src\Actor\Domain\Aggregate\ActorUpdatedAt;
-use Src\Actor\Domain\Aggregate\ActorUuid;
-use Src\Actor\Domain\Aggregate\ActorVersion;
-use Src\Actor\Domain\Data\ActorRoleMap;
+use Src\Shared\Domain\ValueObject\DateTime\AbstractDateTimeValueObject;
+use Src\Shared\Domain\ValueObject\DateTime\AbstractNullableDateTimeValueObject;
+use Src\Shared\Domain\ValueObject\Integer\AbstractIntegerValueObject;
+use Src\Shared\Domain\ValueObject\String\AbstractStringValueObject;
+use Src\Shared\Domain\ValueObject\String\Collection\Enumerated\AbstractEnumeratedStringCollectionValueObject;
+use Src\Shared\Domain\ValueObject\String\Uuid\AbstractUuidValueObject;
 
 final class SharedValueObjectSurfaceTest extends TestCase
 {
     public function testStringValueObjectHelpers(): void
     {
-        $many = ActorDescription::createMany(['a', 'b']);
+        $stringVo = (new readonly class('') extends AbstractStringValueObject {})::class;
+        $many = $stringVo::createMany(['a', 'b']);
         self::assertCount(2, $many);
         self::assertSame('a', $many[0]->getValue());
         self::assertSame('b', (string) $many[1]);
@@ -29,45 +29,57 @@ final class SharedValueObjectSurfaceTest extends TestCase
 
     public function testUuidCreateNewAndIntegerSerializable(): void
     {
-        $uuid = ActorUuid::createNew();
+        $uuidVo = (new readonly class('') extends AbstractUuidValueObject {})::class;
+        $uuid = $uuidVo::createNew();
         self::assertTrue(Uuid::isValid($uuid->getValue()));
-        self::assertSame(3, ActorVersion::create(3)->getSerializableValue());
+
+        $intVo = (new readonly class(0) extends AbstractIntegerValueObject {})::class;
+        self::assertSame(3, $intVo::create(3)->getSerializableValue());
     }
 
     public function testDateTimeValueObjectSurfaces(): void
     {
-        $created = ActorCreatedAt::createEmpty();
+        $createdAt = (new readonly class(new DateTime('@0')) extends AbstractDateTimeValueObject {})::class;
+        $created = $createdAt::createEmpty();
         self::assertSame(0, $created->getValue()->getTimestamp());
         self::assertSame('1970-01-01 00:00:00', (string) $created);
         self::assertSame('1970-01-01 00:00:00', $created->getSerializableValue());
 
-        $updated = ActorUpdatedAt::create(null);
+        $updatedAt = (new readonly class(null) extends AbstractNullableDateTimeValueObject {})::class;
+        $updated = $updatedAt::create(null);
         self::assertTrue($updated->isNull());
         self::assertFalse($updated->isNotNull());
         self::assertSame('', (string) $updated);
         self::assertNull($updated->getSerializableValue());
 
-        $fromString = ActorUpdatedAt::createFromString('2024-03-04 05:06:07');
+        $fromString = $updatedAt::createFromString('2024-03-04 05:06:07');
         self::assertFalse($fromString->isNull());
         self::assertSame('2024-03-04 05:06:07', (string) $fromString);
-        self::assertNull(ActorUpdatedAt::createFromString(null)->getValue());
+        self::assertNull($updatedAt::createFromString(null)->getValue());
 
-        $now = ActorCreatedAt::createNow();
+        $now = $createdAt::createNow();
         self::assertInstanceOf(DateTime::class, $now->getValue());
     }
 
     public function testStringCollectionIteratorAndEquals(): void
     {
-        $roles = ActorRoles::create([ActorRoleMap::OWNER, ActorRoleMap::VIEWER]);
+        $roles = (new class([]) extends AbstractEnumeratedStringCollectionValueObject {
+            protected static function getAvailableValues(): array
+            {
+                return ['owner', 'viewer', 'producer', 'consumer'];
+            }
+        })::class;
+
+        $collection = $roles::create(['owner', 'viewer']);
         $values = [];
-        foreach ($roles as $key => $role) {
+        foreach ($collection as $key => $role) {
             $values[$key] = $role;
         }
-        self::assertSame([ActorRoleMap::OWNER, ActorRoleMap::VIEWER], $values);
-        self::assertSame(2, $roles->count());
-        self::assertSame('owner,viewer', (string) $roles);
-        self::assertSame([ActorRoleMap::OWNER, ActorRoleMap::VIEWER], $roles->getSerializableValue());
-        self::assertTrue($roles->equals(ActorRoles::create([ActorRoleMap::OWNER, ActorRoleMap::VIEWER])));
-        self::assertFalse($roles->equals(ActorRoles::create([ActorRoleMap::OWNER])));
+        self::assertSame(['owner', 'viewer'], $values);
+        self::assertSame(2, $collection->count());
+        self::assertSame('owner,viewer', (string) $collection);
+        self::assertSame(['owner', 'viewer'], $collection->getSerializableValue());
+        self::assertTrue($collection->equals($roles::create(['owner', 'viewer'])));
+        self::assertFalse($collection->equals($roles::create(['owner'])));
     }
 }
