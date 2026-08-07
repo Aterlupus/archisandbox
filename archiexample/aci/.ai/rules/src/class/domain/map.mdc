@@ -1,0 +1,33 @@
+---
+description: Domain Map — constant registries via AbstractConstantsMap
+globs: src/*/Domain/Data/*Map.php,src/Shared/Domain/Data/*Map.php
+alwaysApply: false
+---
+# map
+
+LOC: src/{Module}/Domain/Data/{Concept}Map.php | src/Shared/Domain/Data/{Name}Map.php | Src\{Module}\Domain\Data | extends Core AbstractConstantsMap
+
+DO.1: name `{Concept}Map`; extend `AbstractConstantsMap`; expose `public const` literals only
+DO.2: module maps = single source of allowed values for enumerated aggregate VOs — → aggregatevo / valueobject
+DO.3: optional static helpers (`getInitialStatus`, `getInitialType`, `getValues`) stay side-effect free
+DO.4: Shared maps (e.g. `SystemSettingsMap`) = cross-module format/settings literals; same Map shape, not VO enumeration
+
+DONT.1: instantiate aggregates, call repositories, or throw domain exceptions
+DONT.2: import Infrastructure or Application layers
+DONT.3: duplicate const values on aggregate VOs — Map owns literals, VO validates via `getAvailableValues()`
+DONT.4: runtime mutation; behaviour beyond inherited `AbstractConstantsMap` helpers
+
+EX.1:
+```php
+class ItemStatusMap extends AbstractConstantsMap
+{
+    public const string PLANNED = 'planned';
+    public const string EXISTING = 'existing';
+    public const string LIQUIDATED = 'liquidated';
+
+    public static function getInitialStatus(): string
+    {
+        return self::PLANNED;
+    }
+}
+```

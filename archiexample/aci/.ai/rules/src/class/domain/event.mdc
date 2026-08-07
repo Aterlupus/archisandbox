@@ -1,0 +1,31 @@
+---
+description: Domain event — past-tense fact emitted from aggregates
+globs: src/*/Domain/Event/*.php,src/Shared/Domain/Event/*.php
+alwaysApply: false
+---
+# event
+
+LOC: src/{Module}/Domain/Event/{PastTenseVerb}.php | src/Shared/Domain/Event/*Interface.php | Src\{Module}\Domain\Event | readonly implements DomainEventInterface
+
+DO.1: module events = past-tense name matching the fact (`ActorCreated`, `ItemStatusAmended`)
+DO.2: `readonly`; implement `DomainEventInterface`; carry aggregate snapshot or minimal typed payload (entity/VO getters)
+DO.3: record from aggregate mutators via `recordDomainEvent` — → aggregate; dispatch after commit via EventBus — → eventbus
+DO.4: Shared folder = marker interfaces only (`EventInterface`, `DomainEventInterface`)
+
+DONT.1: business logic, repository calls, or side effects inside the event class
+DONT.2: present-tense or imperative names (`CreateActor`, `UpdateItem`)
+DONT.3: import Infrastructure or Application layers
+DONT.4: mutable properties or setters
+
+EX.1:
+```php
+readonly class ActorCreated implements DomainEventInterface
+{
+    public function __construct(private Actor $actor) {}
+
+    public function getActor(): Actor
+    {
+        return $this->actor;
+    }
+}
+```

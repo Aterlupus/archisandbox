@@ -1,0 +1,32 @@
+---
+description: Domain repository port — persistence contract for one aggregate
+globs: src/*/Domain/Repository/*RepositoryInterface.php
+alwaysApply: false
+---
+# repository
+
+LOC: src/{Module}/Domain/Repository/{Resource}RepositoryInterface.php | Src\{Module}\Domain\Repository | interface; aggregate types in signatures
+
+DO.1: one interface = one aggregate (or nested entity) persistence port; name `{Resource}RepositoryInterface`
+DO.2: methods express domain needs (`save`, `delete`, `findByUuid`, `existsByUuid`, domain-specific queries)
+DO.3: accept/return aggregate roots or nested domain entities — → aggregate
+DO.4: wire Doctrine implementation in Infrastructure — → doctrinerepository
+
+DONT.1: Doctrine/ORM/DBAL, EntityManager, Connection, or Infrastructure types in signatures
+DONT.2: Application Command/Query/Response types
+DONT.3: generic CRUD unrelated to the module aggregate
+DONT.4: implement the interface in Domain — implementation lives in Infrastructure
+
+EX.1:
+```php
+interface ActorRepositoryInterface
+{
+    public function save(Actor $actor): void;
+
+    public function findByUuid(string $uuid): ?Actor;
+
+    public function delete(Actor $actor): void;
+
+    public function existsByUuid(string $uuid): bool;
+}
+```
