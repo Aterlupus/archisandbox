@@ -83,14 +83,14 @@ services:
 
     Src\Shared\Infrastructure\Bus\SymfonyCommandBus:
         arguments:
-            $handlers: !tagged_iterator aci.command_handler
+            $handlers: !tagged_locator aci.command_handler
 
     Src\Shared\Application\Bus\CommandBusInterface:
         alias: Src\Shared\Infrastructure\Bus\SymfonyCommandBus
 
     Src\Shared\Infrastructure\Bus\SymfonyQueryBus:
         arguments:
-            $handlers: !tagged_iterator aci.query_handler
+            $handlers: !tagged_locator aci.query_handler
 
     Src\Shared\Application\Bus\QueryBusInterface:
         alias: Src\Shared\Infrastructure\Bus\SymfonyQueryBus
