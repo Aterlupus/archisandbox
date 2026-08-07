@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Actor\Domain\Aggregate\ActorItemRole;
 
-use DateTime;
-use Src\Core\ValueParser;
 use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 
 class ActorItemRole extends AbstractAggregateArrayObject
@@ -35,42 +33,6 @@ class ActorItemRole extends AbstractAggregateArrayObject
             ActorItemRoleVersion::createInitial(),
             ActorItemRoleCreatedAt::createNow(),
             ActorItemRoleUpdatedAt::createEmpty(),
-        );
-    }
-
-    public static function createFromPrimitives(
-        int $id,
-        string $uuid,
-        string $actorUuid,
-        string $itemUuid,
-        string $role,
-        int $version,
-        DateTime $createdAt,
-        ?DateTime $updatedAt,
-    ): self {
-        return new self(
-            ActorItemRoleId::create($id),
-            ActorItemRoleUuid::create($uuid),
-            ActorItemRoleActorUuid::create($actorUuid),
-            ActorItemRoleItemUuid::create($itemUuid),
-            ActorItemRoleRole::create($role),
-            ActorItemRoleVersion::create($version),
-            ActorItemRoleCreatedAt::create($createdAt),
-            ActorItemRoleUpdatedAt::create($updatedAt),
-        );
-    }
-
-    public static function createFromArrayOfPrimitives(array $values): self
-    {
-        return self::createFromPrimitives(
-            $values['id'],
-            $values['uuid'] ?? ActorItemRoleUuid::createEmpty()->getValue(),
-            $values['actorUuid'] ?? ActorItemRoleActorUuid::createEmpty()->getValue(),
-            $values['itemUuid'] ?? ActorItemRoleItemUuid::createEmpty()->getValue(),
-            $values['role'] ?? ActorItemRoleRole::createEmpty()->getValue(),
-            $values['version'] ?? ActorItemRoleVersion::createInitial()->getValue(),
-            ValueParser::dateTime($values['createdAt'] ?? null) ?? ActorItemRoleCreatedAt::createEmpty()->getValue(),
-            ValueParser::dateTime($values['updatedAt'] ?? null) ?? ActorItemRoleUpdatedAt::createEmpty()->getValue(),
         );
     }
 

@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 namespace Src\Actor\Domain\Aggregate;
 
-use DateTime;
-use Src\Core\ValueParser;
 use Src\Shared\Domain\Aggregate\AggregateEntityInterface;
 use Src\Shared\Domain\Aggregate\AggregateObject\AbstractAggregateArrayObject;
 
@@ -39,45 +37,6 @@ class Actor extends AbstractAggregateArrayObject implements AggregateEntityInter
             ActorVersion::createInitial(),
             ActorCreatedAt::createNow(),
             ActorUpdatedAt::createEmpty(),
-        );
-    }
-
-    public static function createFromPrimitives(
-        int $id,
-        string $uuid,
-        string $name,
-        string $description,
-        string $type,
-        array $roles,
-        int $version,
-        DateTime $createdAt,
-        ?DateTime $updatedAt,
-    ): self {
-        return new self(
-            ActorId::create($id),
-            ActorUuid::create($uuid),
-            ActorName::create($name),
-            ActorDescription::create($description),
-            ActorType::create($type),
-            ActorRoles::create($roles),
-            ActorVersion::create($version),
-            ActorCreatedAt::create($createdAt),
-            ActorUpdatedAt::create($updatedAt),
-        );
-    }
-
-    public static function createFromArrayOfPrimitives(array $values): self
-    {
-        return self::createFromPrimitives(
-            $values['id'],
-            $values['uuid'] ?? ActorUuid::createEmpty()->getValue(),
-            $values['name'] ?? ActorName::createEmpty()->getValue(),
-            $values['description'] ?? ActorDescription::createEmpty()->getValue(),
-            $values['type'] ?? ActorType::createEmpty()->getValue(),
-            $values['roles'] ?? ActorRoles::createEmpty()->getValue(),
-            $values['version'] ?? ActorVersion::createInitial()->getValue(),
-            ValueParser::dateTime($values['createdAt'] ?? null) ?? ActorCreatedAt::createEmpty()->getValue(),
-            ValueParser::dateTime($values['updatedAt'] ?? null) ?? ActorUpdatedAt::createEmpty()->getValue(),
         );
     }
 

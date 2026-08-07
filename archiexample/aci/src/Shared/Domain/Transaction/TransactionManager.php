@@ -13,19 +13,15 @@ class TransactionManager
 {
     private static TransactionHandlerInterface $transactionHandler;
 
-    private static RepositoryModelCacheRegisterInterface $repositoryModelCacheRegister;
-
     private static EventBusInterface $eventBus;
 
     private static int $semaphore = 0;
 
     public static function initialize(
         TransactionHandlerInterface $transactionHandler,
-        RepositoryModelCacheRegisterInterface $repositoryModelCacheRegister,
         EventBusInterface $eventBus,
     ): void {
         self::$transactionHandler = $transactionHandler;
-        self::$repositoryModelCacheRegister = $repositoryModelCacheRegister;
         self::$eventBus = $eventBus;
     }
 
@@ -53,7 +49,6 @@ class TransactionManager
     public static function abortTransaction(): void
     {
         if (self::shouldManageTransactions()) {
-            self::$repositoryModelCacheRegister->transactionAborted();
             self::$transactionHandler->rollback();
         }
     }
