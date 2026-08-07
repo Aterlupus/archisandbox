@@ -6,6 +6,11 @@
         "command": ".cursor/hooks/deny-host-python.sh",
         "matcher": "python|pip",
         "failClosed": true
+      },
+      {
+        "command": ".cursor/hooks/allow-agent-scratch-shell.sh",
+        "matcher": "(^|[;/|&]\\s*)(rm|cp|mv|mkdir|touch)(\\s|$)",
+        "failClosed": true
       }
     ]
   }
