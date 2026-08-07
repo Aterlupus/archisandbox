@@ -11,6 +11,7 @@ TEST_DATABASE = aci_test
 	phpunit-init phpunit phpunit-api phpunit-api-testdox \
 	phpunit-coverage phpunit-coverage-app _phpunit-coverage \
 	deptrac deptrac-src deptrac-api-tests \
+	rector rector-dry \
 	python python-bash
 
 ## Show available commands and their descriptions
@@ -122,6 +123,14 @@ deptrac-src:
 ## Analyse API test layer dependencies
 deptrac-api-tests:
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse --config-file=deptrac-api-tests.yaml --fail-on-uncovered
+
+## Run Rector and apply refactorings
+rector:
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/rector process
+
+## Run Rector in dry-run mode (report only, no writes)
+rector-dry:
+	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/rector process --dry-run
 
 ## Run python3 in the tooling container (ARGS=… required; workdir = aci root)
 python:
