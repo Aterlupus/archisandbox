@@ -24,7 +24,7 @@ The app is served through nginx at `http://localhost:8080` by default. Override 
 
 Services:
 
-- `php`: PHP 8.3 FPM Symfony runtime
+- `php`: PHP 8.5 FPM Symfony runtime
 - `nginx`: public HTTP entrypoint rooted at `public/`
 - `mysql`: ACI database
 - `redis`: available for future cache/message work
