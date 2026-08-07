@@ -1,0 +1,36 @@
+---
+description: Unit-test abstract subjects via anonymous implementations
+globs: tests/Unit/**/*.php
+alwaysApply: false
+---
+# abstract-subject
+
+LOC: tests/Unit/**/*.php | App\Tests\Unit | subject is abstract class|trait under test (Core/Shared bases)
+
+DO.1: subject under test = abstract → provide anonymous class in the test (or test method) that extends/implements only what the assertion needs
+DO.2: call static factories via `(new class …)::class` / `$anon::class` so LSB stays on the anonymous type
+DO.3: keep anonymous bodies minimal — override abstract methods / supply consts / return stub available-values only
+DO.4: anonymous extending `readonly` abstract → declare `new readonly class …`
+
+DONT.1: use production concrete subclasses (module aggregates, module VOs, module Maps, Core maps like `MonthsMap`) as stand-ins for Shared/Core abstracts
+DONT.2: add named fixture classes under `tests/Unit` solely to flesh out an abstract subject — prefer inline anonymous
+DONT.3: couple Core/Shared unit tests to `Src\{Actor|Item|Collection}\…`
+
+EX.1:
+```php
+final class AbstractMapTest extends TestCase
+{
+    public function testHasValue(): void
+    {
+        $map = (new class extends AbstractMap {
+            protected static function loadAllValues(): array
+            {
+                return ['alpha', 'beta'];
+            }
+        })::class;
+
+        self::assertTrue($map::hasValue('alpha'));
+        self::assertFalse($map::hasValue('nope'));
+    }
+}
+```
