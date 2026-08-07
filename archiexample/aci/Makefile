@@ -11,7 +11,7 @@ TEST_DATABASE = aci_test
 	phpunit-init phpunit phpunit-api phpunit-api-testdox \
 	phpunit-coverage phpunit-coverage-app _phpunit-coverage \
 	deptrac deptrac-src deptrac-api-tests \
-	rector rector-dry \
+	rector rector-dry check \
 	python python-bash
 
 ## Show available commands and their descriptions
@@ -131,6 +131,36 @@ rector:
 ## Run Rector in dry-run mode (report only, no writes)
 rector-dry:
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/rector process --dry-run
+
+## Run all quality checks (OK/FAIL only; full tool output on failure)
+check:
+	@status=0; \
+	run() { \
+		name="$$1"; shift; \
+		if out=$$("$$@" 2>&1); then \
+			printf '  \033[32mOK\033[0m    %s\n' "$$name"; \
+		else \
+			printf '  \033[31mFAIL\033[0m  %s\n' "$$name"; \
+			printf '%s\n' "$$out"; \
+			status=1; \
+		fi; \
+	}; \
+	run deptrac-src $(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse \
+		--config-file=deptrac-src.yaml --fail-on-uncovered --no-progress; \
+	run deptrac-api-tests $(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/deptrac analyse \
+		--config-file=deptrac-api-tests.yaml --fail-on-uncovered --no-progress; \
+	run rector-dry $(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/rector process \
+		--dry-run --no-progress-bar; \
+	run lint-container $(COMPOSE) exec -T $(PHP_SERVICE) php bin/console lint:container; \
+	run lint-yaml $(COMPOSE) exec -T $(PHP_SERVICE) php bin/console lint:yaml config --parse-tags; \
+	$(MAKE) --no-print-directory -s phpunit-init >/dev/null 2>&1; \
+	run phpunit $(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit --no-progress; \
+	if [ $$status -eq 0 ]; then \
+		printf '\n\033[32mAll checks passed.\033[0m\n'; \
+	else \
+		printf '\n\033[31mSome checks failed.\033[0m\n'; \
+	fi; \
+	exit $$status
 
 ## Run python3 in the tooling container (ARGS=… required; workdir = aci root)
 python:
