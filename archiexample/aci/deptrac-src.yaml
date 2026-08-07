@@ -33,14 +33,18 @@ deptrac:
         - type: classLike
           value: '^Webmozart\\Assert\\'
 
+    # Allowed in Domain / Application / Infrastructure (not treated as Vendor)
+    - name: Ramsey
+      collectors:
+        - type: classLike
+          value: '^Ramsey\\'
+
     - name: Vendor
       collectors:
         - type: classLike
           value: '^Symfony\\'
         - type: classLike
           value: '^Doctrine\\'
-        - type: classLike
-          value: '^Ramsey\\'
         - type: classLike
           value: '^Psr\\'
         - type: classLike
@@ -59,11 +63,13 @@ deptrac:
     Domain:
       - Core
       - Assert
+      - Ramsey
 
     Application:
       - Domain
       - Core
       - Assert
+      - Ramsey
 
     Infrastructure:
       - Application
@@ -71,7 +77,10 @@ deptrac:
       - Core
       - Vendor
       - Assert
+      - Ramsey
 
     Assert: []
+
+    Ramsey: []
 
     Vendor: []
