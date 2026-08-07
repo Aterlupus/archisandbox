@@ -3,88 +3,85 @@ declare(strict_types=1);
 
 namespace Src\Core\Map;
 
-use Symfony\Component\HttpFoundation\Response;
-
 class ResponseCodesMap extends AbstractConstantsMap
 {
     const array INFORMATIONAL = [
-        Response::HTTP_CONTINUE,
-        Response::HTTP_SWITCHING_PROTOCOLS,
-        Response::HTTP_PROCESSING,
-        Response::HTTP_EARLY_HINTS
+        100, // Continue
+        101, // Switching Protocols
+        102, // Processing
+        103, // Early Hints
     ];
 
     const array SUCCESS = [
-        Response::HTTP_OK,
-        Response::HTTP_CREATED,
-        Response::HTTP_ACCEPTED,
-        Response::HTTP_NON_AUTHORITATIVE_INFORMATION,
-        Response::HTTP_NO_CONTENT,
-        Response::HTTP_RESET_CONTENT,
-        Response::HTTP_PARTIAL_CONTENT,
-        Response::HTTP_MULTI_STATUS,
-        Response::HTTP_ALREADY_REPORTED,
-        Response::HTTP_IM_USED
+        200, // OK
+        201, // Created
+        202, // Accepted
+        203, // Non-Authoritative Information
+        204, // No Content
+        205, // Reset Content
+        206, // Partial Content
+        207, // Multi-Status
+        208, // Already Reported
+        226, // IM Used
     ];
 
     const array REDIRECTION = [
-        Response::HTTP_MULTIPLE_CHOICES,
-        Response::HTTP_MOVED_PERMANENTLY,
-        Response::HTTP_FOUND,
-        Response::HTTP_SEE_OTHER,
-        Response::HTTP_NOT_MODIFIED,
-        Response::HTTP_USE_PROXY,
-        Response::HTTP_RESERVED,
-        Response::HTTP_TEMPORARY_REDIRECT,
-        Response::HTTP_PERMANENTLY_REDIRECT
+        300, // Multiple Choices
+        301, // Moved Permanently
+        302, // Found
+        303, // See Other
+        304, // Not Modified
+        305, // Use Proxy
+        306, // (Unused)
+        307, // Temporary Redirect
+        308, // Permanent Redirect
     ];
 
     const array CLIENT_ERRORS = [
-        Response::HTTP_BAD_REQUEST,
-        Response::HTTP_UNAUTHORIZED,
-        Response::HTTP_PAYMENT_REQUIRED,
-        Response::HTTP_FORBIDDEN,
-        Response::HTTP_NOT_FOUND,
-        Response::HTTP_METHOD_NOT_ALLOWED,
-        Response::HTTP_NOT_ACCEPTABLE,
-        Response::HTTP_PROXY_AUTHENTICATION_REQUIRED,
-        Response::HTTP_REQUEST_TIMEOUT,
-        Response::HTTP_CONFLICT,
-        Response::HTTP_GONE,
-        Response::HTTP_LENGTH_REQUIRED,
-        Response::HTTP_PRECONDITION_FAILED,
-        Response::HTTP_REQUEST_ENTITY_TOO_LARGE,
-        Response::HTTP_REQUEST_URI_TOO_LONG,
-        Response::HTTP_UNSUPPORTED_MEDIA_TYPE,
-        Response::HTTP_REQUESTED_RANGE_NOT_SATISFIABLE,
-        Response::HTTP_EXPECTATION_FAILED,
-        Response::HTTP_I_AM_A_TEAPOT,
-        Response::HTTP_MISDIRECTED_REQUEST,
-        Response::HTTP_UNPROCESSABLE_ENTITY,
-        Response::HTTP_LOCKED,
-        Response::HTTP_FAILED_DEPENDENCY,
-        Response::HTTP_TOO_EARLY,
-        Response::HTTP_UPGRADE_REQUIRED,
-        Response::HTTP_PRECONDITION_REQUIRED,
-        Response::HTTP_TOO_MANY_REQUESTS,
-        Response::HTTP_REQUEST_HEADER_FIELDS_TOO_LARGE,
-        Response::HTTP_UNAVAILABLE_FOR_LEGAL_REASONS
+        400, // Bad Request
+        401, // Unauthorized
+        402, // Payment Required
+        403, // Forbidden
+        404, // Not Found
+        405, // Method Not Allowed
+        406, // Not Acceptable
+        407, // Proxy Authentication Required
+        408, // Request Timeout
+        409, // Conflict
+        410, // Gone
+        411, // Length Required
+        412, // Precondition Failed
+        413, // Content Too Large
+        414, // URI Too Long
+        415, // Unsupported Media Type
+        416, // Range Not Satisfiable
+        417, // Expectation Failed
+        418, // (Unused)
+        421, // Misdirected Request
+        422, // Unprocessable Content
+        423, // Locked
+        424, // Failed Dependency
+        425, // Too Early
+        426, // Upgrade Required
+        428, // Precondition Required
+        429, // Too Many Requests
+        431, // Request Header Fields Too Large
+        451, // Unavailable For Legal Reasons
     ];
 
     const array SERVER_ERRORS = [
-        Response::HTTP_INTERNAL_SERVER_ERROR,
-        Response::HTTP_NOT_IMPLEMENTED,
-        Response::HTTP_BAD_GATEWAY,
-        Response::HTTP_SERVICE_UNAVAILABLE,
-        Response::HTTP_GATEWAY_TIMEOUT,
-        Response::HTTP_VERSION_NOT_SUPPORTED,
-        Response::HTTP_VARIANT_ALSO_NEGOTIATES_EXPERIMENTAL,
-        Response::HTTP_INSUFFICIENT_STORAGE,
-        Response::HTTP_LOOP_DETECTED,
-        Response::HTTP_NOT_EXTENDED,
-        Response::HTTP_NETWORK_AUTHENTICATION_REQUIRED,
+        500, // Internal Server Error
+        501, // Not Implemented
+        502, // Bad Gateway
+        503, // Service Unavailable
+        504, // Gateway Timeout
+        505, // HTTP Version Not Supported
+        506, // Variant Also Negotiates
+        507, // Insufficient Storage
+        508, // Loop Detected
+        510, // Not Extended
+        511, // Network Authentication Required
     ];
-
 
     public static function isInformational(int $code): bool
     {
