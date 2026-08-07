@@ -26,7 +26,7 @@ final readonly class ActorStoreAssert
         array $expectedRoles,
         int $expectedVersion = 1,
     ): void {
-        $actor = (new EntityStoreAssert($this->entityProbe))->findOneByUuid(Actor::class, $uuid);
+        $actor = new EntityStoreAssert($this->entityProbe)->findOneByUuid(Actor::class, $uuid);
         Assert::assertInstanceOf(Actor::class, $actor);
         Assert::assertSame($expectedName, $actor->getName()->getValue());
         Assert::assertSame($expectedDescription, $actor->getDescription()->getValue());
@@ -37,12 +37,12 @@ final readonly class ActorStoreAssert
 
     public function assertCount(int $expectedCount): void
     {
-        (new EntityStoreAssert($this->entityProbe))->assertCount(Actor::class, $expectedCount);
+        new EntityStoreAssert($this->entityProbe)->assertCount(Actor::class, $expectedCount);
     }
 
     public function assertDeleted(string $uuid): void
     {
-        $actor = (new EntityStoreAssert($this->entityProbe))->findOneByUuid(Actor::class, $uuid);
+        $actor = new EntityStoreAssert($this->entityProbe)->findOneByUuid(Actor::class, $uuid);
         Assert::assertNull($actor);
     }
 }

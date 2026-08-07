@@ -18,7 +18,7 @@ final class RemoveItemFromCollectionTest extends CollectionTestCase
 {
     public function testItRemovesItemFromCollection(): void
     {
-        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $context = new CollectionWithItemFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue());
 
         $response = $this->collectionClient()->removeItemFromCollection(
@@ -36,7 +36,7 @@ final class RemoveItemFromCollectionTest extends CollectionTestCase
         self::assertSame([], $body['itemUuids']);
         self::assertSame($context->collection->getVersion()->getValue() + 1, $body['version']);
 
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
+        new CollectionStoreAssert($this->getEntityProbe())->assertStored(
             $context->collection->getUuid()->getValue(),
             $context->collection->getName()->getValue(),
             $context->collection->getDescription()->getValue(),
@@ -58,7 +58,7 @@ final class RemoveItemFromCollectionTest extends CollectionTestCase
 
     public function testItReturnsValidationErrorWhenItemIsNotInCollection(): void
     {
-        $context = (new CollectionAndItemFixture())->build()->getContext();
+        $context = new CollectionAndItemFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue());
 
         $response = $this->collectionClient()->removeItemFromCollection(
@@ -76,7 +76,7 @@ final class RemoveItemFromCollectionTest extends CollectionTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $context = new CollectionWithItemFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->collection->getVersion()->getValue() + 1);
 
         $response = $this->collectionClient()->removeItemFromCollection(

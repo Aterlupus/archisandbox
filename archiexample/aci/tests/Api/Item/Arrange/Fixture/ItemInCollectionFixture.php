@@ -23,6 +23,7 @@ final class ItemInCollectionFixture extends AbstractFixture
         return $this;
     }
 
+    #[\Override]
     public function getContext(): ItemInCollectionContext
     {
         $context = parent::getContext();

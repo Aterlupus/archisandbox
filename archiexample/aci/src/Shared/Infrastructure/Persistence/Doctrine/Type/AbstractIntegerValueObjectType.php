@@ -18,6 +18,7 @@ abstract class AbstractIntegerValueObjectType extends Type
         return $platform->getIntegerTypeDeclarationSQL($column);
     }
 
+    #[\Override]
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
@@ -29,6 +30,7 @@ abstract class AbstractIntegerValueObjectType extends Type
         return $class::create((int) $value);
     }
 
+    #[\Override]
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
@@ -50,6 +52,7 @@ abstract class AbstractIntegerValueObjectType extends Type
         return 0 === $int ? null : $int;
     }
 
+    #[\Override]
     public function getBindingType(): ParameterType
     {
         return ParameterType::INTEGER;

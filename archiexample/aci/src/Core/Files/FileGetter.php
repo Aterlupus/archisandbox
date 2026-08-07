@@ -61,7 +61,7 @@ class FileGetter
         return is_dir($path);
     }
 
-    public static function getFilesPaths(string $path, callable $matches = null): array
+    public static function getFilesPaths(string $path, ?callable $matches = null): array
     {
         return self::scanDir($path, $matches);
     }

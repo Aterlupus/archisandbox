@@ -40,7 +40,7 @@ readonly class UploadedFileValueObject implements UploadedFileInterface
     public static function createFromUploadedFiles(array $uploadedFiles): array
     {
         return array_map(
-            fn(UploadedFile $uploadedFile) => self::createFromUploadedFile($uploadedFile),
+            self::createFromUploadedFile(...),
             $uploadedFiles
         );
     }

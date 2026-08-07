@@ -15,9 +15,7 @@ class StringParser
 
     public static function containsAny(string $string, array $needles): bool
     {
-        return Set::isAny($needles, function(string $needle) use ($string) {
-            return self::contains($string, $needle);
-        });
+        return Set::isAny($needles, fn(string $needle) => self::contains($string, $needle));
     }
 
     public static function startsWith(string $string, string $needle): bool
@@ -71,7 +69,7 @@ class StringParser
         return str_replace(
             $characters,
             array_map(
-                fn(string $character) => htmlentities($character),
+                htmlentities(...),
                 $characters
             ),
             $content,
@@ -81,7 +79,7 @@ class StringParser
 
     public static function getExplodedTrimmed(string $delimiter, string $string): array
     {
-        return array_map(fn(string $element) => trim($element), explode($delimiter, $string));
+        return array_map(trim(...), explode($delimiter, $string));
     }
 
     public static function getLastOfExploded(string $delimiter, string $string): string

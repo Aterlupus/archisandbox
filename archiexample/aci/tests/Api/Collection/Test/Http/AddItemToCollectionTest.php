@@ -19,7 +19,7 @@ final class AddItemToCollectionTest extends CollectionTestCase
 {
     public function testItAddsItemToCollection(): void
     {
-        $context = (new CollectionAndItemFixture())->build()->getContext();
+        $context = new CollectionAndItemFixture()->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
             $context->collection->getVersion()->getValue(),
             $context->item->getUuid()->getValue(),
@@ -36,7 +36,7 @@ final class AddItemToCollectionTest extends CollectionTestCase
         self::assertSame([$context->item->getUuid()->getValue()], $body['itemUuids']);
         self::assertSame(2, $body['version']);
 
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
+        new CollectionStoreAssert($this->getEntityProbe())->assertStored(
             $context->collection->getUuid()->getValue(),
             $context->collection->getName()->getValue(),
             $context->collection->getDescription()->getValue(),
@@ -72,7 +72,7 @@ final class AddItemToCollectionTest extends CollectionTestCase
 
     public function testItReturnsValidationErrorWhenItemAlreadyInCollection(): void
     {
-        $context = (new CollectionWithItemFixture())->build()->getContext();
+        $context = new CollectionWithItemFixture()->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
             $context->collection->getVersion()->getValue(),
             $context->item->getUuid()->getValue(),
@@ -89,7 +89,7 @@ final class AddItemToCollectionTest extends CollectionTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $context = (new CollectionAndItemFixture())->build()->getContext();
+        $context = new CollectionAndItemFixture()->build()->getContext();
         $payload = AddItemToCollectionRequestFactory::valid(
             $context->collection->getVersion()->getValue() + 1,
             $context->item->getUuid()->getValue(),

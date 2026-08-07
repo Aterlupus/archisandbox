@@ -62,7 +62,7 @@ class FileWriter
     {
         $file = fopen($filePath, 'a');
 
-        if (false === fputcsv($file, $row, ';')) {
+        if (false === fputcsv($file, $row, ';', escape: '\\')) {
             throw new InvalidArgumentException(sprintf('Couldn\'t append row to supposed CSV file "%s"', $filePath));
         }
     }

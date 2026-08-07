@@ -6,8 +6,8 @@ namespace App\Tests\Api\Collection;
 
 final class CollectionRoutes
 {
-    public const PREFIX = '/api/v1/aci';
-    public const COLLECTIONS = self::PREFIX.'/collections';
+    public const string PREFIX = '/api/v1/aci';
+    public const string COLLECTIONS = self::PREFIX.'/collections';
 
     public static function collection(string $uuid): string
     {

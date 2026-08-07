@@ -6,7 +6,7 @@ namespace App\Tests\Api\Framework\Assert\Formatting;
 
 final class ResponseBodyTruncator
 {
-    private const MAX_BODY_LENGTH = 10_000;
+    private const int MAX_BODY_LENGTH = 10_000;
 
     public static function truncate(string $value): string
     {

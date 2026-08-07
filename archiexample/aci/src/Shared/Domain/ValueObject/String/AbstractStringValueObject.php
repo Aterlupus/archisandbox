@@ -28,7 +28,7 @@ abstract readonly class AbstractStringValueObject implements StringValueObjectIn
     public static function createMany(array $strings): array
     {
         return array_map(
-            fn(string $string) => self::create($string),
+            self::create(...),
             $strings
         );
     }

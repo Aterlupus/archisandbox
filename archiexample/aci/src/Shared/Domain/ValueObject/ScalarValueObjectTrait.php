@@ -10,7 +10,7 @@ trait ScalarValueObjectTrait
     public function equals(self $valueObject): bool
     {
         return
-            get_class($this) === get_class($valueObject) &&
+            $this::class === $valueObject::class &&
             $this->getSerializableValue() === $valueObject->getSerializableValue();
     }
 }

@@ -30,7 +30,7 @@ final class AmendItemStatusTest extends ItemTestCase
         self::assertSame($payload['status'], $body['status']);
         self::assertSame(2, $body['version']);
 
-        (new ItemStoreAssert($this->getEntityProbe()))->assertStored(
+        new ItemStoreAssert($this->getEntityProbe())->assertStored(
             $item->getUuid()->getValue(),
             $item->getName()->getValue(),
             $item->getDescription()->getValue(),

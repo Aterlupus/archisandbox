@@ -20,7 +20,7 @@ use Src\Item\Domain\Repository\ItemRepositoryInterface;
 final readonly class AciEntityProbe implements EntityProbeInterface
 {
     /** @var array<class-string, string> */
-    private const TABLE_MAP = [
+    private const array TABLE_MAP = [
         Item::class => 'aci_items',
         Collection::class => 'aci_collections',
         Actor::class => 'aci_actors',

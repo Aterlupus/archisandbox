@@ -9,12 +9,12 @@ class ActorItemRole extends AbstractAggregateArrayObject
 {
     public function __construct(
         private ActorItemRoleId $id,
-        private ActorItemRoleUuid $uuid,
-        private ActorItemRoleActorUuid $actorUuid,
-        private ActorItemRoleItemUuid $itemUuid,
+        private readonly ActorItemRoleUuid $uuid,
+        private readonly ActorItemRoleActorUuid $actorUuid,
+        private readonly ActorItemRoleItemUuid $itemUuid,
         private ActorItemRoleRole $role,
         private ActorItemRoleVersion $version,
-        private ActorItemRoleCreatedAt $createdAt,
+        private readonly ActorItemRoleCreatedAt $createdAt,
         private ActorItemRoleUpdatedAt $updatedAt,
     ) {}
 

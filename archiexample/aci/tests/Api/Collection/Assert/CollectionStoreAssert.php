@@ -22,7 +22,7 @@ final readonly class CollectionStoreAssert
         array $expectedItemUuids = [],
         int $expectedVersion = 1,
     ): void {
-        $collection = (new EntityStoreAssert($this->entityProbe))->findOneByUuid(Collection::class, $uuid);
+        $collection = new EntityStoreAssert($this->entityProbe)->findOneByUuid(Collection::class, $uuid);
         Assert::assertInstanceOf(Collection::class, $collection);
         Assert::assertSame($expectedName, $collection->getName()->getValue());
         Assert::assertSame($expectedDescription, $collection->getDescription()->getValue());
@@ -32,12 +32,12 @@ final readonly class CollectionStoreAssert
 
     public function assertCount(int $expectedCount): void
     {
-        (new EntityStoreAssert($this->entityProbe))->assertCount(Collection::class, $expectedCount);
+        new EntityStoreAssert($this->entityProbe)->assertCount(Collection::class, $expectedCount);
     }
 
     public function assertDeleted(string $uuid): void
     {
-        $collection = (new EntityStoreAssert($this->entityProbe))->findOneByUuid(Collection::class, $uuid);
+        $collection = new EntityStoreAssert($this->entityProbe)->findOneByUuid(Collection::class, $uuid);
         Assert::assertNull($collection);
     }
 }

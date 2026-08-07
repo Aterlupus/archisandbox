@@ -10,13 +10,13 @@ class Item extends AbstractAggregateArrayObject implements AggregateEntityInterf
 {
     public function __construct(
         private ItemId $id,
-        private ItemUuid $uuid,
+        private readonly ItemUuid $uuid,
         private ItemName $name,
         private ItemDescription $description,
         private ItemStatus $status,
         private ItemType $type,
         private ItemVersion $version,
-        private ItemCreatedAt $createdAt,
+        private readonly ItemCreatedAt $createdAt,
         private ItemUpdatedAt $updatedAt,
     ) {}
 

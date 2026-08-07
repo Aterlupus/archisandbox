@@ -124,7 +124,7 @@ class Random
 
         $randomTimestamp = self::getPositiveInteger($latestTimestamp);
 
-        return (new DateTime())->setTimestamp($randomTimestamp);
+        return new DateTime()->setTimestamp($randomTimestamp);
     }
 
     public static function getHttpMethod(): string
@@ -198,6 +198,6 @@ class Random
 
     private static function nthChance(int $n): float
     {
-        return 1.0 - pow(0.5, $n);
+        return 1.0 - 0.5 ** $n;
     }
 }

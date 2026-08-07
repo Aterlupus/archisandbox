@@ -20,6 +20,7 @@ abstract class AbstractDateTimeValueObjectType extends Type
         return $platform->getDateTimeTypeDeclarationSQL($column);
     }
 
+    #[\Override]
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
@@ -32,6 +33,7 @@ abstract class AbstractDateTimeValueObjectType extends Type
         return $class::create($dateTime);
     }
 
+    #[\Override]
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {

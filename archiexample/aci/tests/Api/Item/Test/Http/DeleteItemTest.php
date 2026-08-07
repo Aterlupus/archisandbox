@@ -30,7 +30,7 @@ final class DeleteItemTest extends ItemTestCase
         self::assertIsArray($body);
         self::assertSame($item->getUuid()->getValue(), $body['uuid']);
 
-        (new ItemStoreAssert($this->getEntityProbe()))->assertDeleted($item->getUuid()->getValue());
+        new ItemStoreAssert($this->getEntityProbe())->assertDeleted($item->getUuid()->getValue());
     }
 
     public function testItReturnsNotFoundWhenItemDoesNotExist(): void
@@ -55,7 +55,7 @@ final class DeleteItemTest extends ItemTestCase
 
     public function testItReturnsConflictWhenItemIsReferencedByCollection(): void
     {
-        $context = (new ItemInCollectionFixture())->build()->getContext();
+        $context = new ItemInCollectionFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->item->getVersion()->getValue());
 
         $response = $this->itemClient()->deleteItem($context->item->getUuid()->getValue(), $payload);
@@ -65,6 +65,6 @@ final class DeleteItemTest extends ItemTestCase
             Response::HTTP_CONFLICT,
             'Item cannot be deleted because it is referenced by a collection.',
         );
-        (new ItemStoreAssert($this->getEntityProbe()))->assertCount(1);
+        new ItemStoreAssert($this->getEntityProbe())->assertCount(1);
     }
 }

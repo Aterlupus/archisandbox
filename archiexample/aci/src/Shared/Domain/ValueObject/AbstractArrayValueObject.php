@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Shared\Domain\ValueObject;
 
-abstract readonly class AbstractArrayValueObject implements SerializableInterface
+abstract readonly class AbstractArrayValueObject implements SerializableInterface, \Stringable
 {
     use ScalarValueObjectTrait;
 
@@ -33,6 +33,6 @@ abstract readonly class AbstractArrayValueObject implements SerializableInterfac
 
     public function __toString(): string
     {
-        return json_encode($this->getValue());
+        return (string) json_encode($this->getValue());
     }
 }

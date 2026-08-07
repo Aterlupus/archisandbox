@@ -26,7 +26,7 @@ class TransactionWriteConflictLogger extends AbstractLogger
             'method' => $request->method(),
             'url' => $request->getRequestUri(),
             'ip' => $request->ip(),
-            'exception_class' => get_class($exception),
+            'exception_class' => $exception::class,
             'exception_message' => $exception->getMessage(),
             'exception_trace' => $exception->getTraceAsString(),
         ];

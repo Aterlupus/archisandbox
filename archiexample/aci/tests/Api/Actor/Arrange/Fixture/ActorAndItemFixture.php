@@ -21,6 +21,7 @@ final class ActorAndItemFixture extends AbstractFixture
         return $this;
     }
 
+    #[\Override]
     public function getContext(): ActorAndItemContext
     {
         $context = parent::getContext();

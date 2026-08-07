@@ -24,7 +24,7 @@ abstract readonly class AbstractQueryBusCacheProvider implements CacheProviderIn
             $response = $this->queryBus->dispatch($query);
 
             return JsonParser::serialize($response);
-        } catch (EntityNotFoundException $e) {
+        } catch (EntityNotFoundException) {
             return null;
         }
     }

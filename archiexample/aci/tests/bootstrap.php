@@ -12,7 +12,7 @@ if (method_exists(Dotenv::class, 'bootEnv')) {
         $_SERVER['APP_ENV'] = $_ENV['APP_ENV'] = $appEnv;
     }
 
-    (new Dotenv())->bootEnv(dirname(__DIR__).'/.env');
+    new Dotenv()->bootEnv(dirname(__DIR__).'/.env');
 }
 
 if ($_SERVER['APP_DEBUG']) {

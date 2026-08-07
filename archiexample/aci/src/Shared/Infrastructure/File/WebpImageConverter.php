@@ -24,7 +24,6 @@ class WebpImageConverter
 
         imagepalettetotruecolor($image);
         imagewebp($image, $destination, 100);
-        imagedestroy($image);
 
         return $destination;
     }

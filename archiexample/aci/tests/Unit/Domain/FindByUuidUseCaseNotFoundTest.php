@@ -30,7 +30,7 @@ final class FindByUuidUseCaseNotFoundTest extends TestCase
             ->willReturn(null);
 
         $this->expectException(EntityNotFoundByUuidException::class);
-        (new FindActorByUuidUseCase($repository))->find($uuid);
+        new FindActorByUuidUseCase($repository)->find($uuid);
     }
 
     public function testFindItemByUuidThrowsWhenMissing(): void
@@ -43,7 +43,7 @@ final class FindByUuidUseCaseNotFoundTest extends TestCase
             ->willReturn(null);
 
         $this->expectException(EntityNotFoundByUuidException::class);
-        (new FindItemByUuidUseCase($repository))->find($uuid);
+        new FindItemByUuidUseCase($repository)->find($uuid);
     }
 
     public function testFindCollectionByUuidThrowsWhenMissing(): void
@@ -56,7 +56,7 @@ final class FindByUuidUseCaseNotFoundTest extends TestCase
             ->willReturn(null);
 
         $this->expectException(EntityNotFoundByUuidException::class);
-        (new FindCollectionByUuidUseCase($repository))->find($uuid);
+        new FindCollectionByUuidUseCase($repository)->find($uuid);
     }
 
     public function testFindActorItemRoleThrowsWhenMissing(): void
@@ -70,6 +70,6 @@ final class FindByUuidUseCaseNotFoundTest extends TestCase
             ->willReturn(null);
 
         $this->expectException(EntityNotFoundByUuidException::class);
-        (new FindActorItemRoleByActorAndItemUseCase($repository))->find($actorUuid, $itemUuid);
+        new FindActorItemRoleByActorAndItemUseCase($repository)->find($actorUuid, $itemUuid);
     }
 }

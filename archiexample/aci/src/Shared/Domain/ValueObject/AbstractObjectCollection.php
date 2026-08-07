@@ -33,7 +33,7 @@ abstract class AbstractObjectCollection implements JsonSerializable, Serializabl
     private static function createElementsFromPrimitives(array $values): array
     {
         return array_map(
-            fn(mixed $value) => static::createElementFromPrimitives($value),
+            static::createElementFromPrimitives(...),
             $values
         );
     }

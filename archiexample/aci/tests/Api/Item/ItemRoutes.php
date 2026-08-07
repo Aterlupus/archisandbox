@@ -6,8 +6,8 @@ namespace App\Tests\Api\Item;
 
 final class ItemRoutes
 {
-    public const PREFIX = '/api/v1/aci';
-    public const ITEMS = self::PREFIX.'/items';
+    public const string PREFIX = '/api/v1/aci';
+    public const string ITEMS = self::PREFIX.'/items';
 
     public static function item(string $uuid): string
     {

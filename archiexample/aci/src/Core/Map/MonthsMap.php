@@ -35,6 +35,7 @@ class MonthsMap extends AbstractMap
         return self::getLast() === $month;
     }
 
+    #[\Override]
     protected static function getInvalidKeyExceptionClass(): string
     {
         return InvalidMonthException::class;

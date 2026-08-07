@@ -10,12 +10,12 @@ class Collection extends AbstractAggregateArrayObject implements AggregateEntity
 {
     public function __construct(
         private CollectionId $id,
-        private CollectionUuid $uuid,
+        private readonly CollectionUuid $uuid,
         private CollectionName $name,
         private CollectionDescription $description,
         private CollectionItemUuids $itemUuids,
         private CollectionVersion $version,
-        private CollectionCreatedAt $createdAt,
+        private readonly CollectionCreatedAt $createdAt,
         private CollectionUpdatedAt $updatedAt,
     ) {}
 

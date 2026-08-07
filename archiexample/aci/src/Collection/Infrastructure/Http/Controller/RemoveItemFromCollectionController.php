@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class RemoveItemFromCollectionController
+final readonly class RemoveItemFromCollectionController
 {
     public function __construct(
         private CommandBusInterface $commandBus,

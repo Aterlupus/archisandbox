@@ -11,7 +11,7 @@ trait DateTimeRangeValueObjectTrait
     public function equals(self $dateTimeRangeVO): bool
     {
         return
-            get_class($this) === get_class($dateTimeRangeVO) &&
+            $this::class === $dateTimeRangeVO::class &&
             $this->getFrom()?->format('c') === $dateTimeRangeVO->getFrom()?->format('c') &&
             $this->getTo()?->format('c') === $dateTimeRangeVO->getTo()?->format('c');
     }

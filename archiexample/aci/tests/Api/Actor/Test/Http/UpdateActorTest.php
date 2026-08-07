@@ -31,7 +31,7 @@ final class UpdateActorTest extends ActorTestCase
         self::assertSame($payload['name'], $body['name']);
         self::assertSame(2, $body['version']);
 
-        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorStoreAssert($this->getEntityProbe())->assertStored(
             $actor->getUuid()->getValue(),
             $payload['name'],
             $payload['description'],

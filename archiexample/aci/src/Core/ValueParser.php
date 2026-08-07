@@ -34,7 +34,7 @@ class ValueParser
     public static function dateTimes(?array $values): array
     {
         return array_map(
-            fn(DateTime|array|string $value) => self::dateTime($value),
+            self::dateTime(...),
             $values ?? []
         );
     }

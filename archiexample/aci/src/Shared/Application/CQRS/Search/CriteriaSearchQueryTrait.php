@@ -11,7 +11,7 @@ trait CriteriaSearchQueryTrait
     {
         $criteria = [];
         foreach (static::getCriteriaFields() as $field) {
-            $getter = sprintf('get%s', ucfirst($field));
+            $getter = sprintf('get%s', ucfirst((string) $field));
             if (null !== $this->$getter()) {
                 $criteria[$field] = $this->$getter();
             }

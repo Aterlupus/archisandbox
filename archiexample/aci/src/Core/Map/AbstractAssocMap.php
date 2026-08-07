@@ -27,9 +27,7 @@ abstract class AbstractAssocMap extends AbstractMap
     {
         return array_filter(
             $constantsReflections,
-            function (ReflectionClassConstant $constantsReflection) {
-                return false === $constantsReflection->isPrivate();
-            }
+            fn(ReflectionClassConstant $constantsReflection) => false === $constantsReflection->isPrivate()
         );
     }
 
@@ -48,7 +46,7 @@ abstract class AbstractAssocMap extends AbstractMap
     public static function getValuesByKeys(array $keys): array
     {
         return array_map(
-            fn($key) => static::getValue($key),
+            static::getValue(...),
             $keys
         );
     }
@@ -59,7 +57,7 @@ abstract class AbstractAssocMap extends AbstractMap
     public static function getKeysByValues(array $values): array
     {
         return array_map(
-            fn($value) => static::getKeyByValue($value),
+            static::getKeyByValue(...),
             $values
         );
     }
@@ -96,6 +94,6 @@ abstract class AbstractAssocMap extends AbstractMap
 
     public static function hasKey($key): bool
     {
-        return array_key_exists($key, static::getAllValues());
+        return array_key_exists((string) $key, static::getAllValues());
     }
 }

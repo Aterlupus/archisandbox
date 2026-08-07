@@ -17,6 +17,7 @@ abstract class AbstractStringValueObjectType extends Type
         return $platform->getStringTypeDeclarationSQL($column);
     }
 
+    #[\Override]
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
@@ -28,6 +29,7 @@ abstract class AbstractStringValueObjectType extends Type
         return $class::create((string) $value);
     }
 
+    #[\Override]
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {

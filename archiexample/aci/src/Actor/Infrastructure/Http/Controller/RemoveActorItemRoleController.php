@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class RemoveActorItemRoleController
+final readonly class RemoveActorItemRoleController
 {
     public function __construct(private CommandBusInterface $commandBus) {}
 
@@ -25,6 +25,6 @@ final class RemoveActorItemRoleController
             $request->itemUuid,
         ));
 
-        return (new RemoveActorItemRoleResponse($request->uuid, $request->itemUuid))->toJsonResponse();
+        return new RemoveActorItemRoleResponse($request->uuid, $request->itemUuid)->toJsonResponse();
     }
 }

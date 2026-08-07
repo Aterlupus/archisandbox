@@ -9,7 +9,7 @@ use Src\Shared\Domain\ValueObject\NullableValueObjectTrait;
 use Src\Shared\Domain\ValueObject\SerializableInterface;
 use Src\Shared\Domain\ValueObject\ScalarValueObjectTrait;
 
-abstract readonly class AbstractNullableDateTimeValueObject implements SerializableInterface
+abstract readonly class AbstractNullableDateTimeValueObject implements SerializableInterface, \Stringable
 {
     use ScalarValueObjectTrait,
         NullableValueObjectTrait,

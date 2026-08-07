@@ -30,7 +30,7 @@ class QueryResponseCache
 
     private static function isCacheable(QueryInterface $query): bool
     {
-        return false === in_array(get_class($query), self::NON_CACHEABLE_QUERIES, true);
+        return false === in_array($query::class, self::NON_CACHEABLE_QUERIES, true);
     }
 
     private static function getQueryKey(QueryInterface $query): string

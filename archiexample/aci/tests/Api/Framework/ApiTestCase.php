@@ -67,7 +67,7 @@ abstract class ApiTestCase extends WebTestCase
      */
     public function callApi(string $method, string $uri, array $payload = [], array $headers = []): Act\ApiResult
     {
-        return (new Act\HttpApiTunnel())->exchange(
+        return new Act\HttpApiTunnel()->exchange(
             $this,
             $method,
             $uri,

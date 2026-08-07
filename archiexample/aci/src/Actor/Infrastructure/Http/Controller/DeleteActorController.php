@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class DeleteActorController
+final readonly class DeleteActorController
 {
     public function __construct(private CommandBusInterface $commandBus) {}
 
@@ -21,6 +21,6 @@ final class DeleteActorController
         $request = DeleteActorRequest::fromHttp($httpRequest, $uuid);
         $this->commandBus->dispatch(new DeleteActorCommand($request->uuid, $request->version));
 
-        return (new DeleteActorResponse($request->uuid))->toJsonResponse();
+        return new DeleteActorResponse($request->uuid)->toJsonResponse();
     }
 }

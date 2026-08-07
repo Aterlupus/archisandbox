@@ -10,13 +10,13 @@ class Actor extends AbstractAggregateArrayObject implements AggregateEntityInter
 {
     public function __construct(
         private ActorId $id,
-        private ActorUuid $uuid,
+        private readonly ActorUuid $uuid,
         private ActorName $name,
         private ActorDescription $description,
         private ActorType $type,
         private ActorRoles $roles,
         private ActorVersion $version,
-        private ActorCreatedAt $createdAt,
+        private readonly ActorCreatedAt $createdAt,
         private ActorUpdatedAt $updatedAt,
     ) {}
 

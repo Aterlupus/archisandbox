@@ -21,7 +21,7 @@ final class SetActorItemRoleTest extends ActorTestCase
 {
     public function testItSetsActorItemRole(): void
     {
-        $context = (new ActorAndItemFixture())->build()->getContext();
+        $context = new ActorAndItemFixture()->build()->getContext();
         $payload = SetActorItemRoleRequestFactory::valid($context->actor->getVersion()->getValue());
 
         $response = $this->actorClient()->setActorItemRole(
@@ -40,12 +40,12 @@ final class SetActorItemRoleTest extends ActorTestCase
         self::assertSame($context->item->getUuid()->getValue(), $body['itemUuid']);
         self::assertSame($payload['role'], $body['role']);
 
-        (new ActorItemRoleStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorItemRoleStoreAssert($this->getEntityProbe())->assertStored(
             $context->actor->getUuid()->getValue(),
             $context->item->getUuid()->getValue(),
             $payload['role'],
         );
-        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorStoreAssert($this->getEntityProbe())->assertStored(
             $context->actor->getUuid()->getValue(),
             $context->actor->getName()->getValue(),
             $context->actor->getDescription()->getValue(),
@@ -57,7 +57,7 @@ final class SetActorItemRoleTest extends ActorTestCase
 
     public function testItUpdatesExistingActorItemRole(): void
     {
-        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $context = new ActorWithItemRoleFixture()->build()->getContext();
         $payload = SetActorItemRoleRequestFactory::valid(
             $context->actor->getVersion()->getValue(),
             ActorRoleMap::OWNER,
@@ -80,12 +80,12 @@ final class SetActorItemRoleTest extends ActorTestCase
         self::assertSame(ActorRoleMap::OWNER, $body['role']);
         self::assertSame(2, $body['version']);
 
-        (new ActorItemRoleStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorItemRoleStoreAssert($this->getEntityProbe())->assertStored(
             $context->actor->getUuid()->getValue(),
             $context->item->getUuid()->getValue(),
             ActorRoleMap::OWNER,
         );
-        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorStoreAssert($this->getEntityProbe())->assertStored(
             $context->actor->getUuid()->getValue(),
             $context->actor->getName()->getValue(),
             $context->actor->getDescription()->getValue(),
@@ -119,7 +119,7 @@ final class SetActorItemRoleTest extends ActorTestCase
 
     public function testItReturnsValidationErrorWhenRoleIsInvalid(): void
     {
-        $context = (new ActorAndItemFixture())->build()->getContext();
+        $context = new ActorAndItemFixture()->build()->getContext();
         $payload = SetActorItemRoleRequestFactory::invalidRole($context->actor->getVersion()->getValue());
 
         $response = $this->actorClient()->setActorItemRole(
@@ -133,7 +133,7 @@ final class SetActorItemRoleTest extends ActorTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $context = (new ActorAndItemFixture())->build()->getContext();
+        $context = new ActorAndItemFixture()->build()->getContext();
         $payload = SetActorItemRoleRequestFactory::valid($context->actor->getVersion()->getValue() + 1);
 
         $response = $this->actorClient()->setActorItemRole(

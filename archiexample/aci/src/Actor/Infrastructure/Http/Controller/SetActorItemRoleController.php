@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class SetActorItemRoleController
+final readonly class SetActorItemRoleController
 {
     public function __construct(
         private CommandBusInterface $commandBus,

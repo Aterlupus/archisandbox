@@ -150,9 +150,7 @@ class Debug
     {
         $classes = array_merge([$class], class_parents($class));
 
-        return Set::isAny($classes, function (string $class) {
-            return self::isUnderClass($class);
-        });
+        return Set::isAny($classes, fn(string $class) => self::isUnderClass($class));
     }
 
     /*

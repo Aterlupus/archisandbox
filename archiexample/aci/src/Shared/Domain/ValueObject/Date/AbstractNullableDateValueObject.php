@@ -10,7 +10,7 @@ use Src\Shared\Domain\ValueObject\SerializableInterface;
 use Src\Shared\Domain\ValueObject\ScalarValueObjectTrait;
 use Webmozart\Assert\Assert;
 
-abstract readonly class AbstractNullableDateValueObject implements SerializableInterface
+abstract readonly class AbstractNullableDateValueObject implements SerializableInterface, \Stringable
 {
     use ScalarValueObjectTrait,
         NullableValueObjectTrait;

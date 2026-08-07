@@ -18,7 +18,7 @@ final class RemoveActorItemRoleTest extends ActorTestCase
 {
     public function testItRemovesActorItemRole(): void
     {
-        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $context = new ActorWithItemRoleFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->actor->getVersion()->getValue());
 
         $response = $this->actorClient()->removeActorItemRole(
@@ -36,7 +36,7 @@ final class RemoveActorItemRoleTest extends ActorTestCase
         self::assertSame($context->actor->getUuid()->getValue(), $body['actorUuid']);
         self::assertSame($context->item->getUuid()->getValue(), $body['itemUuid']);
 
-        (new ActorItemRoleStoreAssert($this->getEntityProbe()))->assertNotStored(
+        new ActorItemRoleStoreAssert($this->getEntityProbe())->assertNotStored(
             $context->actor->getUuid()->getValue(),
             $context->item->getUuid()->getValue(),
         );
@@ -55,7 +55,7 @@ final class RemoveActorItemRoleTest extends ActorTestCase
 
     public function testItReturnsValidationErrorWhenAssignmentDoesNotExist(): void
     {
-        $context = (new ActorAndItemFixture())->build()->getContext();
+        $context = new ActorAndItemFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->actor->getVersion()->getValue());
 
         $response = $this->actorClient()->removeActorItemRole(
@@ -73,7 +73,7 @@ final class RemoveActorItemRoleTest extends ActorTestCase
 
     public function testItReturnsConflictWhenVersionDoesNotMatch(): void
     {
-        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $context = new ActorWithItemRoleFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->actor->getVersion()->getValue() + 1);
 
         $response = $this->actorClient()->removeActorItemRole(

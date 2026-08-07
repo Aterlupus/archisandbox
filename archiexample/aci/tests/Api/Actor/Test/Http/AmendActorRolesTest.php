@@ -33,7 +33,7 @@ final class AmendActorRolesTest extends ActorTestCase
         self::assertSame($payload['roles'], $body['roles']);
         self::assertSame(2, $body['version']);
 
-        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorStoreAssert($this->getEntityProbe())->assertStored(
             $actor->getUuid()->getValue(),
             $actor->getName()->getValue(),
             $actor->getDescription()->getValue(),

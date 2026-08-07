@@ -6,8 +6,8 @@ namespace App\Tests\Api\Actor;
 
 final class ActorRoutes
 {
-    public const PREFIX = '/api/v1/aci';
-    public const ACTORS = self::PREFIX.'/actors';
+    public const string PREFIX = '/api/v1/aci';
+    public const string ACTORS = self::PREFIX.'/actors';
 
     public static function actor(string $uuid): string
     {

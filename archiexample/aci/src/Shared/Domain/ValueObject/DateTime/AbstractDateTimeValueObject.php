@@ -8,7 +8,7 @@ use Src\Shared\Domain\Data\SystemSettingsMap;
 use Src\Shared\Domain\ValueObject\SerializableInterface;
 use Src\Shared\Domain\ValueObject\ScalarValueObjectTrait;
 
-abstract readonly class AbstractDateTimeValueObject implements SerializableInterface
+abstract readonly class AbstractDateTimeValueObject implements SerializableInterface, \Stringable
 {
     use ScalarValueObjectTrait,
         DateTimeValueObjectTrait;
@@ -19,7 +19,7 @@ abstract readonly class AbstractDateTimeValueObject implements SerializableInter
 
     protected static function getEmptyValue(): DateTime
     {
-        return (new DateTime())->setTimestamp(0);
+        return new DateTime()->setTimestamp(0);
     }
 
     public static function create(DateTime $dateTime): static

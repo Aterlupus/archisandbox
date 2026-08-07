@@ -32,7 +32,7 @@ final class CreateActorTest extends ActorTestCase
         self::assertSame($payload['roles'], $body['roles']);
         self::assertSame(1, $body['version']);
 
-        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+        new ActorStoreAssert($this->getEntityProbe())->assertStored(
             $body['uuid'],
             $payload['name'],
             $payload['description'],
@@ -48,7 +48,7 @@ final class CreateActorTest extends ActorTestCase
         $response = $this->actorClient()->createActor($payload);
 
         ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Name cannot be empty.');
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenTypeIsInvalid(): void
@@ -58,7 +58,7 @@ final class CreateActorTest extends ActorTestCase
         $response = $this->actorClient()->createActor($payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRolesAreNotUnique(): void
@@ -68,7 +68,7 @@ final class CreateActorTest extends ActorTestCase
         $response = $this->actorClient()->createActor($payload);
 
         ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Roles must be unique.');
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRoleIsInvalid(): void
@@ -78,7 +78,7 @@ final class CreateActorTest extends ActorTestCase
         $response = $this->actorClient()->createActor($payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
@@ -90,7 +90,7 @@ final class CreateActorTest extends ActorTestCase
             Response::HTTP_UNPROCESSABLE_ENTITY,
             'Missing required field "roles".',
         );
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRoleIsAnInteger(): void
@@ -104,6 +104,6 @@ final class CreateActorTest extends ActorTestCase
             Response::HTTP_UNPROCESSABLE_ENTITY,
             'The value "123" is not available. Available values are: owner, viewer, consumer, producer',
         );
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 }

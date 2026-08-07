@@ -29,7 +29,7 @@ final class DeleteCollectionTest extends CollectionTestCase
         self::assertIsArray($body);
         self::assertSame($collection->getUuid()->getValue(), $body['uuid']);
 
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertDeleted($collection->getUuid()->getValue());
+        new CollectionStoreAssert($this->getEntityProbe())->assertDeleted($collection->getUuid()->getValue());
     }
 
     public function testItReturnsNotFoundWhenCollectionDoesNotExist(): void

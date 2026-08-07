@@ -30,7 +30,7 @@ final class DeleteActorTest extends ActorTestCase
         self::assertIsArray($body);
         self::assertSame($actor->getUuid()->getValue(), $body['uuid']);
 
-        (new ActorStoreAssert($this->getEntityProbe()))->assertDeleted($actor->getUuid()->getValue());
+        new ActorStoreAssert($this->getEntityProbe())->assertDeleted($actor->getUuid()->getValue());
     }
 
     public function testItReturnsNotFoundWhenActorDoesNotExist(): void
@@ -55,7 +55,7 @@ final class DeleteActorTest extends ActorTestCase
 
     public function testItReturnsConflictWhenActorHasItemRoleAssignments(): void
     {
-        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $context = new ActorWithItemRoleFixture()->build()->getContext();
         $payload = DeleteVersionedEntityRequestFactory::valid($context->actor->getVersion()->getValue());
 
         $response = $this->actorClient()->deleteActor($context->actor->getUuid()->getValue(), $payload);
@@ -65,6 +65,6 @@ final class DeleteActorTest extends ActorTestCase
             Response::HTTP_CONFLICT,
             'Actor cannot be deleted because it has item-specific role assignments.',
         );
-        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(1);
+        new ActorStoreAssert($this->getEntityProbe())->assertCount(1);
     }
 }

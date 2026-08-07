@@ -9,12 +9,12 @@ class TypeInspector
 {
     public static function getShortClassName(object|string $object): string
     {
-        return (new ReflectionClass($object))->getShortName();
+        return new ReflectionClass($object)->getShortName();
     }
 
     public static function getFullClassName(object|string $object): string
     {
-        return (new ReflectionClass($object))->getName();
+        return new ReflectionClass($object)->getName();
     }
 
     public static function getType(mixed $variable): string

@@ -54,10 +54,10 @@ final class DomainEventAccessorsTest extends TestCase
         $actorUuid = $actor->getUuid()->getValue();
         $itemUuid = '22222222-2222-2222-2222-222222222222';
 
-        self::assertSame($actor, (new ActorCreated($actor))->getActor());
-        self::assertSame($actor, (new ActorUpdated($actor))->getActor());
-        self::assertSame($actor, (new ActorRolesAmended($actor))->getActor());
-        self::assertSame($actor->getUuid(), (new ActorDeleted($actor->getUuid()))->getUuid());
+        self::assertSame($actor, new ActorCreated($actor)->getActor());
+        self::assertSame($actor, new ActorUpdated($actor)->getActor());
+        self::assertSame($actor, new ActorRolesAmended($actor)->getActor());
+        self::assertSame($actor->getUuid(), new ActorDeleted($actor->getUuid())->getUuid());
 
         $assignment = ActorItemRole::create(
             ActorItemRoleUuid::createNew(),
@@ -78,10 +78,10 @@ final class DomainEventAccessorsTest extends TestCase
     {
         $item = $this->createItem();
 
-        self::assertSame($item, (new ItemCreated($item))->getItem());
-        self::assertSame($item, (new ItemUpdated($item))->getItem());
-        self::assertSame($item, (new ItemStatusAmended($item))->getItem());
-        self::assertSame($item->getUuid(), (new ItemDeleted($item->getUuid()))->getUuid());
+        self::assertSame($item, new ItemCreated($item)->getItem());
+        self::assertSame($item, new ItemUpdated($item)->getItem());
+        self::assertSame($item, new ItemStatusAmended($item)->getItem());
+        self::assertSame($item->getUuid(), new ItemDeleted($item->getUuid())->getUuid());
     }
 
     public function testCollectionDomainEventAccessors(): void
@@ -89,9 +89,9 @@ final class DomainEventAccessorsTest extends TestCase
         $collection = $this->createCollection();
         $itemUuid = '33333333-3333-3333-3333-333333333333';
 
-        self::assertSame($collection, (new CollectionCreated($collection))->getCollection());
-        self::assertSame($collection, (new CollectionUpdated($collection))->getCollection());
-        self::assertSame($collection->getUuid(), (new CollectionDeleted($collection->getUuid()))->getUuid());
+        self::assertSame($collection, new CollectionCreated($collection)->getCollection());
+        self::assertSame($collection, new CollectionUpdated($collection)->getCollection());
+        self::assertSame($collection->getUuid(), new CollectionDeleted($collection->getUuid())->getUuid());
 
         $added = new CollectionItemAdded($collection, $itemUuid);
         self::assertSame($collection, $added->getCollection());

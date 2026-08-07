@@ -7,7 +7,7 @@ namespace App\Tests\Api\Framework\Assert\Formatting;
 final class ScalarFieldFormatter
 {
     /** @var list<string> */
-    private const SCALAR_DETAIL_KEYS = [
+    private const array SCALAR_DETAIL_KEYS = [
         'detail',
         'title',
         'message',

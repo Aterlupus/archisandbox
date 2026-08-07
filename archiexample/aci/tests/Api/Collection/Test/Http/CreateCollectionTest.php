@@ -30,7 +30,7 @@ final class CreateCollectionTest extends CollectionTestCase
         self::assertSame([], $body['itemUuids']);
         self::assertSame(1, $body['version']);
 
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
+        new CollectionStoreAssert($this->getEntityProbe())->assertStored(
             $body['uuid'],
             $payload['name'],
             $payload['description'],
@@ -44,7 +44,7 @@ final class CreateCollectionTest extends CollectionTestCase
         $response = $this->collectionClient()->createCollection($payload);
 
         ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Name cannot be empty.');
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new CollectionStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
@@ -56,6 +56,6 @@ final class CreateCollectionTest extends CollectionTestCase
             Response::HTTP_UNPROCESSABLE_ENTITY,
             'Missing required field "description".',
         );
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new CollectionStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 }

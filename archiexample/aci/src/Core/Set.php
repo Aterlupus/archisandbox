@@ -63,9 +63,7 @@ class Set
 
     public static function getFirstNotEmpty(array $set)
     {
-        return self::getFirstWhich($set, function ($element) {
-            return false === empty($element);
-        });
+        return self::getFirstWhich($set, fn($element) => false === empty($element));
     }
 
     public static function getLast(array $set, bool $nullIfEmpty = false)
@@ -112,7 +110,7 @@ class Set
     public static function getRecursivelyConditionally(array $array, callable $condition): array
     {
         $results = [];
-        array_walk_recursive($array, function ($value) use ($condition, &$results) {
+        array_walk_recursive($array, function ($value) use ($condition, &$results): void {
             if ($condition($value)) {
                 $results[] = $value;
             }
@@ -134,7 +132,7 @@ class Set
 
     private static function replaceRecursivelyConditionallyWithValues(array $array, callable $condition, array $replacements): array
     {
-        array_walk_recursive($array, function (&$value) use($condition, $replacements) {
+        array_walk_recursive($array, function (&$value) use($condition, $replacements): void {
             static $i = 0;
             if ($condition($value)) {
                 $value = $replacements[$i++];

@@ -16,7 +16,7 @@ abstract class AbstractBus
     {
         $this->handlers = [];
         foreach ($this->getHandlersGenerator() as $handler) {
-            $messageClass = preg_replace('/Handler$/s', '', get_class($handler));
+            $messageClass = preg_replace('/Handler$/s', '', $handler::class);
             $this->handlers[$messageClass] = $handler;
         }
     }
@@ -32,10 +32,10 @@ abstract class AbstractBus
 
     protected function getHandler(object $message): callable
     {
-        if (isset($this->getHandlers()[get_class($message)])) {
-            return $this->getHandlers()[get_class($message)];
+        if (isset($this->getHandlers()[$message::class])) {
+            return $this->getHandlers()[$message::class];
         } else {
-            throw new RuntimeException(sprintf('Handler for message "%s" not found.', get_class($message)));
+            throw new RuntimeException(sprintf('Handler for message "%s" not found.', $message::class));
         }
     }
 }

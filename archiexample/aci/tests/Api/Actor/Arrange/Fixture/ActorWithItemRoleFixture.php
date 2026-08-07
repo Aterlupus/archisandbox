@@ -26,6 +26,7 @@ final class ActorWithItemRoleFixture extends AbstractFixture
         return $this;
     }
 
+    #[\Override]
     public function getContext(): ActorWithItemRoleContext
     {
         $context = parent::getContext();

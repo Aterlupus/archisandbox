@@ -32,7 +32,7 @@ final class CreateItemTest extends ItemTestCase
         self::assertSame(1, $body['version']);
         self::assertArrayHasKey('createdAt', $body);
 
-        (new ItemStoreAssert($this->getEntityProbe()))->assertStored(
+        new ItemStoreAssert($this->getEntityProbe())->assertStored(
             $body['uuid'],
             $payload['name'],
             $payload['description'],
@@ -48,7 +48,7 @@ final class CreateItemTest extends ItemTestCase
         $response = $this->itemClient()->createItem($payload);
 
         ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Name cannot be empty.');
-        (new ItemStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ItemStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenStatusIsInvalid(): void
@@ -58,7 +58,7 @@ final class CreateItemTest extends ItemTestCase
         $response = $this->itemClient()->createItem($payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
-        (new ItemStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ItemStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenTypeIsInvalid(): void
@@ -68,7 +68,7 @@ final class CreateItemTest extends ItemTestCase
         $response = $this->itemClient()->createItem($payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
-        (new ItemStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ItemStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 
     public function testItReturnsValidationErrorWhenRequiredFieldIsMissing(): void
@@ -80,6 +80,6 @@ final class CreateItemTest extends ItemTestCase
             Response::HTTP_UNPROCESSABLE_ENTITY,
             'Missing required field "type".',
         );
-        (new ItemStoreAssert($this->getEntityProbe()))->assertCount(0);
+        new ItemStoreAssert($this->getEntityProbe())->assertCount(0);
     }
 }

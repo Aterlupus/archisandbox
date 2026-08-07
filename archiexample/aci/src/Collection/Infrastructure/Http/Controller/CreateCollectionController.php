@@ -15,7 +15,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class CreateCollectionController
+final readonly class CreateCollectionController
 {
     public function __construct(
         private CommandBusInterface $commandBus,

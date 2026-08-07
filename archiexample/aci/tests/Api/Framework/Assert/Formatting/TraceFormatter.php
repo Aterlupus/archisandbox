@@ -7,7 +7,7 @@ namespace App\Tests\Api\Framework\Assert\Formatting;
 final class TraceFormatter
 {
     /** @var list<string> */
-    private const TRACE_KEYS = ['trace', 'stackTrace', 'stack_trace', 'traceAsString'];
+    private const array TRACE_KEYS = ['trace', 'stackTrace', 'stack_trace', 'traceAsString'];
 
     /**
      * @param array<string, mixed> $payload

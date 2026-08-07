@@ -28,7 +28,7 @@ abstract class AbstractRedisCacheStorage implements CacheStorageInterface
         $serializedData = RedisClient::get($key);
 
         if (null !== $serializedData) {
-            return $this->getFormatter()->deserialize($serializedData);
+            return static::getFormatter()->deserialize($serializedData);
         } else {
             return null;
         }
@@ -36,7 +36,7 @@ abstract class AbstractRedisCacheStorage implements CacheStorageInterface
 
     public function set(CacheKeyInterface $key, mixed $value): void
     {
-        $serializedData = $this->getFormatter()->serialize($value);
+        $serializedData = static::getFormatter()->serialize($value);
 
         RedisClient::set($key, $serializedData, $this->cacheTTL);
     }

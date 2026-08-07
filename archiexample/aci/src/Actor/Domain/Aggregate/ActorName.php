@@ -8,6 +8,7 @@ use Src\Shared\Domain\ValueObject\String\AbstractStringValueObject;
 
 readonly class ActorName extends AbstractStringValueObject
 {
+    #[\Override]
     public static function create(string $string): static
     {
         if ('' === trim($string)) {

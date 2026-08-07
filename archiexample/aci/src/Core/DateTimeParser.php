@@ -18,7 +18,7 @@ class DateTimeParser
 
     public static function getYearsSince(DateTime $dateTime): int
     {
-        return (new DateTime())
+        return new DateTime()
             ->diff($dateTime)
             ->y;
     }

@@ -6,7 +6,7 @@ namespace Src\Shared\Domain\ValueObject\String;
 use Src\Shared\Domain\ValueObject\NullableValueObjectTrait;
 use Src\Shared\Domain\ValueObject\ScalarValueObjectTrait;
 
-abstract readonly class AbstractNullableStringValueObject implements StringValueObjectInterface
+abstract readonly class AbstractNullableStringValueObject implements StringValueObjectInterface, \Stringable
 {
     use ScalarValueObjectTrait,
         NullableValueObjectTrait;

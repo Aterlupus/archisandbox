@@ -11,7 +11,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Attribute\Route;
 
-final class DeleteCollectionController
+final readonly class DeleteCollectionController
 {
     public function __construct(private CommandBusInterface $commandBus) {}
 
@@ -21,6 +21,6 @@ final class DeleteCollectionController
         $request = DeleteCollectionRequest::fromHttp($httpRequest, $uuid);
         $this->commandBus->dispatch(new DeleteCollectionCommand($request->uuid, $request->version));
 
-        return (new DeleteCollectionResponse($request->uuid))->toJsonResponse();
+        return new DeleteCollectionResponse($request->uuid)->toJsonResponse();
     }
 }

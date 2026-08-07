@@ -30,7 +30,7 @@ final class UpdateCollectionTest extends CollectionTestCase
         self::assertSame($payload['name'], $body['name']);
         self::assertSame(2, $body['version']);
 
-        (new CollectionStoreAssert($this->getEntityProbe()))->assertStored(
+        new CollectionStoreAssert($this->getEntityProbe())->assertStored(
             $collection->getUuid()->getValue(),
             $payload['name'],
             $payload['description'],

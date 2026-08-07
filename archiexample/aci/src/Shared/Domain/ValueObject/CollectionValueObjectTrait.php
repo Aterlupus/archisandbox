@@ -28,7 +28,7 @@ trait CollectionValueObjectTrait
     public function equals(self $collectionVO): bool
     {
         return
-            get_class($this) === get_class($collectionVO) &&
+            $this::class === $collectionVO::class &&
             count($this->getValue()) === count($collectionVO->getValue()) &&
             Set::isEvery(
                 $this->getValue(),

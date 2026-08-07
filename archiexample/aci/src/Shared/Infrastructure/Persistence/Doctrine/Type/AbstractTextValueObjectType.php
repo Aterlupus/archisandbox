@@ -20,6 +20,7 @@ abstract class AbstractTextValueObjectType extends Type
         return $platform->getClobTypeDeclarationSQL($column);
     }
 
+    #[\Override]
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {
@@ -35,6 +36,7 @@ abstract class AbstractTextValueObjectType extends Type
         return $class::create((string) $value);
     }
 
+    #[\Override]
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if (null === $value) {

@@ -23,6 +23,7 @@ abstract class AbstractStringCollectionJsonType extends Type
         return $platform->getJsonTypeDeclarationSQL($column);
     }
 
+    #[\Override]
     public function convertToPHPValue(mixed $value, AbstractPlatform $platform): mixed
     {
         $class = $this->getValueObjectClass();
@@ -45,9 +46,10 @@ abstract class AbstractStringCollectionJsonType extends Type
             return $class::create([]);
         }
 
-        return $class::create(array_values(array_map('strval', $decoded)));
+        return $class::create(array_values(array_map(strval(...), $decoded)));
     }
 
+    #[\Override]
     public function convertToDatabaseValue(mixed $value, AbstractPlatform $platform): mixed
     {
         if ($value instanceof AbstractStringCollectionValueObject) {
