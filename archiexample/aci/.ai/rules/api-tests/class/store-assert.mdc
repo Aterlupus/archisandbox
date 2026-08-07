@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # store-assert
 
-LOC: tests/Api/{Module}/Assert/{Entity}StoreAssert.php | App\Tests\Api\{Module}\Assert | final readonly
+PATH: tests/Api/{Module}/Assert/{Entity}StoreAssert.php
+NAMESPACE: App\Tests\Api\{Module}\Assert
+NAME: {Entity}StoreAssert
+KIND: class
+FINAL: yes
+READONLY: yes
 
 DO.1: public methods `assert…` return void → method-naming.DO.7
 DO.2: delegate to EntityStoreAssert|EntityProbe; no HTTP

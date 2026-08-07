@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # queryhandler
 
-LOC: src/{Module}/Application/{Name}/{Name}QueryHandler.php | Src\{Module}\Application\{Name} | readonly implements QueryHandlerInterface
+PATH: src/{Module}/Application/{Name}/{Name}QueryHandler.php
+NAMESPACE: Src\{Module}\Application\{Name}
+NAME: {Name}QueryHandler
+KIND: class
+IMPLEMENTS: QueryHandlerInterface
+READONLY: yes
 
 DO.1: `__invoke({Name}Query $query): {ApplicationResponse}` — ask only
 DO.2: load via Domain Find/Get UseCase; map entity → Application Response DTO

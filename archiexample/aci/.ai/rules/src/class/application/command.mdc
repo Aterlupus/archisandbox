@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # command
 
-LOC: src/{Module}/Application/{Name}/{Name}Command.php | Src\{Module}\Application\{Name} | readonly implements CommandInterface
+PATH: src/{Module}/Application/{Name}/{Name}Command.php
+NAMESPACE: Src\{Module}\Application\{Name}
+NAME: {Name}Command
+KIND: class
+IMPLEMENTS: CommandInterface
+READONLY: yes
 
 DO.1: one Command class = one write intent; name `{Verb}{Resource}Command`
 DO.2: constructor-promoted private typed fields + getters (or public readonly props); immutable

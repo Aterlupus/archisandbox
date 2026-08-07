@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # aggregatevo
 
-LOC: src/{Module}/Domain/Aggregate/{Root}{Field}.php | nested `{Root}/{Root}{Field}.php` | Src\{Module}\Domain\Aggregate | extends Shared Abstract*ValueObject
+PATH: src/{Module}/Domain/Aggregate/{Root}{Field}.php | src/{Module}/Domain/Aggregate/{Root}/{Root}{Field}.php
+NAMESPACE: Src\{Module}\Domain\Aggregate
+NAME: {Root}{Field}
+KIND: class
+EXTENDS: Shared Abstract*ValueObject
 
 DO.1: one VO class = one aggregate field concept; name `{Aggregate}{Field}` (`ActorUuid`, `ItemStatus`)
 DO.2: extend the matching Shared VO abstract (string/uuid/int/datetime/collection/enumerated)

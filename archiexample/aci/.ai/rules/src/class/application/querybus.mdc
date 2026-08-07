@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # querybus
 
-LOC: src/Shared/Application/Bus/QueryBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyQueryBus.php | Src\Shared\{Application,Infrastructure}\Bus | dispatch(QueryInterface): mixed
+PATH: src/Shared/Application/Bus/QueryBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyQueryBus.php
+NAMESPACE: Src\Shared\Application\Bus | Src\Shared\Infrastructure\Bus
+NAME: QueryBusInterface | SymfonyQueryBus
+KIND: interface | class
+IMPLEMENTS: QueryBusInterface
+READONLY: yes
 
 DO.1: Application port = `QueryBusInterface::dispatch(QueryInterface $query): mixed` — returns Application Response (or search result)
 DO.2: ACI adapter = `SymfonyQueryBus` implementing the port; wire alias in `services.yaml`

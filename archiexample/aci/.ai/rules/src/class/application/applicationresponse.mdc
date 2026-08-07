@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # applicationresponse
 
-LOC: src/{Module}/Application/Response/{Resource}Response.php | Src\{Module}\Application\Response | readonly implements JsonSerializable
+PATH: src/{Module}/Application/Response/{Resource}Response.php
+NAMESPACE: Src\{Module}\Application\Response
+NAME: {Resource}Response
+KIND: class
+IMPLEMENTS: JsonSerializable
+READONLY: yes
 
 DO.1: one DTO per aggregate/read shape returned by QueryHandlers
 DO.2: `createFromEntity(...)` (or equivalent) is the only construction from Domain

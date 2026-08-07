@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # usecase
 
-LOC: src/{Module}/Domain/UseCase/{Name}/{Name}UseCase.php | Src\{Module}\Domain\UseCase\{Name} | readonly; inject domain repository interface only
+PATH: src/{Module}/Domain/UseCase/{Name}/{Name}UseCase.php
+NAMESPACE: Src\{Module}\Domain\UseCase\{Name}
+NAME: {Name}UseCase
+KIND: class
+READONLY: yes
 
 DO.1: one UseCase class = one domain intent; name `{Verb}{Resource}UseCase`; folder matches class basename
 DO.2: public entry = one verb method (`create`/`update`/`delete`/`find`/`amend*`/`set*`/`remove*`/`add*`) taking aggregate VOs — → aggregatevo

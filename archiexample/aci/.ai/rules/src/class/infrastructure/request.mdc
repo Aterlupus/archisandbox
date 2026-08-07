@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # request
 
-LOC: src/{Module}/Infrastructure/Http/Request/{Name}Request.php | Src\{Module}\Infrastructure\Http\Request | final readonly
+PATH: src/{Module}/Infrastructure/Http/Request/{Name}Request.php
+NAMESPACE: Src\{Module}\Infrastructure\Http\Request
+NAME: {Name}Request
+KIND: class
+FINAL: yes
+READONLY: yes
 
 DO.1: one Request type per endpoint Controller; name matches Controller stem (`DeleteActorController` → `DeleteActorRequest`)
 DO.2: constructor-promoted `public readonly` props only (typed scalars/arrays/VOs)

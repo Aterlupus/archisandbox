@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # request-factory
 
-LOC: tests/Api/{Module}/Arrange/RequestFactory/{Action}RequestFactory.php | App\Tests\Api\{Module}\Arrange\RequestFactory | final implements RequestFactoryInterface
+PATH: tests/Api/{Module}/Arrange/RequestFactory/{Action}RequestFactory.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\RequestFactory
+NAME: {Action}RequestFactory
+KIND: class
+IMPLEMENTS: RequestFactoryInterface
+FINAL: yes
 
 DO.1: return arrays only
 DO.2: one factory per request shape / endpoint action

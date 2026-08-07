@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # event
 
-LOC: src/{Module}/Domain/Event/{PastTenseVerb}.php | src/Shared/Domain/Event/*Interface.php | Src\{Module}\Domain\Event | readonly implements DomainEventInterface
+PATH: src/{Module}/Domain/Event/{PastTenseVerb}.php | src/Shared/Domain/Event/*Interface.php
+NAMESPACE: Src\{Module}\Domain\Event | Src\Shared\Domain\Event
+NAME: {PastTenseVerb}
+KIND: class | interface
+IMPLEMENTS: DomainEventInterface
+READONLY: yes
 
 DO.1: module events = past-tense name matching the fact (`ActorCreated`, `ItemStatusAmended`)
 DO.2: `readonly`; implement `DomainEventInterface`; carry aggregate snapshot or minimal typed payload (entity/VO getters)

@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # controller
 
-LOC: src/{Module}/Infrastructure/Http/Controller/{Name}Controller.php | Src\{Module}\Infrastructure\Http\Controller | final; single public `__invoke`
+PATH: src/{Module}/Infrastructure/Http/Controller/{Name}Controller.php
+NAMESPACE: Src\{Module}\Infrastructure\Http\Controller
+NAME: {Name}Controller
+KIND: class
+FINAL: yes
 
 DO.1: one Controller class = one HTTP endpoint (`#[Route]` on `__invoke` only)
 DO.2: interact with app only via `CommandBusInterface` and/or `QueryBusInterface`

@@ -5,7 +5,14 @@ alwaysApply: false
 ---
 # aggregate
 
-LOC: src/{Module}/Domain/Aggregate/{Module}.php | src/{Module}/Domain/Aggregate/{Name}/{Name}.php | Src\{Module}\Domain\Aggregate | mutable root; basename equals Module or nested Name; extends AbstractAggregateArrayObject
+PATH: src/{Module}/Domain/Aggregate/{Module}.php | src/{Module}/Domain/Aggregate/{Name}/{Name}.php
+NAMESPACE: Src\{Module}\Domain\Aggregate
+NAME: {Module} | {Name}
+KIND: class
+EXTENDS: AbstractAggregateArrayObject
+IMPLEMENTS: AggregateEntityInterface
+FINAL: no
+READONLY: no
 
 DO.1: apply only when the type is an aggregate root (`AbstractAggregateArrayObject` / `AggregateEntityInterface`); field VOs → aggregatevo
 DO.2: fields = typed aggregate VOs only — → aggregatevo

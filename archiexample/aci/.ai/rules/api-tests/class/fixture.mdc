@@ -5,7 +5,13 @@ alwaysApply: false
 ---
 # fixture
 
-LOC: tests/Api/{Module}/Arrange/Fixture/{Name}Fixture.php | App\Tests\Api\{Module}\Arrange\Fixture | final extends AbstractFixture|implements FixtureInterface
+PATH: tests/Api/{Module}/Arrange/Fixture/{Name}Fixture.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\Fixture
+NAME: {Name}Fixture
+KIND: class
+EXTENDS: AbstractFixture
+IMPLEMENTS: FixtureInterface
+FINAL: yes
 
 DO.1: one Fixture class = one scenario; new scenario → new class
 DO.2: compose Mothers only in `build()`; assign Context; return `$this`

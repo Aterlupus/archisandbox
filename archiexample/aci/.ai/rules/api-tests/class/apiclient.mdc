@@ -5,7 +5,13 @@ alwaysApply: false
 ---
 # apiclient
 
-LOC: tests/Api/{Module}/Act/{Module}ApiClient.php | App\Tests\Api\{Module}\Act | final readonly extends HttpApiClient
+PATH: tests/Api/{Module}/Act/{Module}ApiClient.php
+NAMESPACE: App\Tests\Api\{Module}\Act
+NAME: {Module}ApiClient
+KIND: class
+EXTENDS: HttpApiClient
+FINAL: yes
+READONLY: yes
 
 DO.1: methods = this module’s HTTP ops only
 DO.2: paths from `{Module}Routes` only — no inline URLs

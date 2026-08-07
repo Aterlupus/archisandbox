@@ -5,7 +5,13 @@ alwaysApply: false
 ---
 # context
 
-LOC: tests/Api/{Module}/Arrange/Fixture/Context/{Name}Context.php | App\Tests\Api\{Module}\Arrange\Fixture\Context | final readonly implements ContextInterface
+PATH: tests/Api/{Module}/Arrange/Fixture/Context/{Name}Context.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\Fixture\Context
+NAME: {Name}Context
+KIND: class
+IMPLEMENTS: ContextInterface
+FINAL: yes
+READONLY: yes
 
 DO.1: one Context per Fixture; name `{Name}Fixture` → `{Name}Context`
 DO.2: constructor-promoted `public readonly` typed props only

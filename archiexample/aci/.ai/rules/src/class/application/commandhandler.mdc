@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # commandhandler
 
-LOC: src/{Module}/Application/{Name}/{Name}CommandHandler.php | Src\{Module}\Application\{Name} | readonly implements CommandHandlerInterface
+PATH: src/{Module}/Application/{Name}/{Name}CommandHandler.php
+NAMESPACE: Src\{Module}\Application\{Name}
+NAME: {Name}CommandHandler
+KIND: class
+IMPLEMENTS: CommandHandlerInterface
+READONLY: yes
 
 DO.1: `__invoke({Name}Command $command): void` only — pure tell
 DO.2: map Command fields → Domain VOs; call one Domain UseCase; discard UseCase return

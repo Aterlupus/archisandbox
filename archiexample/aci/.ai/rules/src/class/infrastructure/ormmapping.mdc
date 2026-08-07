@@ -5,7 +5,9 @@ alwaysApply: false
 ---
 # ormmapping
 
-LOC: src/{Module}/Infrastructure/Persistence/Doctrine/Mapping/{Entity}.orm.xml | table `aci_*` | XML only
+PATH: src/{Module}/Infrastructure/Persistence/Doctrine/Mapping/{Entity}.orm.xml
+NAME: {Entity}.orm.xml
+KIND: xml
 
 DO.1: one `.orm.xml` per mapped aggregate; nested NS → dotted filename (`ActorItemRole.ActorItemRole.orm.xml`)
 DO.2: `entity name` = FQCN; `table` = existing/migrated `aci_*` name

@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # boundary-mock
 
-LOC: tests/Api/{Module}/Arrange/Mock/{Name}Mock.php | App\Tests\Api\{Module}\Arrange\Mock | final; `public static function register(): void`
+PATH: tests/Api/{Module}/Arrange/Mock/{Name}Mock.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\Mock
+NAME: {Name}Mock
+KIND: class
+FINAL: yes
 
 DO.1: mock only true external boundaries (3rd-party HTTP, broker, vendor adapters leaving this service)
 DO.2: one Mock per external system/hook group

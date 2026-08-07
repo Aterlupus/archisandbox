@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # response
 
-LOC: src/{Module}/Infrastructure/Http/Response/{Name}Response.php | Src\{Module}\Infrastructure\Http\Response | final readonly
+PATH: src/{Module}/Infrastructure/Http/Response/{Name}Response.php
+NAMESPACE: Src\{Module}\Infrastructure\Http\Response
+NAME: {Name}Response
+KIND: class
+FINAL: yes
+READONLY: yes
 
 DO.1: one Response type per endpoint Controller; name matches Controller stem (`DeleteActorController` → `DeleteActorResponse`)
 DO.2: constructor-promoted `public readonly` props only (payload fields)

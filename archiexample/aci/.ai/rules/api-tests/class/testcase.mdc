@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # testcase
 
-LOC: tests/Api/{Module}/{Module}TestCase.php | App\Tests\Api\{Module} | abstract extends SharedTestCase|ApiTestCase
+PATH: tests/Api/{Module}/{Module}TestCase.php
+NAMESPACE: App\Tests\Api\{Module}
+NAME: {Module}TestCase
+KIND: abstract class
+EXTENDS: SharedTestCase | ApiTestCase
 
 DO.1: use only for thin module-wide concerns (client gateway, Mock::register, env)
 DO.2: prefer Fixture|Framework utilities over new intermediary TestCases

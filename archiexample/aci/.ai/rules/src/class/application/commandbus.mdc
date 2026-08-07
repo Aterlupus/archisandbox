@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # commandbus
 
-LOC: src/Shared/Application/Bus/CommandBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyCommandBus.php | Src\Shared\{Application,Infrastructure}\Bus | dispatch(CommandInterface): void
+PATH: src/Shared/Application/Bus/CommandBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyCommandBus.php
+NAMESPACE: Src\Shared\Application\Bus | Src\Shared\Infrastructure\Bus
+NAME: CommandBusInterface | SymfonyCommandBus
+KIND: interface | class
+IMPLEMENTS: CommandBusInterface
+READONLY: yes
 
 DO.1: Application port = `CommandBusInterface::dispatch(CommandInterface $command): void` — tell only; never return handler results
 DO.2: ACI adapter = `SymfonyCommandBus` implementing the port; wire alias in `services.yaml`

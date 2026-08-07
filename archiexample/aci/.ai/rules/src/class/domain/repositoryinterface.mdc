@@ -5,7 +5,10 @@ alwaysApply: false
 ---
 # repository
 
-LOC: src/{Module}/Domain/Repository/{Resource}RepositoryInterface.php | Src\{Module}\Domain\Repository | interface; aggregate types in signatures
+PATH: src/{Module}/Domain/Repository/{Resource}RepositoryInterface.php
+NAMESPACE: Src\{Module}\Domain\Repository
+NAME: {Resource}RepositoryInterface
+KIND: interface
 
 DO.1: one interface = one aggregate (or nested entity) persistence port; name `{Resource}RepositoryInterface`
 DO.2: methods express domain needs (`save`, `delete`, `findByUuid`, `existsByUuid`, domain-specific queries)

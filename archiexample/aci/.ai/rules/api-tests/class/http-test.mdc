@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # http-test
 
-LOC: tests/Api/{Module}/Test/Http/{Name}Test.php | App\Tests\Api\{Module}\Test\Http | final extends {Module}TestCase
+PATH: tests/Api/{Module}/Test/Http/{Name}Test.php
+NAMESPACE: App\Tests\Api\{Module}\Test\Http
+NAME: {Name}Test
+KIND: class
+EXTENDS: {Module}TestCase
+FINAL: yes
 
 DO.1: Arrange via Mother|Fixture + RequestFactory; ApiClient Arrange only if prior HTTP flow required
 DO.2: Act = exactly one HTTP op under test via module ApiClient gateway

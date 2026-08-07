@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # doctrinerepository
 
-LOC: src/{Module}/Infrastructure/Persistence/Doctrine/Doctrine{Name}Repository.php | Src\{Module}\Infrastructure\Persistence\Doctrine | readonly; implements domain repository
+PATH: src/{Module}/Infrastructure/Persistence/Doctrine/Doctrine{Name}Repository.php
+NAMESPACE: Src\{Module}\Infrastructure\Persistence\Doctrine
+NAME: Doctrine{Name}Repository
+KIND: class
+IMPLEMENTS: domain {Name}RepositoryInterface
+READONLY: yes
 
 DO.1: inject `EntityManagerInterface` only (no raw row hydrate)
 DO.2: implement the module Domain repository interface; wire alias in `services.yaml`

@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # map
 
-LOC: src/{Module}/Domain/Data/{Concept}Map.php | src/Shared/Domain/Data/{Name}Map.php | Src\{Module}\Domain\Data | extends Core AbstractConstantsMap
+PATH: src/{Module}/Domain/Data/{Concept}Map.php | src/Shared/Domain/Data/{Name}Map.php
+NAMESPACE: Src\{Module}\Domain\Data | Src\Shared\Domain\Data
+NAME: {Concept}Map | {Name}Map
+KIND: class
+EXTENDS: AbstractConstantsMap
 
 DO.1: name `{Concept}Map`; extend `AbstractConstantsMap`; expose `public const` literals only
 DO.2: module maps = single source of allowed values for enumerated aggregate VOs — → aggregatevo / valueobject

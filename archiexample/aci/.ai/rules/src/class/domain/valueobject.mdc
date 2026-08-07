@@ -5,7 +5,9 @@ alwaysApply: false
 ---
 # valueobject
 
-LOC: src/Shared/Domain/ValueObject/** | Src\Shared\Domain\ValueObject | abstract bases, traits, VO marker interfaces
+PATH: src/Shared/Domain/ValueObject/**
+NAMESPACE: Src\Shared\Domain\ValueObject
+KIND: abstract class | trait | interface
 
 DO.1: provide reusable VO machinery only — scalar/collection/datetime/boolean/integer/uuid/identifier/enumerated abstracts + traits
 DO.2: module field VOs extend the narrowest Shared abstract; put domain invariants in module subclass — → aggregatevo

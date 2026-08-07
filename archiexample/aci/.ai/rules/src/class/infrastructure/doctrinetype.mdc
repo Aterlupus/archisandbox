@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # doctrinetype
 
-LOC: src/{Module|Shared}/Infrastructure/Persistence/Doctrine/Type/{Name}Type.php | Src\…\Doctrine\Type | final extends Shared abstract
+PATH: src/{Module|Shared}/Infrastructure/Persistence/Doctrine/Type/{Name}Type.php
+NAMESPACE: Src\{Module|Shared}\Infrastructure\Persistence\Doctrine\Type
+NAME: {Name}Type
+KIND: class
+EXTENDS: Shared abstract DBAL Type
+FINAL: yes
 
 DO.1: scalars = native SQL types via Shared abstracts (`AbstractString|Text|Integer|DateTime|NullableDateTimeValueObjectType`)
 DO.2: JSON only for depth (string-collection VOs) via `AbstractStringCollectionJsonType`

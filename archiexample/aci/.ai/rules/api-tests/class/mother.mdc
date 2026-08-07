@@ -5,7 +5,12 @@ alwaysApply: false
 ---
 # mother
 
-LOC: tests/Api/{Module}/Arrange/Mother/{Entity}Mother.php | App\Tests\Api\{Module}\Arrange\Mother | final extends AbstractMother
+PATH: tests/Api/{Module}/Arrange/Mother/{Entity}Mother.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\Mother
+NAME: {Entity}Mother
+KIND: class
+EXTENDS: AbstractMother
+FINAL: yes
 
 DO.1: construct + `self::save()` only the named primary entity; return it
 DO.2: required deps via their Mothers; nullable param default null; if passed skip that Mother

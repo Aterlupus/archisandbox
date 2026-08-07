@@ -5,7 +5,11 @@ alwaysApply: false
 ---
 # routes
 
-LOC: tests/Api/{Module}/{Module}Routes.php | App\Tests\Api\{Module} | final class; name includes module
+PATH: tests/Api/{Module}/{Module}Routes.php
+NAMESPACE: App\Tests\Api\{Module}
+NAME: {Module}Routes
+KIND: class
+FINAL: yes
 
 DO.1: one Routes class per module
 DO.2: static endpoints = `public const` SCREAMING_SNAKE; full path
