@@ -59,4 +59,14 @@ final class AmendItemStatusTest extends ItemTestCase
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_CONFLICT, 'Version mismatch');
     }
+
+    public function testItReturnsValidationErrorWhenStatusIsInvalid(): void
+    {
+        $item = ItemMother::create();
+        $payload = AmendItemStatusRequestFactory::valid($item->getVersion()->getValue(), 'invalid-status');
+
+        $response = $this->itemClient()->amendItemStatus($item->getUuid()->getValue(), $payload);
+
+        ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
+    }
 }

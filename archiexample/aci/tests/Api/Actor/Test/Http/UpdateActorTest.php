@@ -10,6 +10,7 @@ use App\Tests\Api\Actor\Arrange\RequestFactory\UpdateActorRequestFactory;
 use App\Tests\Api\Actor\Assert\ActorStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
 use Ramsey\Uuid\Uuid;
+use Src\Actor\Domain\Data\ActorRoleMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class UpdateActorTest extends ActorTestCase
@@ -58,5 +59,38 @@ final class UpdateActorTest extends ActorTestCase
         $response = $this->actorClient()->updateActor($actor->getUuid()->getValue(), $payload);
 
         ResponseAssert::assertErrorContains($response, Response::HTTP_CONFLICT, 'Version mismatch');
+    }
+
+    public function testItReturnsValidationErrorWhenNameIsEmpty(): void
+    {
+        $actor = ActorMother::create();
+        $payload = UpdateActorRequestFactory::valid($actor->getVersion()->getValue(), name: '');
+
+        $response = $this->actorClient()->updateActor($actor->getUuid()->getValue(), $payload);
+
+        ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Name cannot be empty.');
+    }
+
+    public function testItReturnsValidationErrorWhenTypeIsInvalid(): void
+    {
+        $actor = ActorMother::create();
+        $payload = UpdateActorRequestFactory::valid($actor->getVersion()->getValue(), type: 'invalid-type');
+
+        $response = $this->actorClient()->updateActor($actor->getUuid()->getValue(), $payload);
+
+        ResponseAssert::assertErrorContains($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'is not available');
+    }
+
+    public function testItReturnsValidationErrorWhenRolesAreNotUnique(): void
+    {
+        $actor = ActorMother::create();
+        $payload = UpdateActorRequestFactory::valid(
+            $actor->getVersion()->getValue(),
+            roles: [ActorRoleMap::OWNER, ActorRoleMap::OWNER],
+        );
+
+        $response = $this->actorClient()->updateActor($actor->getUuid()->getValue(), $payload);
+
+        ResponseAssert::assertError($response, Response::HTTP_UNPROCESSABLE_ENTITY, 'Roles must be unique.');
     }
 }

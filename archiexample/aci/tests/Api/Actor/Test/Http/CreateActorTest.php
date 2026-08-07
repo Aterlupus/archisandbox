@@ -92,4 +92,18 @@ final class CreateActorTest extends ActorTestCase
         );
         (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
     }
+
+    public function testItReturnsValidationErrorWhenRoleIsAnInteger(): void
+    {
+        $payload = CreateActorRequestFactory::valid(roles: [ActorRoleMap::OWNER, 123]);
+
+        $response = $this->actorClient()->createActor($payload);
+
+        ResponseAssert::assertError(
+            $response,
+            Response::HTTP_UNPROCESSABLE_ENTITY,
+            'The value "123" is not available. Available values are: owner, viewer, consumer, producer',
+        );
+        (new ActorStoreAssert($this->getEntityProbe()))->assertCount(0);
+    }
 }

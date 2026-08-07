@@ -6,6 +6,7 @@ namespace App\Tests\Api\Actor\Test\Http;
 
 use App\Tests\Api\Actor\ActorTestCase;
 use App\Tests\Api\Actor\Arrange\Fixture\ActorAndItemFixture;
+use App\Tests\Api\Actor\Arrange\Fixture\ActorWithItemRoleFixture;
 use App\Tests\Api\Actor\Arrange\Mother\ActorMother;
 use App\Tests\Api\Item\Arrange\Mother\ItemMother;
 use App\Tests\Api\Actor\Arrange\RequestFactory\SetActorItemRoleRequestFactory;
@@ -13,6 +14,7 @@ use App\Tests\Api\Actor\Assert\ActorItemRoleStoreAssert;
 use App\Tests\Api\Actor\Assert\ActorStoreAssert;
 use App\Tests\Api\Framework\Assert\ResponseAssert;
 use Ramsey\Uuid\Uuid;
+use Src\Actor\Domain\Data\ActorRoleMap;
 use Symfony\Component\HttpFoundation\Response;
 
 final class SetActorItemRoleTest extends ActorTestCase
@@ -42,6 +44,46 @@ final class SetActorItemRoleTest extends ActorTestCase
             $context->actor->getUuid()->getValue(),
             $context->item->getUuid()->getValue(),
             $payload['role'],
+        );
+        (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
+            $context->actor->getUuid()->getValue(),
+            $context->actor->getName()->getValue(),
+            $context->actor->getDescription()->getValue(),
+            $context->actor->getType()->getValue(),
+            $context->actor->getRoles()->getValue(),
+            2,
+        );
+    }
+
+    public function testItUpdatesExistingActorItemRole(): void
+    {
+        $context = (new ActorWithItemRoleFixture())->build()->getContext();
+        $payload = SetActorItemRoleRequestFactory::valid(
+            $context->actor->getVersion()->getValue(),
+            ActorRoleMap::OWNER,
+        );
+
+        $response = $this->actorClient()->setActorItemRole(
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
+            $payload,
+        );
+
+        $this->assertResponse($response)
+            ->hasStatus(Response::HTTP_OK)
+            ->hasJsonContentType();
+
+        $body = $response->getJsonBody();
+        self::assertIsArray($body);
+        self::assertSame($context->actor->getUuid()->getValue(), $body['actorUuid']);
+        self::assertSame($context->item->getUuid()->getValue(), $body['itemUuid']);
+        self::assertSame(ActorRoleMap::OWNER, $body['role']);
+        self::assertSame(2, $body['version']);
+
+        (new ActorItemRoleStoreAssert($this->getEntityProbe()))->assertStored(
+            $context->actor->getUuid()->getValue(),
+            $context->item->getUuid()->getValue(),
+            ActorRoleMap::OWNER,
         );
         (new ActorStoreAssert($this->getEntityProbe()))->assertStored(
             $context->actor->getUuid()->getValue(),
