@@ -8,7 +8,8 @@ TEST_DATABASE = aci_test
 .DEFAULT_GOAL := help
 
 .PHONY: help up stop down build bash ps init migrate clear-cache \
-	phpunit-init phpunit phpunit-api phpunit-api-testdox phpunit-coverage \
+	phpunit-init phpunit phpunit-api phpunit-api-testdox \
+	phpunit-coverage phpunit-coverage-app _phpunit-coverage \
 	deptrac deptrac-src deptrac-api-tests \
 	python python-bash
 
@@ -87,17 +88,29 @@ phpunit-api-testdox:
 	$(MAKE) --no-print-directory -s phpunit-init
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit tests/Api --testdox --no-progress
 
-## Run the full test suite with coverage reports under var/coverage/<datetime>/
-phpunit-coverage: COVERAGE_DIR := var/coverage/$(shell date +%Y-%m-%d_%H-%M-%S)
+## Coverage profile "full": all of src → var/coverage/full_<datetime>/
 phpunit-coverage:
+	$(MAKE) --no-print-directory _phpunit-coverage COVERAGE_PROFILE=full
+
+## Coverage profile "app": src without Shared/Core → var/coverage/app_<datetime>/
+phpunit-coverage-app:
+	$(MAKE) --no-print-directory _phpunit-coverage \
+		COVERAGE_PROFILE=app \
+		COVERAGE_CONFIG=phpunit.coverage-app.dist.xml
+
+# Internal: COVERAGE_PROFILE required; COVERAGE_CONFIG optional (default phpunit.xml / dist)
+_phpunit-coverage: COVERAGE_DIR := var/coverage/$(COVERAGE_PROFILE)_$(shell date +%Y-%m-%d_%H-%M-%S)
+_phpunit-coverage:
+	@test -n "$(COVERAGE_PROFILE)" || (echo "COVERAGE_PROFILE is required"; exit 1)
 	$(MAKE) --no-print-directory -s phpunit-init
 	@mkdir -p $(COVERAGE_DIR)/html
 	$(COMPOSE) exec -T $(PHP_SERVICE) ./vendor/bin/phpunit \
+		$(if $(COVERAGE_CONFIG),--configuration=$(COVERAGE_CONFIG)) \
 		--coverage-html=$(COVERAGE_DIR)/html \
 		--coverage-clover=$(COVERAGE_DIR)/clover.xml \
 		--coverage-text=$(COVERAGE_DIR)/coverage.txt
 	@$(COMPOSE) exec -T $(PHP_SERVICE) chown -R "$(shell id -u):$(shell id -g)" var/coverage
-	@echo "Coverage reports: $(COVERAGE_DIR)/ (html/, clover.xml, coverage.txt)"
+	@echo "Coverage reports [$(COVERAGE_PROFILE)]: $(COVERAGE_DIR)/ (html/, clover.xml, coverage.txt)"
 
 ## Run all Deptrac analyses
 deptrac: deptrac-src deptrac-api-tests
