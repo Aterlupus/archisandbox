@@ -27,6 +27,12 @@ deptrac:
         - type: classLike
           value: '^Src\\[^\\]+\\Infrastructure\\'
 
+    # Allowed in every app layer (not treated as Vendor)
+    - name: Assert
+      collectors:
+        - type: classLike
+          value: '^Webmozart\\Assert\\'
+
     - name: Vendor
       collectors:
         - type: classLike
@@ -42,26 +48,30 @@ deptrac:
         - type: classLike
           value: '^Illuminate\\'
         - type: classLike
-          value: '^Webmozart\\'
-        - type: classLike
           value: '^Aws\\'
         - type: classLike
           value: '^Tymon\\'
 
   ruleset:
-    Core: []
+    Core:
+      - Assert
 
     Domain:
       - Core
+      - Assert
 
     Application:
       - Domain
       - Core
+      - Assert
 
     Infrastructure:
       - Application
       - Domain
       - Core
       - Vendor
+      - Assert
+
+    Assert: []
 
     Vendor: []
