@@ -100,7 +100,7 @@ docker run --rm \
   php bin/console doctrine:migrations:migrate --no-interaction
 ```
 
-For DB-backed commands, ensure the database container is up and `DATABASE_URL` points at the Docker network hostname (e.g. `database`, `mysql`), not `127.0.0.1`, when running inside compose.
+For DB-backed commands, ensure the database container is up and `DATABASE_URL` points at the Docker network hostname (e.g. `database`, `postgres`), not `127.0.0.1`, when running inside compose.
 
 ## Workflow
 

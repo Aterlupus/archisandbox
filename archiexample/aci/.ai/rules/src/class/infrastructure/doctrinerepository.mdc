@@ -17,7 +17,7 @@ DO.2: implement the module Domain repository interface; wire alias in `services.
 DO.3: `save` = `persist` + `flush`; `delete` = `remove` + `flush`
 DO.4: `find*` via repository when it's possible
 DO.5: QueryBuilder on mapped aggregates when DO.4 is not feasible
-DO.6: native SQL only when DO.5 is not feasible (e.g. `JSON_CONTAINS`) or more optimal implementation is possible this way
+ DO.6: native SQL only when DO.5 is not feasible (e.g. JSON array containment) or more optimal implementation is possible this way
 
 DONT.1: `Connection::fetchAssociative` + `createFromPrimitives` hydrate (unless DO.6 takes place)
 DONT.2: manual INSERT/UPDATE/DELETE of mapped tables

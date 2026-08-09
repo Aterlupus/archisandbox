@@ -55,17 +55,8 @@ abstract class SharedTestCase extends ApiTestCase
             ));
         }
 
-        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=0');
-
-        foreach ([
-            'aci_actor_item_roles',
-            'aci_actors',
-            'aci_collections',
-            'aci_items',
-        ] as $tableName) {
-            $connection->executeStatement(sprintf('TRUNCATE TABLE %s', $tableName));
-        }
-
-        $connection->executeStatement('SET FOREIGN_KEY_CHECKS=1');
+        $connection->executeStatement(
+            'TRUNCATE TABLE aci_actor_item_roles, aci_actors, aci_collections, aci_items RESTART IDENTITY CASCADE'
+        );
     }
 }

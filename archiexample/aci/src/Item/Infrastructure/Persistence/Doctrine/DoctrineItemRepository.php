@@ -38,7 +38,7 @@ readonly class DoctrineItemRepository implements ItemRepositoryInterface
     public function isReferencedByCollection(string $itemUuid): bool
     {
         return (int) $this->entityManager->getConnection()->fetchOne(
-            'SELECT COUNT(*) FROM aci_collections WHERE JSON_CONTAINS(item_uuids, :item_uuid_json, \'$\')',
+            'SELECT COUNT(*) FROM aci_collections WHERE item_uuids::jsonb @> CAST(:item_uuid_json AS jsonb)',
             ['item_uuid_json' => json_encode($itemUuid, JSON_THROW_ON_ERROR)],
         ) > 0;
     }

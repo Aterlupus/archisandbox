@@ -3,7 +3,6 @@ PHP_SERVICE = php
 PYTHON_SERVICE = python
 COMPOSE = docker compose
 APP_PORT = 8080
-TEST_DATABASE = aci_test
 
 .DEFAULT_GOAL := help
 
@@ -71,7 +70,7 @@ clear-cache:
 
 ## Create the test database and run migrations (internal prerequisite)
 phpunit-init:
-	$(COMPOSE) exec -T mysql mysql -uroot -proot -e "CREATE DATABASE IF NOT EXISTS \`$(TEST_DATABASE)\`; GRANT ALL PRIVILEGES ON \`$(TEST_DATABASE)\`.* TO 'admin'@'%'; FLUSH PRIVILEGES;"
+	$(COMPOSE) exec -T $(PHP_SERVICE) php bin/console doctrine:database:create --if-not-exists --env=test --no-interaction
 	$(COMPOSE) exec -T $(PHP_SERVICE) php bin/console doctrine:migrations:migrate --no-interaction --env=test
 
 ## Run the full PHPUnit test suite

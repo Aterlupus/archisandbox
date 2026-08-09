@@ -26,7 +26,7 @@ Services:
 
 - `php`: PHP 8.5 FPM Symfony runtime
 - `nginx`: public HTTP entrypoint rooted at `public/`
-- `mysql`: ACI database
+- `postgres`: ACI database (PostgreSQL 18)
 - `redis`: available for future cache/message work
 - `mailpit`: available for future email work
 

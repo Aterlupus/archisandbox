@@ -24,7 +24,7 @@ readonly class TransactionWriteConflictMiddleware
 
     private function handleLogging(Request $request, Response $response): void
     {
-        //TODO: adjust for MySql write conflict or remove the class
+        //TODO: adjust for PostgreSQL write conflict or remove the class
 //        if ($response->exception ?? null instanceof BulkWriteException) {
 //            $this->logger->logException($request, $response->exception);
 //        }

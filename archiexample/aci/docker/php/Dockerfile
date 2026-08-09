@@ -3,8 +3,8 @@ FROM php:8.5-fpm
 WORKDIR /var/www/html
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev $PHPIZE_DEPS \
-    && docker-php-ext-install intl pdo_mysql zip \
+    && apt-get install -y --no-install-recommends git unzip libicu-dev libzip-dev libpq-dev $PHPIZE_DEPS \
+    && docker-php-ext-install intl pdo_pgsql zip \
     && pecl install pcov \
     && docker-php-ext-enable pcov \
     && apt-get purge -y --auto-remove $PHPIZE_DEPS \
