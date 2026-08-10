@@ -1,0 +1,17 @@
+---
+description: Outbound ApiConfig stereotype
+globs: src/**/Infrastructure/Api/**/*ApiConfig.php
+alwaysApply: false
+---
+# outbound-apiconfig
+
+LOC: src/{Module}/Infrastructure/Api/{Vendor}/{Vendor}ApiConfig.php | Src\{Module}\Infrastructure\Api\{Vendor} | final readonly; name ends with ApiConfig
+
+DO.1: hold base URL and vendor auth|timeout knobs needed by that client
+DO.2: constructor-promoted immutable fields; no setters
+DO.3: injected into `{Vendor}ApiClient`; built from parameters|env in DI only
+DO.4: one config class per vendor client pack
+
+DONT.1: perform HTTP or logging
+DONT.2: bare class name `ApiConfig`
+DONT.3: put path templates here → api-routes

@@ -1,17 +1,19 @@
 ---
-description: API test method naming — tell/ask
-globs: tests/Api/**/*
+description: Method naming — tell/ask (tests + outbound ApiClient)
+globs:
+  - tests/Api/**/*
+  - src/**/Infrastructure/Api/**/*ApiClient.php
 alwaysApply: false
 ---
 # method-naming
 
-LOC: tests/Api/**/*.php | every public/protected method in API test tree
+LOC: tests/Api/**/*.php | src/**/Infrastructure/Api/**/*ApiClient.php | every public/protected method in scoped trees
 
 DO.1: each method ∈ exactly one of tell|ask|lifecycle|transport|mother-factory|assert|request-factory|fixture
 DO.2: tell = mutates; returns void; action name
 DO.3: ask = returns value; no mutate; prefix get|find|count|has|is|can
 DO.4: lifecycle exempt = setUp|tearDown|testIt*
-DO.5: transport (ApiClient) = HTTP intent name; may couple side effect + ApiResult
+DO.5: transport (*ApiClient inbound test or outbound) = remote/HTTP intent name; may couple side effect + result
 DO.6: mother-factory = create|createXyz only
 DO.7: assert = void; name starts with assert
 DO.8: request-factory = valid|invalid*|…; returns array; no mutate

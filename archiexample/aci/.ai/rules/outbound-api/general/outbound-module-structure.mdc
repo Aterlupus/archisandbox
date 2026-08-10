@@ -1,0 +1,22 @@
+---
+description: Outbound API client directory layout
+globs:
+  - src/**/Infrastructure/Api/**/*
+  - src/Shared/Infrastructure/Http/**/*
+alwaysApply: false
+---
+# outbound-module-structure
+
+LOC: src/{Module}/Infrastructure/Api/ | Src\{Module}\Infrastructure\Api | Module ∈ Actor|Item|Collection|Shared; Shared Http transport separate
+
+DO.1: vendor client pack under `Infrastructure/Api/{Vendor}/` (`{Vendor}ApiClient`, `{Vendor}ApiConfig`, `{Vendor}ApiRoutes`, `Request/`, `Response/`)
+DO.2: Shared transport only in `src/Shared/Infrastructure/Http/` (`HttpClient`, `HttpResult`, `HttpErrorMode`, exceptions)
+DO.3: place vendor pack in owning module; move to `Shared/Infrastructure/Api/` only when used by 2+ modules
+DO.4: Domain port `{Vendor}ApiClientInterface` only when UseCase|Application depends — under `Domain/Api/`
+DO.5: bind Domain port → Infra client in `services.yaml` like repositories
+DO.6: Request|Response|Routes are not container services
+
+DONT.1: put vendor-specific types under `Shared/Infrastructure/Http/`
+DONT.2: Domain depending on concrete `{Vendor}ApiClient`|Request|Response|Config|Routes
+DONT.3: treat legacy `SlackChannel`|`AwsS3Client` as conforming until migrated
+DONT.4: confuse with inbound test Act ApiClient → apiclient

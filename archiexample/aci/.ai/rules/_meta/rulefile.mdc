@@ -6,7 +6,7 @@ alwaysApply: false
 
 LOC: .ai/rules/**/*.mdc | AI-only | laconic | no human prose
 
-DO.1: tree = `_meta/` | `api-tests/{class,general,ops}/` | sibling `.ai/rules/ops/` when not api-test-specific
+DO.1: tree = `_meta/` | `general/` | `api-tests/{class,general,ops}/` | `outbound-api/{class,general}/` | sibling `.ai/rules/ops/` when not api-test-specific
 DO.2: class = one stereotype PHP class; general = cross-type layout/naming; ops = run/toolchain
 DO.3: filename = short stem only; drop path-redundant prefixes (`api-tests/class/apiclient.mdc` not `api-test-apiclient.mdc`)
 DO.4: address stem = basename without `.mdc`; must be unique across `.ai/rules/`

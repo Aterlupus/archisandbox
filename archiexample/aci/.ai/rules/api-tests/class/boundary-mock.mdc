@@ -11,11 +11,13 @@ DO.1: mock only true external boundaries (3rd-party HTTP, broker, vendor adapter
 DO.2: one Mock per external system/hook group
 DO.3: register fakes only inside Mock classes; TestCase `setUp()` may call `SomeMock::register()`
 DO.4: prefer lowest boundary where control is lost; keep internal orchestration real
+DO.5: outbound vendor I/O — prefer fake at Shared `HttpClient` or Domain `{Vendor}ApiClientInterface`
 
 DONT.1: mock internal app/domain/use-case/handlers
 DONT.2: fake HTTP to this app’s own API → apiclient
 DONT.3: `Http::fake` (or equivalent) in tests|Fixtures|Mothers
 DONT.4: skip tests solely because external I/O appears → http-test.DONT.1
+DONT.5: fake inbound test Act ApiClient for outbound vendor traffic → outbound-apiclient
 
 EX.1:
 ```php

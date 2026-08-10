@@ -1,0 +1,46 @@
+---
+description: Outbound ApiClient facade
+globs: src/**/Infrastructure/Api/**/*ApiClient.php
+alwaysApply: false
+---
+# outbound-apiclient
+
+LOC: src/{Module}/Infrastructure/Api/{Vendor}/{Vendor}ApiClient.php | Src\{Module}\Infrastructure\Api\{Vendor} | final readonly; name ends with ApiClient
+
+DO.1: one class per external system; public methods = that vendor’s ops only
+DO.2: method flow = build Request → HttpClient.request(…, errorMode) → map Response
+DO.3: inject HttpClient + `{Vendor}ApiConfig`; `HttpErrorMode` via `__construct` (default `ThrowOnHttpError`)
+DO.4: pass stored HttpErrorMode into every HttpClient call
+DO.5: paths from `{Vendor}ApiRoutes` + config base URL — no inline URLs
+DO.6: method names → method-naming.DO.5
+DO.7: attach vendor auth headers here; HttpClient stays auth-agnostic
+DO.8: implement Domain `{Vendor}ApiClientInterface` only when UseCase depends → outbound-module-structure.DO.4
+
+DONT.1: log request/response → httpclient.DO.2
+DONT.2: use Symfony|Laravel Request|Response types
+DONT.3: call other vendors or Doctrine|repositories
+DONT.4: bare class name `ApiClient`
+DONT.5: confuse with inbound test Act client → apiclient
+
+EX.1:
+```php
+final readonly class HttpbinApiClient
+{
+    public function __construct(
+        private HttpClient $httpClient,
+        private HttpbinApiConfig $config,
+        private HttpErrorMode $errorMode = HttpErrorMode::ThrowOnHttpError,
+    ) {}
+
+    public function get(HttpbinGetRequest $request): HttpbinGetResponse
+    {
+        $result = $this->httpClient->request(
+            'GET',
+            $this->config->baseUrl.HttpbinApiRoutes::get($request->query),
+            $this->errorMode,
+        );
+
+        return HttpbinGetResponse::fromHttp($result);
+    }
+}
+```

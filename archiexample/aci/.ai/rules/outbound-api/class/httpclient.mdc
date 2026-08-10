@@ -1,0 +1,42 @@
+---
+description: Shared outbound HttpClient transport
+globs: src/Shared/Infrastructure/Http/HttpClient.php
+alwaysApply: false
+---
+# httpclient
+
+LOC: src/Shared/Infrastructure/Http/HttpClient.php | Src\Shared\Infrastructure\Http | final readonly; inject LoggerInterface + Symfony HttpClientInterface
+
+DO.1: accept method|url|headers|body|HttpErrorMode; return HttpResult (status, headers, raw body)
+DO.2: inject `Psr\Log\LoggerInterface`; log every request and response
+DO.3: redact Authorization|Cookie|token headers and truncate large bodies in logs
+DO.4: transport failure (connect|timeout|DNS) → always throw transport exception
+DO.5: status ≥ 400 + `HttpErrorMode::ThrowOnHttpError` → throw HttpClientException carrying HttpResult
+DO.6: status ≥ 400 + `HttpErrorMode::ReturnResponse` → return HttpResult
+DO.7: HttpErrorMode passed per call from `{Vendor}ApiClient`
+
+DONT.1: parse vendor JSON or throw domain exceptions
+DONT.2: read vendor base URL|auth from env
+DONT.3: attach vendor auth (ApiClient owns auth headers)
+DONT.4: duplicate request/response logging in ApiClient
+
+EX.1:
+```php
+final readonly class HttpClient
+{
+    public function __construct(
+        private SymfonyHttpClientInterface $httpClient,
+        private LoggerInterface $logger,
+    ) {}
+
+    public function request(
+        string $method,
+        string $url,
+        HttpErrorMode $errorMode,
+        ?string $body = null,
+        array $headers = [],
+    ): HttpResult {
+        // log + execute + apply errorMode
+    }
+}
+```

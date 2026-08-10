@@ -1,0 +1,35 @@
+---
+description: Outbound ApiResponse DTO
+globs: src/**/Infrastructure/Api/**/Response/*Response.php
+alwaysApply: false
+---
+# outbound-apiresponse
+
+LOC: src/{Module}/Infrastructure/Api/{Vendor}/Response/{Vendor}{Op}Response.php | Src\{Module}\Infrastructure\Api\{Vendor}\Response | final readonly
+
+DO.1: one class per operation or distinct response shape
+DO.2: factory `fromHttp(HttpResult $result): self` (or status|headers|body primitives)
+DO.3: expose only fields callers need; hide raw vendor JSON when mapped
+DO.4: name = `{Vendor}{Op}Response` — never bare `Response`
+DO.5: may represent HTTP error bodies when `HttpErrorMode::ReturnResponse`
+
+DONT.1: leak PSR|Symfony response objects upward
+DONT.2: perform HTTP or logging
+DONT.3: use inbound controller response types
+
+EX.1:
+```php
+final readonly class HttpbinGetResponse
+{
+    /** @param array<string, mixed> $json */
+    public function __construct(
+        public int $statusCode,
+        public array $json,
+    ) {}
+
+    public static function fromHttp(HttpResult $result): self
+    {
+        return new self($result->statusCode, $result->json());
+    }
+}
+```

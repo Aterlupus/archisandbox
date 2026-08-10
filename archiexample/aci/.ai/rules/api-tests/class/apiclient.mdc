@@ -14,6 +14,7 @@ DO.3: method names → method-naming.DO.5
 DONT.1: call other-module endpoints
 DONT.2: Arrange HTTP when Mother|Fixture suffice → http-test.DO.1
 DONT.3: bare class name `ApiClient` in new code
+DONT.4: implement outbound vendor HTTP here → outbound-apiclient
 
 EX.1:
 ```php

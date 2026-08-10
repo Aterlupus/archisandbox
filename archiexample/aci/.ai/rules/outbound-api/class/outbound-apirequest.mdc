@@ -1,0 +1,28 @@
+---
+description: Outbound ApiRequest DTO
+globs: src/**/Infrastructure/Api/**/Request/*Request.php
+alwaysApply: false
+---
+# outbound-apirequest
+
+LOC: src/{Module}/Infrastructure/Api/{Vendor}/Request/{Vendor}{Op}Request.php | Src\{Module}\Infrastructure\Api\{Vendor}\Request | final readonly
+
+DO.1: one class per operation or distinct HTTP shape
+DO.2: constructor-promoted immutable fields; no setters
+DO.3: expose serialization boundary e.g. `toHttpBody(): ?string` and/or query/path accessors
+DO.4: name = `{Vendor}{Op}Request` — never bare `Request`
+
+DONT.1: perform HTTP, logging, or env reads
+DONT.2: use Symfony|Laravel HTTP Request types
+DONT.3: hold base URL|auth (→ outbound-apiconfig)
+
+EX.1:
+```php
+final readonly class HttpbinGetRequest
+{
+    /** @param array<string, string> $query */
+    public function __construct(
+        public array $query = [],
+    ) {}
+}
+```
