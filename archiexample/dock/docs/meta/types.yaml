@@ -1,0 +1,16 @@
+title: Property types
+description: >
+  Allowed scalar and collection type tokens for entity properties and for
+  operation input/output property maps. Prefer these exact strings so AI
+  implementers and validators share one vocabulary. Use DateTime|null when a
+  timestamp may be absent; other nullables use the base type unless a dedicated
+  union is listed here.
+types:
+  - "string"
+  - "int"
+  - "array"
+  - "DateTime"
+  - "DateTime|null"
+  - "null"
+  - "float"
+  - "bool"

@@ -1,0 +1,111 @@
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    _instanceof:
+        Src\Shared\Application\CQRS\CommandHandlerInterface:
+            tags: ['dock.command_handler']
+        Src\Shared\Application\CQRS\QueryHandlerInterface:
+            tags: ['dock.query_handler']
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/Actor/'
+            - '../src/Collection/'
+            - '../src/Item/'
+            - '../src/Core/'
+            - '../src/DependencyInjection/'
+            - '../src/Kernel.php'
+            - '../src/Shared/'
+
+    Src\Item\:
+        resource: '../src/Item/'
+        exclude:
+            - '../src/Item/Infrastructure/Http/Controller/'
+            - '../src/Item/Infrastructure/Http/Request/'
+            - '../src/Item/Infrastructure/Http/Response/'
+            - '../src/Item/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Item/Infrastructure/Persistence/Doctrine/Type/'
+
+    Src\Item\Infrastructure\Http\Controller\:
+        resource: '../src/Item/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
+
+    Src\Collection\:
+        resource: '../src/Collection/'
+        exclude:
+            - '../src/Collection/Infrastructure/Http/Controller/'
+            - '../src/Collection/Infrastructure/Http/Request/'
+            - '../src/Collection/Infrastructure/Http/Response/'
+            - '../src/Collection/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Collection/Infrastructure/Persistence/Doctrine/Type/'
+
+    Src\Collection\Infrastructure\Http\Controller\:
+        resource: '../src/Collection/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
+
+    Src\Actor\:
+        resource: '../src/Actor/'
+        exclude:
+            - '../src/Actor/Infrastructure/Http/Controller/'
+            - '../src/Actor/Infrastructure/Http/Request/'
+            - '../src/Actor/Infrastructure/Http/Response/'
+            - '../src/Actor/Infrastructure/Persistence/Doctrine/Mapping/'
+            - '../src/Actor/Infrastructure/Persistence/Doctrine/Type/'
+
+    Src\Actor\Infrastructure\Http\Controller\:
+        resource: '../src/Actor/Infrastructure/Http/Controller/'
+        tags: ['controller.service_arguments']
+
+    Src\Shared\Domain\:
+        resource: '../src/Shared/Domain/'
+
+    Src\Shared\Application\:
+        resource: '../src/Shared/Application/'
+
+    Src\Shared\Infrastructure\Http\:
+        resource: '../src/Shared/Infrastructure/Http/'
+        exclude:
+            - '../src/Shared/Infrastructure/Http/Middleware/'
+            - '../src/Shared/Infrastructure/Http/JsonHttpBody.php'
+
+    Src\Shared\Infrastructure\Bus\SymfonyCommandBus:
+        arguments:
+            $handlers: !tagged_locator dock.command_handler
+
+    Src\Shared\Application\Bus\CommandBusInterface:
+        alias: Src\Shared\Infrastructure\Bus\SymfonyCommandBus
+
+    Src\Shared\Infrastructure\Bus\SymfonyQueryBus:
+        arguments:
+            $handlers: !tagged_locator dock.query_handler
+
+    Src\Shared\Application\Bus\QueryBusInterface:
+        alias: Src\Shared\Infrastructure\Bus\SymfonyQueryBus
+
+    Src\Item\Domain\Repository\ItemRepositoryInterface:
+        alias: Src\Item\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
+
+    Src\Collection\Domain\Repository\CollectionRepositoryInterface:
+        alias: Src\Collection\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
+
+    Src\Actor\Domain\Repository\ActorRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
+
+    Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

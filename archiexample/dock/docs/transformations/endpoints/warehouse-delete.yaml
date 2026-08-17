@@ -1,0 +1,28 @@
+kind: endpoint
+schema: endpoint
+name: DeleteWarehouse
+summary: Deletes a warehouse that currently holds no pallets.
+method: DELETE
+path: /api/v1/dock/warehouses/{uuid}
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+    properties:
+      uuid:
+        type: string
+emitsEvents:
+  - WarehouseDeleted
+constraints:
+  - rule: Version must match the current warehouse version.
+  - rule: Warehouse must have occupiedSlots equal to 0.
+  - rule: Warehouse must not have any pallet with status stored or quarantined.

@@ -1,0 +1,37 @@
+---
+description: Application Query — ask message for read model
+globs: src/*/Application/**/*Query.php
+alwaysApply: false
+---
+# query
+
+PATH: src/{Module}/Application/{Name}/{Name}Query.php
+NAMESPACE: Src\{Module}\Application\{Name}
+NAME: {Name}Query
+KIND: class
+IMPLEMENTS: QueryInterface
+READONLY: yes
+
+DO.1: one Query class = one read intent; name `{Get|Find|Search}{Resource}Query`
+DO.2: constructor-promoted private typed fields + getters; immutable
+DO.3: carry lookup keys only — no entities, repositories, Symfony types
+DO.4: pair 1:1 with `{Name}QueryHandler` in the same directory
+
+DONT.1: mutate state or embed write side effects
+DONT.2: share one Query across multiple handlers
+DONT.3: put HTTP parsing here — → request
+
+EX.1:
+```php
+readonly class GetActorByUuidQuery implements QueryInterface
+{
+    public function __construct(
+        private string $uuid,
+    ) {}
+
+    public function getUuid(): string
+    {
+        return $this->uuid;
+    }
+}
+```

@@ -1,0 +1,40 @@
+---
+description: QueryBus — Application port + Symfony adapter
+globs: src/Shared/Application/Bus/QueryBusInterface.php,src/Shared/Infrastructure/Bus/SymfonyQueryBus.php
+alwaysApply: false
+---
+# querybus
+
+PATH: src/Shared/Application/Bus/QueryBusInterface.php | src/Shared/Infrastructure/Bus/SymfonyQueryBus.php
+NAMESPACE: Src\Shared\Application\Bus | Src\Shared\Infrastructure\Bus
+NAME: QueryBusInterface | SymfonyQueryBus
+KIND: interface | class
+IMPLEMENTS: QueryBusInterface
+READONLY: yes
+
+DO.1: Application port = `QueryBusInterface::dispatch(QueryInterface $query): mixed` — returns Application Response (or search result)
+DO.2: ACI adapter = `SymfonyQueryBus` implementing the port; wire alias in `services.yaml`
+DO.3: Controllers use QueryBus for reads and for post-command HTTP bodies → response.DO.4
+DO.4: adapter resolves handler via `!tagged_locator aci.query_handler` key = `{Query}Handler` (FQCN); no scan of all handlers
+
+DONT.1: mutate state inside the bus
+DONT.2: Controllers casting without knowing the QueryHandler return type
+DONT.3: new ACI wiring to Illuminate `QueryBus` / `AbstractBus` — use `SymfonyQueryBus`
+DONT.4: iterate tagged handlers on each dispatch to find a match
+
+EX.1:
+```php
+readonly class SymfonyQueryBus implements QueryBusInterface
+{
+    public function __construct(private ContainerInterface $handlers) {}
+
+    public function dispatch(QueryInterface $query): mixed
+    {
+        $handlerId = $query::class.'Handler';
+        if (false === $this->handlers->has($handlerId)) {
+            throw new RuntimeException(sprintf('Handler for query "%s" was not found.', $query::class));
+        }
+        return ($this->handlers->get($handlerId))($query);
+    }
+}
+```

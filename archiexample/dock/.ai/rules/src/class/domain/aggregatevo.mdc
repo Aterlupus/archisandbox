@@ -1,0 +1,37 @@
+---
+description: Aggregate field value objects (not roots)
+globs: src/*/Domain/Aggregate/*{Id,Uuid,Name,Description,Type,Status,Version,CreatedAt,UpdatedAt,Roles,ItemUuids}.php,src/*/Domain/Aggregate/*/*{Id,Uuid,Name,Description,Type,Status,Version,CreatedAt,UpdatedAt,Roles,ItemUuids,ActorUuid,ItemUuid}.php,src/*/Domain/Aggregate/ActorRole.php,src/*/Domain/Aggregate/ActorItemRole/ActorItemRoleRole.php
+alwaysApply: false
+---
+# aggregatevo
+
+PATH: src/{Module}/Domain/Aggregate/{Root}{Field}.php | src/{Module}/Domain/Aggregate/{Root}/{Root}{Field}.php
+NAMESPACE: Src\{Module}\Domain\Aggregate
+NAME: {Root}{Field}
+KIND: class
+EXTENDS: Shared Abstract*ValueObject
+
+DO.1: one VO class = one aggregate field concept; name `{Aggregate}{Field}` (`ActorUuid`, `ItemStatus`)
+DO.2: extend the matching Shared VO abstract (string/uuid/int/datetime/collection/enumerated)
+DO.3: put domain invariants in `create` / constructor; throw DomainValidationException
+DO.4: keep `readonly` when the Shared abstract is readonly; collection VOs may be mutable classes
+DO.5: persist via matching DBAL type — → doctrinetype
+
+DONT.1: aggregate-root behaviour (`update`/`amend*`/`addItem`) — → aggregate
+DONT.2: import Doctrine/ORM/DBAL or Infrastructure
+DONT.3: store primitives on the aggregate instead of this VO — → aggregate.DO.1
+
+EX.1:
+```php
+readonly class ActorName extends AbstractStringValueObject
+{
+    public static function create(string $string): static
+    {
+        if ('' === trim($string)) {
+            throw new DomainValidationException('Name cannot be empty.');
+        }
+
+        return parent::create($string);
+    }
+}
+```

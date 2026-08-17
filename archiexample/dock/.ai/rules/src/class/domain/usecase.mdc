@@ -1,0 +1,44 @@
+---
+description: Domain UseCase — orchestrates aggregates via repository ports
+globs: src/*/Domain/UseCase/**/*UseCase.php
+alwaysApply: false
+---
+# usecase
+
+PATH: src/{Module}/Domain/UseCase/{Name}/{Name}UseCase.php
+NAMESPACE: Src\{Module}\Domain\UseCase\{Name}
+NAME: {Name}UseCase
+KIND: class
+READONLY: yes
+
+DO.1: one UseCase class = one domain intent; name `{Verb}{Resource}UseCase`; folder matches class basename
+DO.2: public entry = one verb method (`create`/`update`/`delete`/`find`/`amend*`/`set*`/`remove*`/`add*`) taking aggregate VOs — → aggregatevo
+DO.3: inject `{Resource}RepositoryInterface` (or sibling port) only — → repository
+DO.4: load/save/delete via repository; mutate via aggregate methods — → aggregate
+DO.5: throw Shared not-found / version / integrity exceptions — → exception
+DO.6: return aggregate, aggregate VO, or void as the domain outcome; QueryHandlers map to Application Response — → queryhandler
+
+DONT.1: import Infrastructure, HTTP, Symfony, Illuminate, or Application CQRS types
+DONT.2: dispatch CommandBus/QueryBus/EventBus
+DONT.3: accept raw scalars when a domain VO exists for that concept
+DONT.4: duplicate Application Command/Query field mapping — → commandhandler / queryhandler
+
+EX.1:
+```php
+readonly class CreateActorUseCase
+{
+    public function __construct(private ActorRepositoryInterface $repository) {}
+
+    public function create(
+        ActorUuid $uuid,
+        ActorName $name,
+        ActorDescription $description,
+        ActorType $type,
+        ActorRoles $roles,
+    ): Actor {
+        $actor = Actor::create($uuid, $name, $description, $type, $roles);
+        $this->repository->save($actor);
+        return $actor;
+    }
+}
+```

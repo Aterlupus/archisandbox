@@ -1,0 +1,26 @@
+kind: eventListener
+schema: event-listener
+name: ManifestDepartedListener
+summary: On ManifestDeparted, listed stored pallets become in_transit and their warehouse slots free.
+listensTo: ManifestDeparted
+execution: sync
+input:
+  required:
+    - manifestUuid
+    - palletUuids
+  properties:
+    manifestUuid:
+      type: string
+    palletUuids:
+      type: array
+effects:
+  - For each listed pallet still stored or quarantined, set status to in_transit and clear warehouseUuid.
+  - Decrement occupiedSlots on that pallet's warehouse by 1 for each pallet actually moved.
+  - Skip pallets already in_transit or departed.
+triggersJobs: []
+constraints:
+  - rule: Manifest must exist.
+  - rule: Listener must be idempotent for duplicated ManifestDeparted events.
+  - rule: Occupied slots must not fall below 0.
+  - rule: Listener must not add, remove, or reorder manifest palletUuids.
+  - rule: Listener must not change manifest status.

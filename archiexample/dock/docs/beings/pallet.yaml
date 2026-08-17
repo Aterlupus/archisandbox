@@ -1,0 +1,23 @@
+entity: Pallet
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: name
+    type: string
+  - name: description
+    type: string
+  - name: status
+    type: string
+  - name: warehouseUuid
+    type: string
+  - name: lastScannedAt
+    type: DateTime|null
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null
+  - name: version
+    type: int

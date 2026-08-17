@@ -1,0 +1,38 @@
+kind: endpoint
+schema: endpoint
+name: RemovePalletFromManifest
+summary: Drops a pallet claim from a draft manifest. The pallet stays in the warehouse.
+method: DELETE
+path: /api/v1/dock/manifests/{uuid}/pallets/{palletUuid}
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - palletUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      palletUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ManifestPalletRemoved
+constraints:
+  - rule: Version must match the current manifest version.
+  - rule: Manifest status must be draft.
+  - rule: Pallet must currently be listed on this manifest.
+  - rule: Removing a pallet does not change pallet status, warehouseUuid, or occupiedSlots.

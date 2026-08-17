@@ -1,0 +1,59 @@
+kind: endpoint
+schema: endpoint
+name: CreateWarehouse
+summary: Creates a warehouse with a fixed slot capacity. Occupied slots start at 0.
+method: POST
+path: /api/v1/dock/warehouses
+auth: required
+request:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - status
+    - slotCapacity
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    status:
+      type: string
+    slotCapacity:
+      type: int
+response:
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - status
+      - slotCapacity
+      - occupiedSlots
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      status:
+        type: string
+      slotCapacity:
+        type: int
+      occupiedSlots:
+        type: int
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - WarehouseCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Status must be one of open, closed.
+  - rule: Slot capacity must be greater than 0.
+  - rule: Occupied slots is 0 at creation and is not accepted as input.

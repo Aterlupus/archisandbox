@@ -1,0 +1,23 @@
+entity: Warehouse
+schema: entity
+properties:
+  - name: id
+    type: int
+  - name: uuid
+    type: string
+  - name: name
+    type: string
+  - name: description
+    type: string
+  - name: status
+    type: string
+  - name: slotCapacity
+    type: int
+  - name: occupiedSlots
+    type: int
+  - name: createdAt
+    type: DateTime
+  - name: updatedAt
+    type: DateTime|null
+  - name: version
+    type: int

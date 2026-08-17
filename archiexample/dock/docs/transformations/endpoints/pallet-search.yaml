@@ -1,0 +1,33 @@
+kind: endpoint
+schema: endpoint
+name: SearchPallets
+summary: Finds pallets by warehouse, manifest, and status. Filters combine with AND.
+method: GET
+path: /api/v1/dock/pallets
+auth: required
+request:
+  contentType: application/x-www-form-urlencoded
+  required: []
+  properties:
+    warehouseUuid:
+      type: string
+    manifestUuid:
+      type: string
+    status:
+      type: string
+response:
+  status: 200
+  body:
+    required:
+      - items
+    properties:
+      items:
+        type: array
+constraints:
+  - rule: warehouseUuid, manifestUuid, and status are optional query parameters.
+  - rule: Status, when present, must be one of stored, in_transit, departed, quarantined.
+  - rule: Filters combine with AND.
+  - rule: manifestUuid matches pallets listed on that manifest, including closed history.
+  - rule: warehouseUuid matches pallets currently stored or quarantined in that warehouse.
+  - rule: Unknown filter uuids yield an empty list, not 404.
+  - rule: This endpoint does not emit events and does not mutate state.

@@ -1,0 +1,281 @@
+title: Operation
+description: >
+  Unified schema for any invokable behavior doc — endpoint, console command,
+  job, or event listener. Prefer the dedicated endpoint.yaml /
+  console-command.yaml / job.yaml / event-listener.yaml files when authoring;
+  this file validates the shared operation shapes. Job here means deferred/async
+  or cross-service queue work only, not sync CLI or in-process CQRS handlers.
+$defs:
+  constraintItem:
+    type: object
+    required:
+      - rule
+    properties:
+      rule:
+        type: string
+
+  inputContract:
+    type: object
+    required:
+      - required
+      - properties
+    properties:
+      contentType:
+        type: string
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+
+  bodyContract:
+    type: object
+    required:
+      - required
+      - properties
+    properties:
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+
+oneOf:
+  - title: endpoint
+    description: >
+      Synchronous HTTP entrypoint (method + path). Same intent as endpoint.yaml.
+    type: object
+    required:
+      - kind
+      - name
+      - summary
+      - trigger
+      - input
+      - output
+      - constraints
+    properties:
+      kind:
+        const: endpoint
+      name:
+        type: string
+      summary:
+        type: string
+      trigger:
+        type: object
+        required:
+          - type
+          - method
+          - path
+        properties:
+          type:
+            const: http
+          method:
+            type: string
+          path:
+            type: string
+          auth:
+            type: string
+      input:
+        $ref: "#/$defs/inputContract"
+      output:
+        type: object
+        required:
+          - type
+          - status
+          - body
+        properties:
+          type:
+            const: http
+          status:
+            type: integer
+          body:
+            $ref: "#/$defs/bodyContract"
+      emitsEvents:
+        type: array
+        items:
+          type: string
+      triggersJobs:
+        type: array
+        items:
+          type: string
+      constraints:
+        type: array
+        items:
+          $ref: "#/$defs/constraintItem"
+
+  - title: consoleCommand
+    description: >
+      Synchronous CLI entrypoint (command name + args/options). Same intent as
+      console-command.yaml.
+    type: object
+    required:
+      - kind
+      - name
+      - summary
+      - trigger
+      - input
+      - output
+      - constraints
+    properties:
+      kind:
+        const: consoleCommand
+      name:
+        type: string
+      summary:
+        type: string
+      trigger:
+        type: object
+        required:
+          - type
+          - command
+        properties:
+          type:
+            const: console
+          command:
+            type: string
+      input:
+        $ref: "#/$defs/inputContract"
+      output:
+        type: object
+        required:
+          - type
+          - onSuccess
+          - onFailure
+        properties:
+          type:
+            const: console
+          onSuccess:
+            type: string
+          onFailure:
+            type: string
+      emitsEvents:
+        type: array
+        items:
+          type: string
+      triggersJobs:
+        type: array
+        items:
+          type: string
+      constraints:
+        type: array
+        items:
+          $ref: "#/$defs/constraintItem"
+
+  - title: job
+    description: >
+      Deferred work outside the caller sync context — async queues in this
+      system, or messages to other projects' containers/services. Not sync CLI
+      or in-process handlers. Same intent as job.yaml.
+    type: object
+    required:
+      - kind
+      - name
+      - summary
+      - trigger
+      - input
+      - output
+      - constraints
+    properties:
+      kind:
+        const: job
+      name:
+        type: string
+      summary:
+        type: string
+      trigger:
+        type: object
+        required:
+          - type
+          - queue
+          - source
+        properties:
+          type:
+            const: queue
+          queue:
+            type: string
+          source:
+            type: string
+      input:
+        $ref: "#/$defs/inputContract"
+      output:
+        type: object
+        required:
+          - type
+          - onSuccess
+          - onFailure
+        properties:
+          type:
+            const: async
+          onSuccess:
+            type: string
+          onFailure:
+            type: string
+      emitsEvents:
+        type: array
+        items:
+          type: string
+      constraints:
+        type: array
+        items:
+          $ref: "#/$defs/constraintItem"
+
+  - title: eventListener
+    description: >
+      Handler that reacts to an emitted event. Same intent as event-listener.yaml.
+    type: object
+    required:
+      - kind
+      - name
+      - summary
+      - trigger
+      - input
+      - output
+      - constraints
+    properties:
+      kind:
+        const: eventListener
+      name:
+        type: string
+      summary:
+        type: string
+      trigger:
+        type: object
+        required:
+          - type
+          - listensTo
+          - execution
+        properties:
+          type:
+            const: event
+          listensTo:
+            type: string
+          execution:
+            type: string
+      input:
+        $ref: "#/$defs/inputContract"
+      output:
+        type: object
+        required:
+          - type
+          - effects
+        properties:
+          type:
+            const: effects
+          effects:
+            type: array
+            items:
+              type: string
+      emitsEvents:
+        type: array
+        items:
+          type: string
+      triggersJobs:
+        type: array
+        items:
+          type: string
+      constraints:
+        type: array
+        items:
+          $ref: "#/$defs/constraintItem"

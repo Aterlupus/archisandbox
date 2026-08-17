@@ -1,0 +1,19 @@
+kind: consoleCommand
+schema: console-command
+name: CloseCompletedManifests
+summary: Closes departed manifests whose listed pallets are all departed.
+command: dock:close-completed-manifests
+input:
+  required: []
+  properties: {}
+result:
+  onSuccess: Prints how many manifests were closed and exits 0.
+  onFailure: Prints the error and exits non-zero. Already closed manifests are left unchanged.
+emitsEvents:
+  - ManifestClosed
+constraints:
+  - rule: Only manifests with status departed are candidates.
+  - rule: Every pallet listed on the manifest must have status departed.
+  - rule: Manifests that still have stored, quarantined, or in_transit pallets are skipped.
+  - rule: Status becomes closed. Pallet list is kept as history.
+  - rule: Closing a manifest does not change pallet status, warehouseUuid, or occupiedSlots.

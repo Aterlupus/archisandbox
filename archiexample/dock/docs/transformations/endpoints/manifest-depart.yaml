@@ -1,0 +1,41 @@
+kind: endpoint
+schema: endpoint
+name: DepartManifest
+summary: Marks the truck as gone. Emits ManifestDeparted. Does not itself move pallets or free slots.
+method: PATCH
+path: /api/v1/dock/manifests/{uuid}/depart
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - status
+      - palletUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      status:
+        type: string
+      palletUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ManifestDeparted
+constraints:
+  - rule: Version must match the current manifest version.
+  - rule: Manifest status must be sealed.
+  - rule: Status becomes departed.
+  - rule: This endpoint must not change pallet status, warehouseUuid, or occupiedSlots. ManifestDepartedListener does that.

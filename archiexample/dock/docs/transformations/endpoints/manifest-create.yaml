@@ -1,0 +1,58 @@
+kind: endpoint
+schema: endpoint
+name: CreateManifest
+summary: Creates a draft manifest hauled by a carrier. Pallet list starts empty.
+method: POST
+path: /api/v1/dock/manifests
+auth: required
+request:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - carrierUuid
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    carrierUuid:
+      type: string
+response:
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - status
+      - carrierUuid
+      - palletUuids
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      status:
+        type: string
+      carrierUuid:
+        type: string
+      palletUuids:
+        type: array
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - ManifestCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Carrier must exist.
+  - rule: Carrier status must be active.
+  - rule: Manifest status is draft and is not accepted as input.
+  - rule: Pallet list is empty at creation.
+  - rule: Creating a manifest does not move pallets or change warehouse occupancy.

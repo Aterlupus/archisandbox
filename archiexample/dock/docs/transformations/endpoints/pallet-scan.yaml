@@ -1,0 +1,48 @@
+kind: endpoint
+schema: endpoint
+name: ScanPallet
+summary: Records a scan. Stored or quarantined pallets stay in the warehouse. In-transit pallets become departed.
+method: PATCH
+path: /api/v1/dock/pallets/{uuid}/scan
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - status
+      - warehouseUuid
+      - lastScannedAt
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      status:
+        type: string
+      warehouseUuid:
+        type: string
+      lastScannedAt:
+        type: DateTime|null
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - PalletScanned
+constraints:
+  - rule: Version must match the current pallet version.
+  - rule: LastScannedAt is set to now.
+  - rule: A quarantined pallet becomes stored. Warehouse occupancy does not change.
+  - rule: An in_transit pallet becomes departed. WarehouseUuid stays empty.
+  - rule: A stored pallet stays stored.
+  - rule: A departed pallet cannot be scanned.
+  - rule: Scanning a pallet does not add it to or remove it from a manifest.
+  - rule: Scanning a pallet does not free or occupy a warehouse slot.

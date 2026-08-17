@@ -1,0 +1,14 @@
+---
+description: Run API PHPUnit via Make (Docker)
+globs: tests/Api/**/*
+alwaysApply: false
+---
+# phpunit
+
+LOC: tests/Api/** | run API suite via project Make targets
+
+DO.1: run full suite with `make phpunit`
+DO.2: run API-only with `make phpunit-api` (or `make phpunit-api-testdox`)
+DO.3: container execution → docker-php.DO.1
+
+DONT.1: host `php` / `vendor/bin/phpunit` for this project’s tests

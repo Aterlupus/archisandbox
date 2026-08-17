@@ -1,0 +1,71 @@
+---
+description: Schema for .ai/rules/*.mdc
+alwaysApply: false
+---
+# rulefile
+
+LOC: .ai/rules/**/*.mdc | AI-only | laconic | no human prose
+
+DO.1: tree = `_meta/` | `api-tests/{class,general,ops}/` | `unit-tests/{class,general,ops}/` | sibling `.ai/rules/ops/` when not suite-specific
+DO.2: class = one stereotype PHP class; general = cross-type layout/naming; ops = run/toolchain
+DO.3: filename = short stem only; drop path-redundant prefixes (`api-tests/class/apiclient.mdc` not `api-test-apiclient.mdc`)
+DO.4: address stem = basename without `.mdc`; must be unique across `.ai/rules/`
+DO.5: cite atom = `{stem}.{KIND}.{n}` e.g. `apiclient.DO.2`
+DO.6: KIND ∈ {DO,DONT,EX} only
+DO.7: file head = YAML frontmatter + `# {stem}` + location block (see DO.8–DO.10)
+DO.8: non-class (`general/`, `ops/`, `_meta/`) → single `LOC:` line (path|scope prose; not class shape)
+DO.9: class (`**/class/**/*.mdc`) → discrete shape keys after `# {stem}`; one key per line; omit any N/A key
+DO.10: class shape keys ∈ {PATH, NAMESPACE, NAME, KIND, EXTENDS, IMPLEMENTS, FINAL, READONLY} only — order fixed as listed
+DO.11: PATH = filesystem template(s); `|` separates alternatives
+DO.12: NAMESPACE = PHP namespace template(s); `|` separates alternatives
+DO.13: NAME = type basename template (`{Module}ApiClient`, `{Name}Command`)
+DO.14: KIND = `class`|`abstract class`|`interface`|`trait`|`enum`|`xml` (`|` if stereotype spans forms)
+DO.15: EXTENDS = parent class(es); IMPLEMENTS = interface(s); short Shared/Core names OK
+DO.16: FINAL / READONLY = `yes`|`no` only; omit when unconstrained or N/A for KIND
+DO.17: put behaviour (mutability, method contracts, wiring) in DO/DONT — never in shape keys
+DO.18: DO/DONT = one obligation or prohibition per line; imperative; no WHEN/NAME sections
+DO.19: EX = at most one full class (`EX.1`); omit if adds no constraint beyond DO/DONT
+DO.20: define policy once; elsewhere cite `→ {stem}.{KIND}.{n}`
+DO.21: indices append-only; never renumber/reuse; delete leaves gap
+DO.22: frontmatter: `description`, `globs` (or omit if alwaysApply), `alwaysApply`
+DO.23: no narrative, tables-as-docs, or duplicated policy text across files
+DO.24: tree also includes `src/{layer}/{class,general,ops}/` for source code stereotypes
+
+DONT.1: reshuffle indices after publish
+DONT.2: invent KIND outside DO|DONT|EX
+DONT.3: invent head keys outside DO.8–DO.10; do not encode DO.10 keys as `LOC.1`/`PATH.1`
+DONT.4: repeat another file’s rule text instead of cite
+DONT.5: long prose examples or multi-class EX blocks
+DONT.6: pack path+namespace+extends+modifiers into one `LOC:` line on class rules
+
+EX.1: target file `api-tests/class/apiclient.mdc` shaped as:
+
+```
+---
+description: ApiClient Act boundary
+globs: tests/Api/**/Act/*ApiClient.php
+alwaysApply: false
+---
+# apiclient
+
+PATH: tests/Api/{Module}/Act/{Module}ApiClient.php
+NAMESPACE: App\Tests\Api\{Module}\Act
+NAME: {Module}ApiClient
+KIND: class
+EXTENDS: HttpApiClient
+FINAL: yes
+READONLY: yes
+
+DO.1: methods = this module HTTP ops only
+DO.2: paths from {Module}Routes only
+DONT.1: other-module endpoints
+DONT.2: Arrange HTTP when Mother|Fixture suffice → http-test.DO.1
+EX.1:
+final readonly class LabelApiClient extends HttpApiClient
+{
+    public function createLabel(array $payload): ApiResult
+    {
+        return $this->post(LabelRoutes::LABELS, $payload);
+    }
+}
+```

@@ -1,0 +1,44 @@
+kind: endpoint
+schema: endpoint
+name: AddPalletToManifest
+summary: Claims a stored pallet for a draft manifest. Does not move the pallet or free a slot.
+method: POST
+path: /api/v1/dock/manifests/{uuid}/pallets
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+    - palletUuid
+  properties:
+    version:
+      type: int
+    palletUuid:
+      type: string
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - palletUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      palletUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ManifestPalletAdded
+constraints:
+  - rule: Version must match the current manifest version.
+  - rule: Manifest status must be draft.
+  - rule: Pallet must exist.
+  - rule: Pallet status must be stored.
+  - rule: Pallet must not already be on this manifest.
+  - rule: Pallet must not be listed on any other manifest with status draft, sealed, or departed.
+  - rule: Adding a pallet does not change pallet status, warehouseUuid, or occupiedSlots.

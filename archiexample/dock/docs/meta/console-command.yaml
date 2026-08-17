@@ -1,0 +1,64 @@
+title: Console command
+description: >
+  Synchronous CLI entrypoint into this system (Symfony Console / equivalent).
+  Documents the command name, argument and option input contract, success and
+  failure outcomes (stdout/stderr and exit semantics), and behavioral
+  constraints. Use for primary operational CLI surfaces. Do not use for HTTP
+  endpoints, deferred queue jobs, or event-bus reactions.
+type: object
+required:
+  - kind
+  - name
+  - summary
+  - command
+  - input
+  - result
+  - constraints
+properties:
+  kind:
+    type: string
+  name:
+    type: string
+  summary:
+    type: string
+  command:
+    type: string
+  input:
+    type: object
+    required:
+      - required
+      - properties
+    properties:
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+  result:
+    type: object
+    required:
+      - onSuccess
+      - onFailure
+    properties:
+      onSuccess:
+        type: string
+      onFailure:
+        type: string
+  emitsEvents:
+    type: array
+    items:
+      type: string
+  triggersJobs:
+    type: array
+    items:
+      type: string
+  constraints:
+    type: array
+    items:
+      type: object
+      required:
+        - rule
+      properties:
+        rule:
+          type: string

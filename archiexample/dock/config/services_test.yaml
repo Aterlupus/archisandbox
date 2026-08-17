@@ -1,0 +1,20 @@
+services:
+    Src\Item\Domain\Repository\ItemRepositoryInterface:
+        alias: Src\Item\Infrastructure\Persistence\Doctrine\DoctrineItemRepository
+        public: true
+
+    Src\Collection\Domain\Repository\CollectionRepositoryInterface:
+        alias: Src\Collection\Infrastructure\Persistence\Doctrine\DoctrineCollectionRepository
+        public: true
+
+    Src\Actor\Domain\Repository\ActorRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorRepository
+        public: true
+
+    Src\Actor\Domain\Repository\ActorItemRoleRepositoryInterface:
+        alias: Src\Actor\Infrastructure\Persistence\Doctrine\DoctrineActorItemRoleRepository
+        public: true
+
+    Doctrine\DBAL\Connection:
+        alias: doctrine.dbal.default_connection
+        public: true

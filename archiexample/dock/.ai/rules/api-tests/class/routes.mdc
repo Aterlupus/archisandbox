@@ -1,0 +1,36 @@
+---
+description: Routes — HTTP path constants for ApiClient
+globs: tests/Api/**/*Routes.php
+alwaysApply: false
+---
+# routes
+
+PATH: tests/Api/{Module}/{Module}Routes.php
+NAMESPACE: App\Tests\Api\{Module}
+NAME: {Module}Routes
+KIND: class
+FINAL: yes
+
+DO.1: one Routes class per module
+DO.2: static endpoints = `public const` SCREAMING_SNAKE; full path
+DO.3: parameterized = `private const` template + `public static` resolver returning string
+DO.4: paths identical to real API routes
+DO.5: param resolution via sprintf/interpolation inside resolver only
+
+DONT.1: bare class name `Routes` in new code
+DONT.2: HTTP calls or other-module paths
+DONT.3: inline URLs in ApiClient → apiclient.DO.2
+
+EX.1:
+```php
+final class AciRoutes
+{
+    public const PREFIX = '/api/v1/aci';
+    public const ACTORS = self::PREFIX.'/actors';
+
+    public static function actor(string $uuid): string
+    {
+        return self::ACTORS.'/'.$uuid;
+    }
+}
+```

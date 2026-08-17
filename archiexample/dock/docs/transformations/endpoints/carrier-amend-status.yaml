@@ -1,0 +1,40 @@
+kind: endpoint
+schema: endpoint
+name: AmendCarrierStatus
+summary: Activates or deactivates a carrier. Inactive carriers take no new manifests.
+method: PATCH
+path: /api/v1/dock/carriers/{uuid}/status
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+    - status
+  properties:
+    version:
+      type: int
+    status:
+      type: string
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - status
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      status:
+        type: string
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - CarrierStatusAmended
+constraints:
+  - rule: Version must match the current carrier version.
+  - rule: Status must be one of active, inactive.
+  - rule: Deactivating a carrier does not alter its existing manifests.

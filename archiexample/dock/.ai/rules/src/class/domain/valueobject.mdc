@@ -1,0 +1,34 @@
+---
+description: Shared value-object bases and traits (not aggregate field VOs)
+globs: src/Shared/Domain/ValueObject/**/*.php
+alwaysApply: false
+---
+# valueobject
+
+PATH: src/Shared/Domain/ValueObject/**
+NAMESPACE: Src\Shared\Domain\ValueObject
+KIND: abstract class | trait | interface
+
+DO.1: provide reusable VO machinery only — scalar/collection/datetime/boolean/integer/uuid/identifier/enumerated abstracts + traits
+DO.2: module field VOs extend the narrowest Shared abstract; put domain invariants in module subclass — → aggregatevo
+DO.3: enumerated abstracts use `EnumeratedValueObjectTrait` + `getAvailableValues()` fed by module Map — → map
+DO.4: expose `create`/`getValue`/`getSerializableValue`; prefer `readonly` on scalar abstracts
+DO.5: throw `DomainValidationException` or `ValueNotAvailableException` — → exception
+
+DONT.1: module-specific aggregate field classes here — → aggregatevo
+DONT.2: Doctrine/ORM/DBAL or Infrastructure imports
+DONT.3: aggregate-root behaviour (`update`, `save`, domain events)
+DONT.4: duplicate a Shared abstract when one already fits the scalar shape
+
+EX.1:
+```php
+abstract readonly class AbstractStringValueObject implements StringValueObjectInterface, Stringable, JsonSerializable
+{
+    use ScalarValueObjectTrait;
+
+    public static function create(string $string): static
+    {
+        return new static($string);
+    }
+}
+```

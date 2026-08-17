@@ -1,0 +1,86 @@
+deptrac:
+  paths:
+    - src
+
+  exclude_files:
+    - '#.*\\.phpunit\\.cache.*#'
+    - '#.*/Kernel\\.php$#'
+
+  layers:
+    - name: Core
+      collectors:
+        - type: classLike
+          value: '^Src\\Core\\'
+
+    - name: Domain
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Domain\\'
+
+    - name: Application
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Application\\'
+
+    - name: Infrastructure
+      collectors:
+        - type: classLike
+          value: '^Src\\[^\\]+\\Infrastructure\\'
+
+    # Allowed in every app layer (not treated as Vendor)
+    - name: Assert
+      collectors:
+        - type: classLike
+          value: '^Webmozart\\Assert\\'
+
+    # Allowed in Domain / Application / Infrastructure (not treated as Vendor)
+    - name: Ramsey
+      collectors:
+        - type: classLike
+          value: '^Ramsey\\'
+
+    - name: Vendor
+      collectors:
+        - type: classLike
+          value: '^Symfony\\'
+        - type: classLike
+          value: '^Doctrine\\'
+        - type: classLike
+          value: '^Psr\\'
+        - type: classLike
+          value: '^Monolog\\'
+        - type: classLike
+          value: '^Illuminate\\'
+        - type: classLike
+          value: '^Aws\\'
+        - type: classLike
+          value: '^Tymon\\'
+
+  ruleset:
+    Core:
+      - Assert
+
+    Domain:
+      - Core
+      - Assert
+      - Ramsey
+
+    Application:
+      - Domain
+      - Core
+      - Assert
+      - Ramsey
+
+    Infrastructure:
+      - Application
+      - Domain
+      - Core
+      - Vendor
+      - Assert
+      - Ramsey
+
+    Assert: []
+
+    Ramsey: []
+
+    Vendor: []

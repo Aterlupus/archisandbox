@@ -1,0 +1,89 @@
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+        server_version: '18'
+
+        # IMPORTANT: You MUST configure your server version,
+        # either here or in the DATABASE_URL env var (see .env file)
+
+        profiling_collect_backtrace: '%kernel.debug%'
+        types:
+            actor_id: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorIdType
+            actor_uuid: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorUuidType
+            actor_name: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorNameType
+            actor_description: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorDescriptionType
+            actor_type: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorTypeType
+            actor_roles: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorRolesType
+            actor_version: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorVersionType
+            actor_created_at: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorCreatedAtType
+            actor_updated_at: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorUpdatedAtType
+            actor_item_role_id: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleIdType
+            actor_item_role_uuid: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleUuidType
+            actor_item_role_actor_uuid: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleActorUuidType
+            actor_item_role_item_uuid: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleItemUuidType
+            actor_item_role_role: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleRoleType
+            actor_item_role_version: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleVersionType
+            actor_item_role_created_at: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleCreatedAtType
+            actor_item_role_updated_at: Src\Actor\Infrastructure\Persistence\Doctrine\Type\ActorItemRoleUpdatedAtType
+            item_id: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemIdType
+            item_uuid: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemUuidType
+            item_name: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemNameType
+            item_description: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemDescriptionType
+            item_status: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemStatusType
+            item_type: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemTypeType
+            item_version: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemVersionType
+            item_created_at: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemCreatedAtType
+            item_updated_at: Src\Item\Infrastructure\Persistence\Doctrine\Type\ItemUpdatedAtType
+            collection_id: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionIdType
+            collection_uuid: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionUuidType
+            collection_name: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionNameType
+            collection_description: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionDescriptionType
+            collection_item_uuids: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionItemUuidsType
+            collection_version: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionVersionType
+            collection_created_at: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionCreatedAtType
+            collection_updated_at: Src\Collection\Infrastructure\Persistence\Doctrine\Type\CollectionUpdatedAtType
+
+    orm:
+        validate_xml_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore
+        auto_mapping: false
+        mappings:
+            Actor:
+                type: xml
+                dir: '%kernel.project_dir%/src/Actor/Infrastructure/Persistence/Doctrine/Mapping'
+                prefix: 'Src\Actor\Domain\Aggregate'
+                is_bundle: false
+            Item:
+                type: xml
+                dir: '%kernel.project_dir%/src/Item/Infrastructure/Persistence/Doctrine/Mapping'
+                prefix: 'Src\Item\Domain\Aggregate'
+                is_bundle: false
+            Collection:
+                type: xml
+                dir: '%kernel.project_dir%/src/Collection/Infrastructure/Persistence/Doctrine/Mapping'
+                prefix: 'Src\Collection\Domain\Aggregate'
+                is_bundle: false
+
+when@test:
+    doctrine:
+        dbal:
+            # "TEST_TOKEN" is typically set by ParaTest
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                type: pool
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                type: pool
+                pool: doctrine.result_cache_pool
+
+    framework:
+        cache:
+            pools:
+                doctrine.result_cache_pool:
+                    adapter: cache.app
+                doctrine.system_cache_pool:
+                    adapter: cache.system

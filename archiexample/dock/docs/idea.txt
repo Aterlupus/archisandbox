@@ -1,0 +1,92 @@
+DOCK is the yard book, not the truck.
+
+Four different kinds of thing, on purpose. A Warehouse is a place with finite slots.
+A Pallet is a unit of freight that occupies a slot until it leaves. A Manifest is a
+document that claims pallets for a trip. A Carrier is the organisation that takes
+that trip. None of these is a renamed version of the others.
+
+The usual mix-up: treating a Manifest like a box that contains pallets. It does not.
+Listing a pallet on a manifest does not move it. Departure does. Until then the pallet
+is still in the warehouse, still occupying a slot, still scannable by the forklift.
+
+Warehouse
+ - name
+ - description
+ - status [open, closed]
+ - slotCapacity (how many pallets it can hold at once)
+ - occupiedSlots (derived from pallets currently stored there; not a free-hand field)
+
+Closed means "accept no new pallets". Existing ones may still leave. You do not delete
+a warehouse that still has stored pallets.
+
+Pallet
+ - name / label (what the yard calls it; often a barcode)
+ - description
+ - status [stored, in_transit, departed, quarantined]
+ - warehouse (at most one, and only while stored)
+ - lastScannedAt
+
+A pallet is in at most one warehouse at a time. in_transit means it is nowhere in this
+system: the slot is free, the warehouse link is cleared. departed is the quiet end state
+after the trip is done. quarantined is "we have not seen this thing recently and will not
+ship it until someone looks".
+
+Manifest
+ - name / reference
+ - description
+ - status [draft, sealed, departed, closed]
+ - carrier
+ - pallets [unique list]
+
+draft: office is still adding and removing pallets.
+sealed: the list is frozen; the truck is not gone yet. Pallets are still in the warehouse.
+departed: the truck left. That is the moment occupancy frees and pallets become in_transit.
+closed: every pallet on that trip has reached departed. A cleanup state, not a movement.
+
+A pallet may sit on at most one non-closed manifest. Two open manifests claiming the same
+pallet is a double-booked haul. After close, the pallet may appear on a later manifest.
+
+Carrier
+ - name
+ - description
+ - type [company, contractor]
+ - status [active, inactive]
+
+Carriers do not own pallets. They own the obligation on a manifest. Inactive carriers
+take no new manifests. You do not delete a carrier that still has a draft, sealed, or
+departed manifest.
+
+Relations, in one picture:
+
+  Pallet --stored-in--> Warehouse
+  Manifest --lists--> Pallet
+  Manifest --hauled-by--> Carrier
+
+Search is a yard question, not a catalog one. The useful lookup is pallets, filtered by
+warehouse, by manifest, and by status. "What is in bay 3 and not on a truck yet."
+"What was on manifest M and is still stored." That is the search endpoint.
+
+Two jobs the humans will not remember to do by hand:
+
+  1. Close manifests whose pallets are all departed.
+  2. Quarantine pallets with no scan for N hours.
+
+The first is bookkeeping. The second is distrust: silence is not the same as damage, but
+the yard treats unknown location as unsafe to ship. A quarantined pallet cannot be added
+to a manifest and cannot depart.
+
+The interesting event is ManifestDeparted. On that, listed pallets go in_transit and their
+warehouse slots free. Nothing else should pretend to "leave the building". Adding a pallet
+to a manifest must not decrement occupancy. Deleting a pallet must not be how you free a
+slot (and you should not delete a pallet that is on an open manifest anyway).
+
+Guarded deletes, the short list:
+ - warehouse with stored pallets: no
+ - pallet on a draft/sealed/departed manifest: no
+ - sealed or departed manifest: no (the list is history)
+ - carrier with a live manifest: no
+
+All four beings have identity (id + uuid), created/updated timestamps, and a version for
+optimistic concurrency. The dock is a crowded place: a scan, a clerk editing a manifest,
+and a departure can hit the same pallet in the same second. Last write wins is how freight
+vanishes from the book while it is still on the floor.

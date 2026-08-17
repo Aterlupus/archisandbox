@@ -1,0 +1,48 @@
+---
+description: Mutable domain aggregate root conventions
+globs: src/*/Domain/Aggregate/*.php,src/*/Domain/Aggregate/*/*.php
+alwaysApply: false
+---
+# aggregate
+
+PATH: src/{Module}/Domain/Aggregate/{Module}.php | src/{Module}/Domain/Aggregate/{Name}/{Name}.php
+NAMESPACE: Src\{Module}\Domain\Aggregate
+NAME: {Module} | {Name}
+KIND: class
+EXTENDS: AbstractAggregateArrayObject
+IMPLEMENTS: AggregateEntityInterface
+FINAL: no
+READONLY: no
+
+DO.1: apply only when the type is an aggregate root (`AbstractAggregateArrayObject` / `AggregateEntityInterface`); field VOs → aggregatevo
+DO.2: fields = typed aggregate VOs only — → aggregatevo
+DO.3: mutate in place on `update`/`amend*`/`add*`/`remove*`/`bump*`; return `$this`
+DO.4: keep `create` + `createFromPrimitives` factories for domain/tests
+DO.5: expose state only via getters returning VOs
+DO.6: map persistence via XML + DBAL types — → ormmapping / doctrinetype
+
+DONT.1: `readonly` properties on mutable aggregate state
+DONT.2: return a new instance from mutators (breaks Doctrine identity)
+DONT.3: import Doctrine/ORM/DBAL or Infrastructure
+DONT.4: put scalar columns as raw `string`/`int` properties
+DONT.5: treat Shared VO abstracts / `*ValueObject` subclasses as roots — → aggregatevo
+
+EX.1:
+```php
+class Actor extends AbstractAggregateArrayObject implements AggregateEntityInterface
+{
+    public function __construct(
+        private ActorId $id,
+        private ActorUuid $uuid,
+        private ActorName $name,
+        private ActorVersion $version,
+    ) {}
+
+    public function update(ActorName $name): self
+    {
+        $this->name = $name;
+        $this->version = $this->version->increment();
+        return $this;
+    }
+}
+```

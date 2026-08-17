@@ -1,0 +1,33 @@
+---
+description: Fixture Context — immutable scenario snapshot
+globs: tests/Api/**/Arrange/Fixture/Context/*Context.php
+alwaysApply: false
+---
+# context
+
+PATH: tests/Api/{Module}/Arrange/Fixture/Context/{Name}Context.php
+NAMESPACE: App\Tests\Api\{Module}\Arrange\Fixture\Context
+NAME: {Name}Context
+KIND: class
+IMPLEMENTS: ContextInterface
+FINAL: yes
+READONLY: yes
+
+DO.1: one Context per Fixture; name `{Name}Fixture` → `{Name}Context`
+DO.2: constructor-promoted `public readonly` typed props only
+DO.3: include all entities/scalars tests need from the scenario
+DO.4: created inside Fixture `build()` only
+
+DONT.1: methods beyond constructor
+DONT.2: mutation|persistence|HTTP payloads|assertions
+DONT.3: instantiate in tests — use `(new XFixture())->build()->getContext()`
+
+EX.1:
+```php
+final readonly class StoredActorContext implements ContextInterface
+{
+    public function __construct(
+        public Actor $actor,
+    ) {}
+}
+```

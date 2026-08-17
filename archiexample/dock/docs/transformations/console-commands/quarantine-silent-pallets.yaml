@@ -1,0 +1,23 @@
+kind: consoleCommand
+schema: console-command
+name: QuarantineSilentPallets
+summary: Quarantines stored pallets that have not been scanned for the given number of hours.
+command: dock:quarantine-silent-pallets
+input:
+  required: []
+  properties:
+    hours:
+      type: int
+result:
+  onSuccess: Prints how many pallets were quarantined and exits 0.
+  onFailure: Prints the error and exits non-zero. Already quarantined pallets are left unchanged.
+emitsEvents:
+  - PalletQuarantined
+constraints:
+  - rule: Hours defaults to 24 when omitted and must be greater than 0.
+  - rule: Only pallets with status stored are candidates.
+  - rule: Silence is measured from lastScannedAt.
+  - rule: Status becomes quarantined. WarehouseUuid is unchanged.
+  - rule: Quarantine does not change warehouse occupiedSlots.
+  - rule: In_transit and departed pallets are never quarantined.
+j

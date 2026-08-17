@@ -1,0 +1,42 @@
+kind: endpoint
+schema: endpoint
+name: SealManifest
+summary: Freezes the pallet list. The truck has not left. Pallets stay in the warehouse.
+method: PATCH
+path: /api/v1/dock/manifests/{uuid}/seal
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+      - status
+      - palletUuids
+      - version
+      - updatedAt
+    properties:
+      uuid:
+        type: string
+      status:
+        type: string
+      palletUuids:
+        type: array
+      version:
+        type: int
+      updatedAt:
+        type: DateTime|null
+emitsEvents:
+  - ManifestSealed
+constraints:
+  - rule: Version must match the current manifest version.
+  - rule: Manifest status must be draft.
+  - rule: Manifest must list at least one pallet.
+  - rule: Status becomes sealed.
+  - rule: Sealing does not move pallets or change warehouse occupancy.

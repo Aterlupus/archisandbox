@@ -1,0 +1,29 @@
+kind: endpoint
+schema: endpoint
+name: DeletePallet
+summary: Deletes a departed pallet that is not on a live manifest. Delete is not how a slot is freed.
+method: DELETE
+path: /api/v1/dock/pallets/{uuid}
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+    properties:
+      uuid:
+        type: string
+emitsEvents:
+  - PalletDeleted
+constraints:
+  - rule: Version must match the current pallet version.
+  - rule: Pallet status must be departed.
+  - rule: Pallet must not be listed on any manifest with status draft, sealed, or departed.
+  - rule: Deleting a pallet must not change any warehouse occupiedSlots.

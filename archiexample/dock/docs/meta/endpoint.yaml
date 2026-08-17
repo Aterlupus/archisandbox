@@ -1,0 +1,72 @@
+title: Endpoint
+description: >
+  Synchronous HTTP entrypoint into this system. Documents method, path, request
+  contract, response contract, and behavioral constraints. Use for probes and
+  any public HTTP API. Do not use for CLI commands, in-process CQRS handlers, or
+  work deferred onto a queue — those are other doc kinds (or not documented as
+  endpoints).
+type: object
+required:
+  - kind
+  - name
+  - summary
+  - method
+  - path
+  - request
+  - response
+  - constraints
+properties:
+  kind:
+    type: string
+  name:
+    type: string
+  summary:
+    type: string
+  method:
+    type: string
+  path:
+    type: string
+  auth:
+    type: string
+  request:
+    type: object
+    required:
+      - contentType
+      - required
+      - properties
+    properties:
+      contentType:
+        type: string
+      required:
+        type: array
+        items:
+          type: string
+      properties:
+        type: object
+  response:
+    type: object
+    required:
+      - status
+      - body
+    properties:
+      status:
+        type: integer
+      body:
+        type: object
+  emitsEvents:
+    type: array
+    items:
+      type: string
+  triggersJobs:
+    type: array
+    items:
+      type: string
+  constraints:
+    type: array
+    items:
+      type: object
+      required:
+        - rule
+      properties:
+        rule:
+          type: string

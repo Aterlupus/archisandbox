@@ -1,0 +1,60 @@
+kind: endpoint
+schema: endpoint
+name: CreatePallet
+summary: Receives a pallet into a warehouse. Status is stored. Occupies one slot.
+method: POST
+path: /api/v1/dock/pallets
+auth: required
+request:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - warehouseUuid
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    warehouseUuid:
+      type: string
+response:
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - status
+      - warehouseUuid
+      - lastScannedAt
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      status:
+        type: string
+      warehouseUuid:
+        type: string
+      lastScannedAt:
+        type: DateTime|null
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - PalletCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Warehouse must exist.
+  - rule: Warehouse status must be open.
+  - rule: Warehouse occupiedSlots must be less than slotCapacity.
+  - rule: Pallet status is stored and is not accepted as input.
+  - rule: LastScannedAt is set to now on create.
+  - rule: Warehouse occupiedSlots is incremented by 1.
+  - rule: Creating a pallet does not list it on any manifest.

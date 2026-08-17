@@ -1,0 +1,55 @@
+kind: endpoint
+schema: endpoint
+name: CreateCarrier
+summary: Creates a carrier that can be assigned to manifests.
+method: POST
+path: /api/v1/dock/carriers
+auth: required
+request:
+  contentType: application/json
+  required:
+    - name
+    - description
+    - type
+    - status
+  properties:
+    name:
+      type: string
+    description:
+      type: string
+    type:
+      type: string
+    status:
+      type: string
+response:
+  status: 201
+  body:
+    required:
+      - uuid
+      - name
+      - description
+      - type
+      - status
+      - version
+      - createdAt
+    properties:
+      uuid:
+        type: string
+      name:
+        type: string
+      description:
+        type: string
+      type:
+        type: string
+      status:
+        type: string
+      version:
+        type: int
+      createdAt:
+        type: DateTime
+emitsEvents:
+  - CarrierCreated
+constraints:
+  - rule: Name cannot be empty.
+  - rule: Type must be one of company, contractor.
+  - rule: Status must be one of active, inactive.

@@ -1,0 +1,29 @@
+kind: endpoint
+schema: endpoint
+name: DeleteManifest
+summary: Deletes a draft manifest. Listed pallets stay in the warehouse and become free to claim again.
+method: DELETE
+path: /api/v1/dock/manifests/{uuid}
+auth: required
+request:
+  contentType: application/json
+  required:
+    - version
+  properties:
+    version:
+      type: int
+response:
+  status: 200
+  body:
+    required:
+      - uuid
+    properties:
+      uuid:
+        type: string
+emitsEvents:
+  - ManifestDeleted
+constraints:
+  - rule: Version must match the current manifest version.
+  - rule: Manifest status must be draft.
+  - rule: Sealed, departed, and closed manifests cannot be deleted.
+  - rule: Deleting a manifest does not change pallet status, warehouseUuid, or occupiedSlots.
