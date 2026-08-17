@@ -1,0 +1,98 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(id)",
+      "Shell(ls)",
+      "Shell(find)",
+      "Shell(head)",
+      "Shell(echo)",
+      "Shell(sort)",
+      "Shell(wc)",
+      "Shell(rg)",
+      "Shell(sed)",
+      "Shell(read)",
+      "Shell(cd)",
+      "Shell(mkdir)",
+      "Shell(git mv)",
+      "Shell(true)",
+      "Shell(git status)",
+      "Shell(basename)",
+      "Shell(make)",
+      "Shell(tail)",
+      "WebSearch(deptrac.yaml directory collector bool must_not layer configuration 2.0)",
+      "Shell(rmdir)",
+      "Shell(docker compose)",
+      "Shell(uniq)",
+      "Shell(cat)",
+      "Shell(git log)",
+      "Shell(git show)",
+      "Shell(awk)",
+      "Shell(grep)",
+      "Shell(file)",
+      "Shell(printf)",
+      "Shell(git diff)",
+      "Write(/home/arczi/Projects/archisandbox/archiexample/aci/scripts/_tmp_uncovered.py)",
+      "Shell(test)",
+      "Shell(diff)",
+      "WebFetch(cursor.com)",
+      "Shell(git ls-files)",
+      "Shell(tr)",
+      "Shell(strings)",
+      "Shell(dirname)",
+      "Shell(readlink)",
+      "Shell(sleep)"
+    ],
+    "deny": []
+  },
+  "version": 1,
+  "editor": {
+    "vimMode": false
+  },
+  "display": {
+    "showLineNumbers": false,
+    "showThinkingBlocks": false,
+    "showStatusIndicators": false,
+    "showStatusLineRunningTime": false,
+    "zenMode": true
+  },
+  "notifications": true,
+  "hints": true,
+  "modelSlashCommands": true,
+  "rewind": true,
+  "model": {
+    "modelId": "default",
+    "displayModelId": "auto",
+    "displayName": "Auto",
+    "displayNameShort": "Auto",
+    "aliases": [
+      "auto"
+    ],
+    "maxMode": false
+  },
+  "hasChangedDefaultModel": true,
+  "modelParameters": {
+    "default": []
+  },
+  "selectedModel": {
+    "modelId": "default",
+    "parameters": []
+  },
+  "modelSelectionHistory": [
+    "default"
+  ],
+  "privacyCache": {
+    "ghostMode": true,
+    "privacyMode": 2,
+    "updatedAt": 1786718809349
+  },
+  "authInfo": {
+    "email": "artsie122@gmail.com",
+    "displayName": "Artur Siedlecki",
+    "userId": 182551165,
+    "authId": "google-oauth2|user_01JQFDDHC4VNK2PFY6ZDS31PYV"
+  },
+  "network": {
+    "useHttp1ForAgent": false
+  },
+  "autoAcceptWebSearch": false
+}
