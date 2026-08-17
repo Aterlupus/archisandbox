@@ -8,10 +8,13 @@ LOC: archiexample/aci | all php|composer|bin/console|phpunit invocations
 
 DO.1: never run `php`|`composer`|`bin/console` on the host
 DO.2: prefer Make targets when present (`make phpunit`, `make phpunit-api`, `make bash`)
-DO.3: otherwise `docker compose exec -T php <command>` from `archiexample/aci` (omit `-T` only if TTY required)
+DO.3: otherwise `docker compose exec -u dev -T php <command>` from `archiexample/aci` (omit `-T` only if TTY required)
+DO.4: container user `dev` = host UID:GID via entrypoint; root shell only via `make bash-root`
 
 DONT.1: assume host PHP exists
 DONT.2: use foreign compose filenames (e.g. docker-compose.arm64_dev.yml) for this project
+DONT.3: `docker compose exec -u root php` except `make bash-root`
+DONT.4: `docker compose exec php` without `-u dev` (defaults to root)
 
 EX.1:
 ```
@@ -21,6 +24,6 @@ composer install
 
 # good
 make phpunit-api
-docker compose exec -T php composer install
-docker compose exec -T php bin/console lint:container
+docker compose exec -u dev -T php composer install
+docker compose exec -u dev -T php bin/console lint:container
 ```
