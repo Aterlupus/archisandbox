@@ -19,7 +19,7 @@ DO.4: adapter resolves handler via `!tagged_locator aci.query_handler` key = `{Q
 
 DONT.1: mutate state inside the bus
 DONT.2: Controllers casting without knowing the QueryHandler return type
-DONT.3: new ACI wiring to Illuminate `QueryBus` / `AbstractBus` — use `SymfonyQueryBus`
+DONT.3: alternate QueryBus adapters — ACI uses `SymfonyQueryBus` only
 DONT.4: iterate tagged handlers on each dispatch to find a match
 
 EX.1:

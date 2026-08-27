@@ -18,7 +18,7 @@ DO.4: load/save/delete via repository; mutate via aggregate methods — → aggr
 DO.5: throw Shared not-found / version / integrity exceptions — → exception
 DO.6: return aggregate, aggregate VO, or void as the domain outcome; QueryHandlers map to Application Response — → queryhandler
 
-DONT.1: import Infrastructure, HTTP, Symfony, Illuminate, or Application CQRS types
+DONT.1: import Infrastructure, HTTP, Symfony, or Application CQRS types
 DONT.2: dispatch CommandBus/QueryBus/EventBus
 DONT.3: accept raw scalars when a domain VO exists for that concept
 DONT.4: duplicate Application Command/Query field mapping — → commandhandler / queryhandler

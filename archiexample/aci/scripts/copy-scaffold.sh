@@ -169,10 +169,6 @@ EXCLUDES=(
   '.env.local'
   '.env.*.local'
   '.env.local.php'
-  'src/Shared/Infrastructure/Aws'
-  'src/Shared/Infrastructure/Slack'
-  'src/Shared/Infrastructure/Illuminate'
-  'src/Shared/Infrastructure/Cache'
   # Docs — scaffold consumers write their own
   'README'
   'README.md'

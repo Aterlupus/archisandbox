@@ -6,7 +6,6 @@ Symfony implementation of the ACI bounded context.
 
 - Domain and operation docs: `functiondocs/docs/aci`
 - Layering rules: `structurizr/diagram/class_types_aci.yaml`
-- Docker/shared-kernel reference: `structurizr/reference/theseus-backend`
 
 The implementation follows the operation docs when they differ from entity docs. In particular, `Actor.type` is implemented with `person`, `organization`, and `system`.
 
@@ -79,7 +78,7 @@ Error mapping:
 
 ## Architecture
 
-The active ACI code is split into three domain roots (Theseus-style):
+The active ACI code is split into three domain roots:
 
 - `Src\Item\{Domain,Application,Infrastructure}`
 - `Src\Collection\{Domain,Application,Infrastructure}`
@@ -87,4 +86,4 @@ The active ACI code is split into three domain roots (Theseus-style):
 
 Shared domain exceptions live under `Src\Shared\Domain\Exception`. HTTP uses one invokable controller class per endpoint under each domain's `Infrastructure/Http/Controller`, with shared request/error helpers in `Src\Shared\Infrastructure\Http\JsonApiControllerTrait`.
 
-`src/Shared` and `src/Core` were copied from Theseus for traceability. Symfony service discovery only registers the framework-neutral Shared Domain/Application classes and the Symfony bus replacement, not the copied Laravel/Illuminate infrastructure.
+`src/Shared` and `src/Core` provide shared Domain/Application primitives and Symfony bus adapters. Service discovery registers Shared Domain/Application plus the Symfony command/query buses.

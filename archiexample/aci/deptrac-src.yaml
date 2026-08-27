@@ -49,12 +49,6 @@ deptrac:
           value: '^Psr\\'
         - type: classLike
           value: '^Monolog\\'
-        - type: classLike
-          value: '^Illuminate\\'
-        - type: classLike
-          value: '^Aws\\'
-        - type: classLike
-          value: '^Tymon\\'
 
   ruleset:
     Core:

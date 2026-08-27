@@ -78,7 +78,6 @@ services:
     Src\Shared\Infrastructure\Http\:
         resource: '../src/Shared/Infrastructure/Http/'
         exclude:
-            - '../src/Shared/Infrastructure/Http/Middleware/'
             - '../src/Shared/Infrastructure/Http/JsonHttpBody.php'
 
     Src\Shared\Infrastructure\Bus\SymfonyCommandBus:

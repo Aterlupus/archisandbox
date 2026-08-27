@@ -1,0 +1,26 @@
+---
+description: Run PHP/Composer/Symfony via Docker, not host
+alwaysApply: true
+---
+# docker-php
+
+LOC: archiexample/aci | all php|composer|bin/console|phpunit invocations
+
+DO.1: never run `php`|`composer`|`bin/console` on the host
+DO.2: prefer Make targets when present (`make phpunit`, `make phpunit-api`, `make bash`)
+DO.3: otherwise `docker compose exec -T php <command>` from `archiexample/aci` (omit `-T` only if TTY required)
+
+DONT.1: assume host PHP exists
+DONT.2: use foreign compose filenames (e.g. docker-compose.arm64_dev.yml) for this project
+
+EX.1:
+```
+# bad
+php vendor/bin/phpunit
+composer install
+
+# good
+make phpunit-api
+docker compose exec -T php composer install
+docker compose exec -T php bin/console lint:container
+```

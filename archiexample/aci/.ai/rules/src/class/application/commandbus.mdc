@@ -19,7 +19,7 @@ DO.4: adapter resolves handler via `!tagged_locator aci.command_handler` key = `
 
 DONT.1: `mixed`|typed return on `dispatch`
 DONT.2: expose handler lookup or invoke handlers from Controllers
-DONT.3: new ACI wiring to Illuminate `CommandBus` / `AbstractBus` — use `SymfonyCommandBus`
+DONT.3: alternate CommandBus adapters — ACI uses `SymfonyCommandBus` only
 DONT.4: iterate tagged handlers on each dispatch to find a match
 
 EX.1:
