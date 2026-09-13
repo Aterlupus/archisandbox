@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Item\Application\CreateItem;
 
+use Src\Item\Infrastructure\Http\Request\CreateItemRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class CreateItemCommand implements CommandInterface
@@ -14,6 +15,17 @@ readonly class CreateItemCommand implements CommandInterface
         private string $status,
         private string $type,
     ) {}
+
+    public static function createFromUuidAndRequest(string $uuid, CreateItemRequest $request): self
+    {
+        return new self(
+            $uuid,
+            $request->name,
+            $request->description,
+            $request->status,
+            $request->type,
+        );
+    }
 
     public function getUuid(): string
     {

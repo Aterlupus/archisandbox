@@ -1,5 +1,5 @@
 ---
-description: HTTP Response — readonly DTO to JsonResponse
+description: HTTP Response — flat outbound JSON contract
 globs: src/*/Infrastructure/Http/Response/*Response.php
 alwaysApply: false
 ---
@@ -12,18 +12,18 @@ KIND: class
 FINAL: yes
 READONLY: yes
 
-DO.1: one Response type per endpoint Controller; name matches Controller stem (`DeleteActorController` → `DeleteActorResponse`)
-DO.2: constructor-promoted `public readonly` props only (payload fields)
-DO.3: expose `toJsonResponse(int $status = …): JsonResponse` as the only HTTP mapping API
-DO.4: build from Controller using Request fields and/or QueryBus result (no Symfony `Request` here)
-DO.5: JSON body shape owned here — single place for this endpoint’s success payload
+DO.1: one Response type per endpoint Controller; name matches Controller stem
+DO.2: constructor-promoted `public readonly` props = exact JSON wire fields (no nested Application DTOs)
+DO.3: expose `toJsonResponse(int $status = …): JsonResponse` as `new JsonResponse($this, $status)`
+DO.4: `fromQueryResult(ApplicationResponse): self` when body comes from QueryBus — map dates to formatted strings
+DO.5: OpenAPI success payload is this class via `Model`; add `#[OA\Schema]` when enums/nested/docs need it, else PropertyInfo + optional `#[OA\Property]` — → openapi.DO.3–4
 
-DONT.1: methods beyond constructor + `toJsonResponse` (+ `fromQueryResult` when body comes from QueryBus)
+DONT.1: methods beyond constructor + `toJsonResponse` (+ `fromQueryResult` when needed)
 DONT.2: dispatch buses, call handlers, touch repositories/domain
 DONT.3: mutate after construction
 DONT.4: encode error/exception mapping here — keep on shared HTTP error boundary
 DONT.5: share one Response class across multiple endpoints
-DONT.6: `fromCommandResult` — Commands return void → commandbus.DO.1
+DONT.6: wrap Application Response as a single public property
 
 EX.1:
 ```php
@@ -33,7 +33,7 @@ final readonly class DeleteActorResponse
 
     public function toJsonResponse(int $status = 200): JsonResponse
     {
-        return new JsonResponse(['uuid' => $this->uuid], $status);
+        return new JsonResponse($this, $status);
     }
 }
 ```

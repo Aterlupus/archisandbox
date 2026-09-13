@@ -22,10 +22,20 @@ deptrac:
         - type: classLike
           value: '^Src\\[^\\]+\\Application\\'
 
-    - name: Infrastructure
+    - name: HttpRequest
       collectors:
         - type: classLike
-          value: '^Src\\[^\\]+\\Infrastructure\\'
+          value: '^Src\\[^\\]+\\Infrastructure\\Http\\Request\\'
+
+    - name: Infrastructure
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Src\\[^\\]+\\Infrastructure\\'
+          must_not:
+            - type: classLike
+              value: '^Src\\[^\\]+\\Infrastructure\\Http\\Request\\'
 
     # Allowed in every app layer (not treated as Vendor)
     - name: Assert
@@ -38,6 +48,13 @@ deptrac:
       collectors:
         - type: classLike
           value: '^Ramsey\\'
+
+    - name: OpenApi
+      collectors:
+        - type: classLike
+          value: '^OpenApi\\'
+        - type: classLike
+          value: '^Nelmio\\'
 
     - name: Vendor
       collectors:
@@ -64,6 +81,7 @@ deptrac:
       - Core
       - Assert
       - Ramsey
+      - HttpRequest
 
     Infrastructure:
       - Application
@@ -72,6 +90,12 @@ deptrac:
       - Vendor
       - Assert
       - Ramsey
+      - OpenApi
+      - HttpRequest
+
+    HttpRequest:
+      - Domain
+      - OpenApi
 
     Assert: []
 

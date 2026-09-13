@@ -80,6 +80,10 @@ services:
         exclude:
             - '../src/Shared/Infrastructure/Http/JsonHttpBody.php'
 
+    Src\Shared\Infrastructure\Http\OpenApi\ExplicitOpenApiSchemaModelDescriber:
+        tags:
+            - { name: nelmio_api_doc.model_describer, priority: 500 }
+
     Src\Shared\Infrastructure\Bus\SymfonyCommandBus:
         arguments:
             $handlers: !tagged_locator aci.command_handler

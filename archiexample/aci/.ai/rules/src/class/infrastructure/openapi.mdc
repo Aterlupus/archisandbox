@@ -1,0 +1,22 @@
+---
+description: OpenAPI attributes on HTTP controllers and request/response DTOs
+globs: src/*/Infrastructure/Http/**/*.php
+alwaysApply: false
+---
+# openapi
+
+LOC: src/{Module}/Infrastructure/Http/** | OpenAPI via NelmioApiDocBundle
+
+DO.1: every HTTP Controller `__invoke` has matching `#[OA\Post|Patch|Put|Delete|Get]` with operationId, tags, responses
+DO.2: request bodies via `#[MapRequestPayload]`; Nelmio infers scalar types/required — do not repeat requestBody on the operation
+DO.3: add Request/Response `#[OA\Schema]` only for enums, nested shapes, or docs PropertyInfo cannot infer; optional `#[OA\Property(format|example|…)]` on props for enrichment
+DO.4: success payloads use `new Model(type: {Name}Response::class)` on HTTP Response DTOs
+DO.5: path params are `__invoke` primitives; route metadata documents them (optional OA\Parameter only for format/description)
+DO.6: reuse `#/components/responses/{NotFound|Conflict|UnprocessableEntity}` for shared errors
+DO.7: after endpoint contract changes run `make openapi-dump`; keep `docs/openapi.json` committed
+
+DONT.1: hand-maintained OpenAPI YAML paths that duplicate controllers
+DONT.2: omit OA attrs on new/changed endpoints
+DONT.3: put path-only fields into Request Schema / Request DTO
+DONT.4: Model Application Response types for HTTP docs — document Infrastructure Http Response
+DONT.5: redundant `#[OA\Schema]` on scalar-only body DTOs when types/required are already on the constructor

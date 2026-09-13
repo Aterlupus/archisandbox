@@ -3,9 +3,27 @@ declare(strict_types=1);
 
 namespace Src\Item\Infrastructure\Http\Request;
 
-use Src\Shared\Infrastructure\Http\JsonHttpBody;
-use Symfony\Component\HttpFoundation\Request;
+use OpenApi\Attributes as OA;
+use Src\Item\Domain\Data\ItemStatusMap;
+use Src\Item\Domain\Data\ItemTypeMap;
 
+#[OA\Schema(
+    required: ['name', 'description', 'status', 'type'],
+    properties: [
+        new OA\Property(property: 'name', type: 'string', example: 'Widget'),
+        new OA\Property(property: 'description', type: 'string', example: 'A sample item'),
+        new OA\Property(
+            property: 'status',
+            type: 'string',
+            enum: [ItemStatusMap::PLANNED, ItemStatusMap::EXISTING, ItemStatusMap::LIQUIDATED],
+        ),
+        new OA\Property(
+            property: 'type',
+            type: 'string',
+            enum: [ItemTypeMap::MATERIAL, ItemTypeMap::VIRTUAL, ItemTypeMap::ABSTRACT],
+        ),
+    ],
+)]
 final readonly class CreateItemRequest
 {
     public function __construct(
@@ -14,16 +32,4 @@ final readonly class CreateItemRequest
         public string $status,
         public string $type,
     ) {}
-
-    public static function fromHttp(Request $request): self
-    {
-        $body = JsonHttpBody::require($request, ['name', 'description', 'status', 'type']);
-
-        return new self(
-            (string) $body['name'],
-            (string) $body['description'],
-            (string) $body['status'],
-            (string) $body['type'],
-        );
-    }
 }

@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Src\Actor\Infrastructure\Http\Controller;
 
+use Nelmio\ApiDocBundle\Attribute\Model;
+use OpenApi\Attributes as OA;
 use Src\Actor\Application\CreateActor\CreateActorCommand;
 use Src\Actor\Application\GetActorByUuid\GetActorByUuidQuery;
 use Src\Actor\Application\Response\ActorResponse;
@@ -12,7 +14,7 @@ use Src\Shared\Application\Bus\CommandBusInterface;
 use Src\Shared\Application\Bus\QueryBusInterface;
 use Src\Shared\Domain\UuidGenerator;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
 use Symfony\Component\Routing\Attribute\Route;
 
 final readonly class CreateActorController
@@ -22,19 +24,26 @@ final readonly class CreateActorController
         private QueryBusInterface $queryBus,
     ) {}
 
+    #[OA\Post(
+        operationId: 'createActor',
+        description: 'Creates a new actor',
+        summary: 'Create actor',
+        tags: ['Actors'],
+        responses: [
+            new OA\Response(
+                response: 201,
+                description: 'Actor created',
+                content: new OA\JsonContent(ref: new Model(type: CreateActorResponse::class)),
+            ),
+            new OA\Response(ref: '#/components/responses/UnprocessableEntity', response: 422),
+        ],
+    )]
     #[Route('/api/v1/aci/actors', methods: ['POST'])]
-    public function __invoke(Request $httpRequest): JsonResponse
+    public function __invoke(#[MapRequestPayload(acceptFormat: 'json')] CreateActorRequest $request): JsonResponse
     {
-        $request = CreateActorRequest::fromHttp($httpRequest);
         $uuid = UuidGenerator::generate();
 
-        $this->commandBus->dispatch(new CreateActorCommand(
-            $uuid,
-            $request->name,
-            $request->description,
-            $request->type,
-            $request->roles,
-        ));
+        $this->commandBus->dispatch(CreateActorCommand::createFromUuidAndRequest($uuid, $request));
 
         /** @var ActorResponse $actor */
         $actor = $this->queryBus->dispatch(new GetActorByUuidQuery($uuid));

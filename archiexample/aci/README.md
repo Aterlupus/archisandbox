@@ -42,6 +42,18 @@ docker compose exec php php bin/console doctrine:migrations:migrate --no-interac
 docker compose exec php php bin/console doctrine:schema:validate
 ```
 
+## API Docs (OpenAPI / Swagger)
+
+Interactive Swagger UI: [http://localhost:8080/api/doc](http://localhost:8080/api/doc)  
+Raw OpenAPI JSON: [http://localhost:8080/api/doc.json](http://localhost:8080/api/doc.json)
+
+Docs are generated from PHP OpenAPI attributes on controllers, request DTOs, and application response DTOs (`nelmio/api-doc-bundle`).
+
+```bash
+make openapi-dump    # refresh docs/openapi.json
+make openapi-check   # fail if committed spec is stale
+```
+
 ## API Routes
 
 All routes are under `/api/v1/aci`.

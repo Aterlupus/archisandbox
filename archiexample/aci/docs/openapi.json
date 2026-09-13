@@ -1,0 +1,1742 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "ACI API",
+        "description": "Actor\u2013Collection\u2013Item bounded context HTTP API.",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/v1/aci/items/{uuid}/status": {
+            "patch": {
+                "tags": [
+                    "Items"
+                ],
+                "summary": "Amend item status",
+                "description": "Amends only the status of an item",
+                "operationId": "amendItemStatus",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AmendItemStatusRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item status amended",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AmendItemStatusResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/items": {
+            "post": {
+                "tags": [
+                    "Items"
+                ],
+                "summary": "Create item",
+                "description": "Creates a new item",
+                "operationId": "createItem",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateItemRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Item created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CreateItemResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/items/{uuid}": {
+            "delete": {
+                "tags": [
+                    "Items"
+                ],
+                "summary": "Delete item",
+                "description": "Deletes an item (optimistic concurrency via version)",
+                "operationId": "deleteItem",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteItemRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteItemResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Items"
+                ],
+                "summary": "Update item",
+                "description": "Updates an existing item (optimistic concurrency via version)",
+                "operationId": "updateItem",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateItemRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateItemResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/collections/{uuid}/items": {
+            "post": {
+                "tags": [
+                    "Collections"
+                ],
+                "summary": "Add item to collection",
+                "description": "Adds an item to a collection",
+                "operationId": "addItemToCollection",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AddItemToCollectionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item added to collection",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AddItemToCollectionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/collections": {
+            "post": {
+                "tags": [
+                    "Collections"
+                ],
+                "summary": "Create collection",
+                "description": "Creates a new collection",
+                "operationId": "createCollection",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateCollectionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Collection created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CreateCollectionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/collections/{uuid}": {
+            "delete": {
+                "tags": [
+                    "Collections"
+                ],
+                "summary": "Delete collection",
+                "description": "Deletes a collection (optimistic concurrency via version)",
+                "operationId": "deleteCollection",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteCollectionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Collection deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteCollectionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Collections"
+                ],
+                "summary": "Update collection",
+                "description": "Updates an existing collection (optimistic concurrency via version)",
+                "operationId": "updateCollection",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateCollectionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Collection updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateCollectionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/collections/{uuid}/items/{itemUuid}": {
+            "delete": {
+                "tags": [
+                    "Collections"
+                ],
+                "summary": "Remove item from collection",
+                "description": "Removes an item from a collection",
+                "operationId": "removeItemFromCollection",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "itemUuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RemoveItemFromCollectionRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Item removed from collection",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RemoveItemFromCollectionResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/actors/{uuid}/roles": {
+            "patch": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Amend actor roles",
+                "description": "Replaces the roles list on an actor",
+                "operationId": "amendActorRoles",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/AmendActorRolesRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Actor roles amended",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/AmendActorRolesResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/actors": {
+            "post": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Create actor",
+                "description": "Creates a new actor",
+                "operationId": "createActor",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/CreateActorRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Actor created",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CreateActorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/actors/{uuid}": {
+            "delete": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Delete actor",
+                "description": "Deletes an actor (optimistic concurrency via version)",
+                "operationId": "deleteActor",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DeleteActorRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Actor deleted",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DeleteActorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Update actor",
+                "description": "Updates an existing actor (optimistic concurrency via version)",
+                "operationId": "updateActor",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/UpdateActorRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Actor updated",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UpdateActorResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        },
+        "/api/v1/aci/actors/{uuid}/items/{itemUuid}/role": {
+            "put": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Set actor\u2013item role",
+                "description": "Sets the role of an actor for a specific item",
+                "operationId": "setActorItemRole",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "itemUuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SetActorItemRoleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Actor\u2013item role set",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/SetActorItemRoleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Actors"
+                ],
+                "summary": "Remove actor\u2013item role",
+                "description": "Removes the role of an actor for a specific item",
+                "operationId": "removeActorItemRole",
+                "parameters": [
+                    {
+                        "name": "uuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "itemUuid",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/RemoveActorItemRoleRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Actor\u2013item role removed",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/RemoveActorItemRoleResponse"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/NotFound"
+                    },
+                    "409": {
+                        "$ref": "#/components/responses/Conflict"
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/UnprocessableEntity"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "Error": {
+                "required": [
+                    "error"
+                ],
+                "properties": {
+                    "error": {
+                        "description": "Human-readable error message (varies by failure)",
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AmendItemStatusRequest": {
+                "required": [
+                    "version",
+                    "status"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "CreateItemRequest": {
+                "required": [
+                    "name",
+                    "description",
+                    "status",
+                    "type"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Widget"
+                    },
+                    "description": {
+                        "type": "string",
+                        "example": "A sample item"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "material",
+                            "virtual",
+                            "abstract"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteItemRequest": {
+                "required": [
+                    "version"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateItemRequest": {
+                "required": [
+                    "version",
+                    "name",
+                    "description",
+                    "status",
+                    "type"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "material",
+                            "virtual",
+                            "abstract"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "AddItemToCollectionRequest": {
+                "required": [
+                    "version",
+                    "itemUuid"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    },
+                    "itemUuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object"
+            },
+            "CreateCollectionRequest": {
+                "required": [
+                    "name",
+                    "description"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteCollectionRequest": {
+                "required": [
+                    "version"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "RemoveItemFromCollectionRequest": {
+                "required": [
+                    "version"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateCollectionRequest": {
+                "required": [
+                    "version",
+                    "name",
+                    "description"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                },
+                "type": "object"
+            },
+            "AmendActorRolesRequest": {
+                "required": [
+                    "version",
+                    "roles"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "CreateActorRequest": {
+                "required": [
+                    "name",
+                    "description",
+                    "type",
+                    "roles"
+                ],
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "example": "Ada Lovelace"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "person",
+                            "organization",
+                            "system"
+                        ]
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteActorRequest": {
+                "required": [
+                    "version"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "RemoveActorItemRoleRequest": {
+                "required": [
+                    "version"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer"
+                    }
+                },
+                "type": "object"
+            },
+            "SetActorItemRoleRequest": {
+                "required": [
+                    "version",
+                    "role"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "owner",
+                            "viewer",
+                            "consumer",
+                            "producer"
+                        ]
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateActorRequest": {
+                "required": [
+                    "version",
+                    "name",
+                    "description",
+                    "type",
+                    "roles"
+                ],
+                "properties": {
+                    "version": {
+                        "type": "integer",
+                        "example": 1
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "person",
+                            "organization",
+                            "system"
+                        ]
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    }
+                },
+                "type": "object"
+            },
+            "AmendItemStatusResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "status",
+                    "type",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "material",
+                            "virtual",
+                            "abstract"
+                        ]
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2026-01-16 12:00:00",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "CreateItemResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "status",
+                    "type",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "material",
+                            "virtual",
+                            "abstract"
+                        ]
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2026-01-16 12:00:00",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteItemResponse": {
+                "required": [
+                    "uuid"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateItemResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "status",
+                    "type",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "planned",
+                            "existing",
+                            "liquidated"
+                        ]
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "material",
+                            "virtual",
+                            "abstract"
+                        ]
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "example": "2026-01-16 12:00:00",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AddItemToCollectionResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "itemUuids",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "itemUuids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "CreateCollectionResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "itemUuids",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "itemUuids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteCollectionResponse": {
+                "required": [
+                    "uuid"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateCollectionResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "itemUuids",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "itemUuids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "RemoveItemFromCollectionResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "itemUuids",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "itemUuids": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "AmendActorRolesResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "type",
+                    "roles",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "person",
+                            "organization",
+                            "system"
+                        ]
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "CreateActorResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "type",
+                    "roles",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "person",
+                            "organization",
+                            "system"
+                        ]
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "DeleteActorResponse": {
+                "required": [
+                    "uuid"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object"
+            },
+            "UpdateActorResponse": {
+                "required": [
+                    "uuid",
+                    "name",
+                    "description",
+                    "type",
+                    "roles",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "name": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "person",
+                            "organization",
+                            "system"
+                        ]
+                    },
+                    "roles": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "owner",
+                                "viewer",
+                                "consumer",
+                                "producer"
+                            ]
+                        }
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "SetActorItemRoleResponse": {
+                "required": [
+                    "uuid",
+                    "actorUuid",
+                    "itemUuid",
+                    "role",
+                    "version",
+                    "createdAt"
+                ],
+                "properties": {
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "actorUuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "itemUuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "owner",
+                            "viewer",
+                            "consumer",
+                            "producer"
+                        ]
+                    },
+                    "version": {
+                        "type": "integer"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "example": "2026-01-15 10:30:00"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "type": "object"
+            },
+            "RemoveActorItemRoleResponse": {
+                "required": [
+                    "actorUuid",
+                    "itemUuid"
+                ],
+                "properties": {
+                    "actorUuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    },
+                    "itemUuid": {
+                        "type": "string",
+                        "format": "uuid"
+                    }
+                },
+                "type": "object"
+            }
+        },
+        "responses": {
+            "NotFound": {
+                "description": "Entity not found",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        },
+                        "example": {
+                            "error": "Entity not found."
+                        }
+                    }
+                }
+            },
+            "Conflict": {
+                "description": "Version mismatch or referential integrity conflict",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        },
+                        "example": {
+                            "error": "Version mismatch."
+                        }
+                    }
+                }
+            },
+            "UnprocessableEntity": {
+                "description": "Invalid JSON, missing field, or invalid enum value",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        },
+                        "example": {
+                            "error": "Missing required field \"version\"."
+                        }
+                    }
+                }
+            },
+            "UuidAck": {
+                "description": "Operation succeeded; returns the affected resource UUID",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "required": [
+                                "uuid"
+                            ],
+                            "properties": {
+                                "uuid": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Items",
+            "description": "Item aggregate operations"
+        },
+        {
+            "name": "Collections",
+            "description": "Collection aggregate operations"
+        },
+        {
+            "name": "Actors",
+            "description": "Actor aggregate operations"
+        }
+    ]
+}

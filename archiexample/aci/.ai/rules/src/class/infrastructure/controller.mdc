@@ -13,44 +13,40 @@ FINAL: yes
 
 DO.1: one Controller class = one HTTP endpoint (`#[Route]` on `__invoke` only)
 DO.2: interact with app only via `CommandBusInterface` and/or `QueryBusInterface`
-DO.3: build input via endpoint Request → request.DO.1
-DO.4: return HTTP via endpoint Response → response.DO.1
-DO.5: map Request fields into Command/Query; never pass Symfony `Request` into buses
+DO.3: body via `#[MapRequestPayload(acceptFormat: 'json')] {Name}Request` — → request.DO.3
+DO.4: path params as `__invoke` primitives; dispatch via `{Name}Command::createFrom…($path…, $request)` — → command.DO.6
+DO.5: return HTTP via endpoint Response — → response.DO.1
 DO.6: name `{Verb}{Resource}Controller` matching the endpoint action
+DO.7: document endpoint with OpenAPI attrs — → openapi.DO.1
 
 DONT.1: inject Command/Query handlers, use cases, repositories, or domain services
 DONT.2: multi-route or multi-action controller classes
 DONT.3: parse JSON/body/query/route bags inline — → request
 DONT.4: `new JsonResponse([...])` with ad-hoc arrays — → response
 DONT.5: business rules or persistence in the controller
+DONT.6: inject Symfony `Request` when MapRequestPayload + path args suffice
+DONT.7: unpack Request fields into Command ctor args in the controller — → command.DO.6
 
 EX.1:
 ```php
-final class CreateActorController
+final class AmendActorRolesController
 {
     public function __construct(
         private CommandBusInterface $commandBus,
         private QueryBusInterface $queryBus,
     ) {}
 
-    #[Route('/api/v1/aci/actors', methods: ['POST'])]
-    public function __invoke(Request $httpRequest): JsonResponse
-    {
-        $request = CreateActorRequest::fromHttp($httpRequest);
-        $uuid = UuidGenerator::generate();
-
-        $this->commandBus->dispatch(new CreateActorCommand(
-            $uuid,
-            $request->name,
-            $request->description,
-            $request->type,
-            $request->roles,
-        ));
+    #[Route('/api/v1/aci/actors/{uuid}/roles', methods: ['PATCH'])]
+    public function __invoke(
+        string $uuid,
+        #[MapRequestPayload(acceptFormat: 'json')] AmendActorRolesRequest $request,
+    ): JsonResponse {
+        $this->commandBus->dispatch(AmendActorRolesCommand::createFromUuidAndRequest($uuid, $request));
 
         /** @var ActorResponse $actor */
         $actor = $this->queryBus->dispatch(new GetActorByUuidQuery($uuid));
 
-        return CreateActorResponse::fromQueryResult($actor)->toJsonResponse();
+        return AmendActorRolesResponse::fromQueryResult($actor)->toJsonResponse();
     }
 }
 ```

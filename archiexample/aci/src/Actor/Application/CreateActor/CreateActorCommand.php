@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Actor\Application\CreateActor;
 
+use Src\Actor\Infrastructure\Http\Request\CreateActorRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class CreateActorCommand implements CommandInterface
@@ -17,6 +18,17 @@ readonly class CreateActorCommand implements CommandInterface
         private string $type,
         private array $roles,
     ) {}
+
+    public static function createFromUuidAndRequest(string $uuid, CreateActorRequest $request): self
+    {
+        return new self(
+            $uuid,
+            $request->name,
+            $request->description,
+            $request->type,
+            $request->roles,
+        );
+    }
 
     public function getUuid(): string
     {

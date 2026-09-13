@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Collection\Application\UpdateCollection;
 
+use Src\Collection\Infrastructure\Http\Request\UpdateCollectionRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class UpdateCollectionCommand implements CommandInterface
@@ -13,6 +14,11 @@ readonly class UpdateCollectionCommand implements CommandInterface
         private string $name,
         private string $description,
     ) {}
+
+    public static function createFromUuidAndRequest(string $uuid, UpdateCollectionRequest $request): self
+    {
+        return new self($uuid, $request->version, $request->name, $request->description);
+    }
 
     public function getUuid(): string
     {

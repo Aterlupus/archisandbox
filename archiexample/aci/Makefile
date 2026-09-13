@@ -19,6 +19,7 @@ PHP_EXEC_TTY = $(COMPOSE) exec -u dev $(PHP_SERVICE)
 	phpunit-coverage phpunit-coverage-app _phpunit-coverage \
 	deptrac deptrac-src deptrac-api-tests \
 	rector rector-dry check \
+	openapi-dump openapi-check \
 	python python-bash
 
 ## Show available commands and their descriptions
@@ -142,6 +143,23 @@ rector:
 rector-dry:
 	$(PHP_EXEC) ./vendor/bin/rector process --dry-run
 
+## Dump OpenAPI JSON from code attributes to docs/openapi.json
+openapi-dump:
+	@mkdir -p docs
+	$(PHP_EXEC) php bin/console nelmio:apidoc:dump --format=json > docs/openapi.json
+
+## Fail if docs/openapi.json is out of date vs generated spec
+openapi-check:
+	@mkdir -p docs
+	@$(PHP_EXEC) php bin/console nelmio:apidoc:dump --format=json > docs/openapi.json.tmp
+	@if ! diff -u docs/openapi.json docs/openapi.json.tmp; then \
+		rm -f docs/openapi.json.tmp; \
+		echo "docs/openapi.json is stale — run: make openapi-dump"; \
+		exit 1; \
+	fi
+	@rm -f docs/openapi.json.tmp
+	@echo "docs/openapi.json is up to date"
+
 ## Run all quality checks (OK/FAIL only; full tool output on failure)
 check:
 	@status=0; \
@@ -163,6 +181,7 @@ check:
 		--dry-run --no-progress-bar; \
 	run lint-container $(PHP_EXEC) php bin/console lint:container; \
 	run lint-yaml $(PHP_EXEC) php bin/console lint:yaml config --parse-tags; \
+	run openapi-check $(MAKE) --no-print-directory -s openapi-check; \
 	$(MAKE) --no-print-directory -s phpunit-init >/dev/null 2>&1; \
 	run phpunit $(PHP_EXEC) ./vendor/bin/phpunit --no-progress; \
 	if [ $$status -eq 0 ]; then \

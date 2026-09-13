@@ -17,29 +17,28 @@ DO.2: constructor-promoted private typed fields + getters (or public readonly pr
 DO.3: carry identity/input only — scalars, arrays of scalars; no entities, repositories, Symfony types
 DO.4: create commands include caller-supplied `uuid` so Controllers can query after dispatch
 DO.5: pair 1:1 with `{Name}CommandHandler` in the same directory
+DO.6: expose `createFrom{PathArgs}AndRequest` packing matching `{Name}Request` + path primitives — Controller dispatches the factory result
 
 DONT.1: return values, factories that load state, or business rules
 DONT.2: share one Command across multiple handlers
-DONT.3: put HTTP parsing here — → request
+DONT.3: parse HTTP/JSON here — accept already-mapped `{Name}Request` only in `createFrom…`
 
 EX.1:
 ```php
-readonly class CreateActorCommand implements CommandInterface
+readonly class AmendActorRolesCommand implements CommandInterface
 {
     /**
      * @param string[] $roles
      */
     public function __construct(
         private string $uuid,
-        private string $name,
-        private string $description,
-        private string $type,
+        private int $version,
         private array $roles,
     ) {}
 
-    public function getUuid(): string
+    public static function createFromUuidAndRequest(string $uuid, AmendActorRolesRequest $request): self
     {
-        return $this->uuid;
+        return new self($uuid, $request->version, $request->roles);
     }
 }
 ```

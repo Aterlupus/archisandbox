@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Item\Application\AmendItemStatus;
 
+use Src\Item\Infrastructure\Http\Request\AmendItemStatusRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class AmendItemStatusCommand implements CommandInterface
@@ -12,6 +13,11 @@ readonly class AmendItemStatusCommand implements CommandInterface
         private int $version,
         private string $status,
     ) {}
+
+    public static function createFromUuidAndRequest(string $uuid, AmendItemStatusRequest $request): self
+    {
+        return new self($uuid, $request->version, $request->status);
+    }
 
     public function getUuid(): string
     {

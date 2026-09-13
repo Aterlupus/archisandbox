@@ -3,9 +3,30 @@ declare(strict_types=1);
 
 namespace Src\Actor\Infrastructure\Http\Request;
 
-use Src\Shared\Infrastructure\Http\JsonHttpBody;
-use Symfony\Component\HttpFoundation\Request;
+use OpenApi\Attributes as OA;
+use Src\Actor\Domain\Data\ActorRoleMap;
+use Src\Actor\Domain\Data\ActorTypeMap;
 
+#[OA\Schema(
+    required: ['name', 'description', 'type', 'roles'],
+    properties: [
+        new OA\Property(property: 'name', type: 'string', example: 'Ada Lovelace'),
+        new OA\Property(property: 'description', type: 'string'),
+        new OA\Property(
+            property: 'type',
+            type: 'string',
+            enum: [ActorTypeMap::PERSON, ActorTypeMap::ORGANIZATION, ActorTypeMap::SYSTEM],
+        ),
+        new OA\Property(
+            property: 'roles',
+            type: 'array',
+            items: new OA\Items(
+                type: 'string',
+                enum: [ActorRoleMap::OWNER, ActorRoleMap::VIEWER, ActorRoleMap::CONSUMER, ActorRoleMap::PRODUCER],
+            ),
+        ),
+    ],
+)]
 final readonly class CreateActorRequest
 {
     /**
@@ -17,16 +38,4 @@ final readonly class CreateActorRequest
         public string $type,
         public array $roles,
     ) {}
-
-    public static function fromHttp(Request $request): self
-    {
-        $body = JsonHttpBody::require($request, ['name', 'description', 'type', 'roles']);
-
-        return new self(
-            (string) $body['name'],
-            (string) $body['description'],
-            (string) $body['type'],
-            JsonHttpBody::requireArrayField($body, 'roles'),
-        );
-    }
 }

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Actor\Application\AmendActorRoles;
 
+use Src\Actor\Infrastructure\Http\Request\AmendActorRolesRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class AmendActorRolesCommand implements CommandInterface
@@ -15,6 +16,11 @@ readonly class AmendActorRolesCommand implements CommandInterface
         private int $version,
         private array $roles,
     ) {}
+
+    public static function createFromUuidAndRequest(string $uuid, AmendActorRolesRequest $request): self
+    {
+        return new self($uuid, $request->version, $request->roles);
+    }
 
     public function getUuid(): string
     {

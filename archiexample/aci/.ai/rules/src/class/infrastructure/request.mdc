@@ -1,5 +1,5 @@
 ---
-description: HTTP Request — readonly DTO from Symfony Request
+description: HTTP Request — readonly body DTO for MapRequestPayload
 globs: src/*/Infrastructure/Http/Request/*Request.php
 alwaysApply: false
 ---
@@ -13,33 +13,24 @@ FINAL: yes
 READONLY: yes
 
 DO.1: one Request type per endpoint Controller; name matches Controller stem (`DeleteActorController` → `DeleteActorRequest`)
-DO.2: constructor-promoted `public readonly` props only (typed scalars/arrays/VOs)
-DO.3: construct only via `fromHttp(Request $request, …route args): self` (or equally named static factory)
-DO.4: read body/query/headers/route params inside `fromHttp`; expose flat typed fields to the Controller
-DO.5: keep HTTP-transport concerns here (JSON decode, missing-field checks as transport validation)
+DO.2: constructor-promoted `public readonly` props only — JSON body fields (typed scalars/arrays)
+DO.3: inject via `#[MapRequestPayload(acceptFormat: 'json')]` on Controller `__invoke` — no `fromHttp`
+DO.4: path params stay as Controller `__invoke` primitives — not on this DTO
+DO.5: scalar-only bodies need no `#[OA\Schema]` — Nelmio infers from ctor types; add Schema/Property for enums, format, examples — → openapi.DO.2–3
 
-DONT.1: methods beyond constructor + `fromHttp` (+ trivial getters if not promoted)
+DONT.1: methods beyond the constructor
 DONT.2: dispatch buses, call handlers, touch repositories/domain
 DONT.3: mutate after construction
 DONT.4: share one Request class across multiple endpoints
+DONT.5: Symfony HttpFoundation `Request` or `JsonHttpBody` here
+DONT.6: path-only fields (`uuid`, `itemUuid` from route)
 
 EX.1:
 ```php
 final readonly class DeleteActorRequest
 {
     public function __construct(
-        public string $uuid,
         public int $version,
     ) {}
-
-    public static function fromHttp(Request $request, string $uuid): self
-    {
-        $body = json_decode($request->getContent() ?: '{}', true);
-        if (!is_array($body) || !array_key_exists('version', $body)) {
-            throw new DomainValidationException('Missing required field "version".');
-        }
-
-        return new self($uuid, (int) $body['version']);
-    }
 }
 ```

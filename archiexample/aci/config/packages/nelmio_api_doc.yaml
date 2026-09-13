@@ -1,0 +1,61 @@
+nelmio_api_doc:
+    documentation:
+        info:
+            title: ACI API
+            description: Actor–Collection–Item bounded context HTTP API.
+            version: 1.0.0
+        tags:
+            - name: Items
+              description: Item aggregate operations
+            - name: Collections
+              description: Collection aggregate operations
+            - name: Actors
+              description: Actor aggregate operations
+        components:
+            schemas:
+                Error:
+                    type: object
+                    required: [error]
+                    properties:
+                        error:
+                            type: string
+                            description: Human-readable error message (varies by failure)
+            responses:
+                NotFound:
+                    description: Entity not found
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                            example:
+                                error: Entity not found.
+                Conflict:
+                    description: Version mismatch or referential integrity conflict
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                            example:
+                                error: Version mismatch.
+                UnprocessableEntity:
+                    description: Invalid JSON, missing field, or invalid enum value
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Error'
+                            example:
+                                error: 'Missing required field "version".'
+                UuidAck:
+                    description: Operation succeeded; returns the affected resource UUID
+                    content:
+                        application/json:
+                            schema:
+                                type: object
+                                required: [uuid]
+                                properties:
+                                    uuid:
+                                        type: string
+                                        format: uuid
+    areas:
+        path_patterns:
+            - ^/api/v1/aci

@@ -11,6 +11,7 @@ use Src\Shared\Domain\UseCase\Exception\EntityNotFoundByUuidException;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpKernel\Event\ExceptionEvent;
+use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 final class JsonApiExceptionSubscriber implements EventSubscriberInterface
@@ -27,6 +28,10 @@ final class JsonApiExceptionSubscriber implements EventSubscriberInterface
         }
 
         $exception = $event->getThrowable();
+        $mapped = MapRequestPayloadErrorMapper::toDomainValidation($exception, $event->getRequest());
+        if (null !== $mapped) {
+            $exception = $mapped;
+        }
 
         $response = match (true) {
             $exception instanceof EntityNotFoundByUuidException => new JsonResponse(
@@ -41,6 +46,10 @@ final class JsonApiExceptionSubscriber implements EventSubscriberInterface
             $exception instanceof DomainValidationException,
             $exception instanceof InvalidArgumentException => new JsonResponse(
                 ['error' => $exception->getMessage()],
+                422,
+            ),
+            $exception instanceof HttpExceptionInterface && 422 === $exception->getStatusCode() => new JsonResponse(
+                ['error' => $exception->getMessage() !== '' ? $exception->getMessage() : 'Invalid request payload.'],
                 422,
             ),
             default => null,

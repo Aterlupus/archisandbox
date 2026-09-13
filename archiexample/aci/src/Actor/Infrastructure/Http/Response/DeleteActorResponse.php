@@ -3,14 +3,18 @@ declare(strict_types=1);
 
 namespace Src\Actor\Infrastructure\Http\Response;
 
+use OpenApi\Attributes as OA;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 final readonly class DeleteActorResponse
 {
-    public function __construct(public string $uuid) {}
+    public function __construct(
+        #[OA\Property(format: 'uuid')]
+        public string $uuid,
+    ) {}
 
     public function toJsonResponse(int $status = 200): JsonResponse
     {
-        return new JsonResponse(['uuid' => $this->uuid], $status);
+        return new JsonResponse($this, $status);
     }
 }

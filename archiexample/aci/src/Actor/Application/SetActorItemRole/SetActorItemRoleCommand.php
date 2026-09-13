@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace Src\Actor\Application\SetActorItemRole;
 
+use Src\Actor\Infrastructure\Http\Request\SetActorItemRoleRequest;
 use Src\Shared\Application\CQRS\CommandInterface;
 
 readonly class SetActorItemRoleCommand implements CommandInterface
@@ -13,6 +14,14 @@ readonly class SetActorItemRoleCommand implements CommandInterface
         private string $itemUuid,
         private string $role,
     ) {}
+
+    public static function createFromUuidAndItemUuidAndRequest(
+        string $uuid,
+        string $itemUuid,
+        SetActorItemRoleRequest $request,
+    ): self {
+        return new self($uuid, $request->version, $itemUuid, $request->role);
+    }
 
     public function getUuid(): string
     {
